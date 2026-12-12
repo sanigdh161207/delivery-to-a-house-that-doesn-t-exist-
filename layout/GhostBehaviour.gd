@@ -1,7 +1,7 @@
 extends RefCounted
 
 enum State { OBSERVATION, STALKING, HUNTING }
-enum Cue { NONE, DOORWAY, GLIMPSE, BEHIND, FLICKER, NOISE, CROSS, RUN, CRAWL, RUSH, FACE }
+enum Cue { NONE, DOORWAY, GLIMPSE, BEHIND, FLICKER, NOISE, CROSS, RUN, CRAWL, RUSH, FACE, SNAP, SWIPE, DROP, RISE, KNOCK }
 
 const STALK_AFTER := 26.0
 const MAX_AGGRESSION := 8.0
@@ -48,13 +48,16 @@ func advance(delta: float, allow_cue: bool) -> Cue:
 		return Cue.NONE
 	if state == State.OBSERVATION:
 		_cue_left = _rng.randf_range(5.0,8.0)
-		return Cue.NOISE if _rng.randf() < .22 else Cue.DOORWAY
+		var roll := _rng.randf()
+		if roll < .25: return Cue.SNAP
+		if roll < .45: return Cue.KNOCK
+		return Cue.DOORWAY
 	var pressure := aggression/MAX_AGGRESSION
-	_cue_left = _rng.randf_range(lerpf(3.6,1.4,pressure),lerpf(6.1,7.8,pressure))
+	_cue_left = _rng.randf_range(lerpf(3.1,1.65,pressure),lerpf(5.4,3.7,pressure))
 	if _rng.randf() < lerpf(.12,.24,pressure):
 		_cue_left += _rng.randf_range(3.5,6.5)
 		return Cue.NONE
-	var cues: Array[Cue] = [Cue.GLIMPSE,Cue.BEHIND,Cue.FLICKER,Cue.NOISE,Cue.CROSS,Cue.RUN,Cue.CRAWL,Cue.RUSH,Cue.FACE]
+	var cues: Array[Cue] = [Cue.GLIMPSE,Cue.BEHIND,Cue.FLICKER,Cue.NOISE,Cue.CROSS,Cue.RUN,Cue.CRAWL,Cue.RUSH,Cue.FACE,Cue.SNAP,Cue.SWIPE,Cue.DROP,Cue.RISE,Cue.KNOCK]
 	cues.append(Cue.DOORWAY)
 	cues.erase(_last_cue)
 	_last_cue = cues[_rng.randi_range(0,cues.size()-1)]

@@ -916,8 +916,17 @@ func _present_ghost_cue(cue: GhostBehaviour.Cue) -> void:
 			if !stalker.cross_hall(self,action):
 				stalker.pending = action
 				if !stalker.peek(self): stalker.rush(self)
+		GhostBehaviour.Cue.SNAP:
+			if !stalker.snap(self): stalker.knock(self)
+		GhostBehaviour.Cue.KNOCK:
+			stalker.knock(self)
+		GhostBehaviour.Cue.SWIPE,GhostBehaviour.Cue.DROP,GhostBehaviour.Cue.RISE:
+			if stalker.burst_lock > 0:
+				if !stalker.snap(self): stalker.knock(self)
+			else:
+				stalker.burst(self,cue)
 		GhostBehaviour.Cue.FACE:
-			if stalker.face_lock <= 0: stalker.flash(self)
+			if stalker.face_lock <= 0 and stalker.burst_lock <= 0: stalker.flash(self)
 			else: stalker.peek(self)
 		GhostBehaviour.Cue.RUSH:
 			stalker.rush(self)
@@ -936,7 +945,7 @@ func _tick_painting_haunts(dt: float) -> void:
 		haunt_visual_left = maxf(0.0,haunt_visual_left-dt)
 		var approached := is_instance_valid(apparition) and player.position.distance_to(apparition.position) < apparition_near_limit
 		if haunt_visual_left == 0.0 or blackout or _inside_safe(player.position) or approached:
-			_clear_haunt_visual()
+			_clear_haunt_visual(blackout or _inside_safe(player.position))
 	if (opening.phase != DeliveryOpening.Phase.COMPLETE or _inside_safe(player.position)
 		or keypad_open or inspection.visible or blackout or painting_silence > 0.0):
 		return
@@ -959,7 +968,7 @@ func _play_haunt_noise() -> void:
 		if sample != null and !samples.has(sample):
 			samples.append(sample)
 	if samples.is_empty():
-		stalker.rush(self)
+		stalker.knock(self)
 		return
 	var origins: Array[Vector3] = []
 	for id in nav.get_point_ids():
@@ -1036,8 +1045,8 @@ func _glimpse_waypoints(behind: bool, distant: bool) -> Array[Vector3]:
 			anchors.append(point)
 	return anchors
 
-func _clear_haunt_visual() -> void:
-	stalker.interrupt()
+func _clear_haunt_visual(cancel_audio := true) -> void:
+	stalker.interrupt(cancel_audio)
 	haunt_visual_left = 0.0
 	if is_instance_valid(apparition):
 		apparition.queue_free()

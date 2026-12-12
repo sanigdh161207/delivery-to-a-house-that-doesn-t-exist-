@@ -2,7 +2,17 @@ extends RefCounted
 
 const STEP = preload("res://layout/Tread.wav")
 const HIT = preload("res://layout/Impact.wav")
-const DRAG = preload("res://layout/Scrape.wav")
+const Sounds = preload("res://layout/scares/ScareSounds.gd")
+const Behaviour = preload("res://layout/GhostBehaviour.gd")
+var voices: Array[AudioStreamPlayer3D] = []
+var previous_take := {}
+var voice_index := 0
+var burst_lock := 5.0
+var snap_active := false
+var impact_family: StringName
+var impact_delay := 0.0
+var impact_position := Vector3.ZERO
+var impact_gain := -7.0
 var path := PackedVector3Array()
 var clip := &""
 var time := 0.0
@@ -14,25 +24,36 @@ var duration_left := 0.0
 var face_lock := 26.0
 var pending := &""
 var step_index := 0
-var sound := AudioStreamPlayer3D.new()
+
 
 func install(house):
-	house.add_child(sound)
-	sound.unit_size = 2.8
-	sound.max_distance = 13
-	sound.max_db = -3
-	sound.max_polyphony = 3
+	for index in 4:
+		var voice := AudioStreamPlayer3D.new()
+		house.add_child(voice)
+		voice.unit_size = 2.4
+		voice.max_distance = 16
+		voice.max_db = -4
+		voices.append(voice)
 	if !house.step_audio.stream:
 		house.step_audio.stream = STEP
 
-func beat(point: Vector3, drag := false):
-	sound.global_position = point
-	var sample := DRAG if drag else STEP
-	if sound.stream != sample:
-		sound.stream = sample
-	sound.pitch_scale = randf_range(.8,1.07)
-	sound.volume_db = -6 if drag else -4
-	sound.play()
+func play_at(family: StringName, point: Vector3, gain_db: float):
+	var takes: Array = Sounds.BANK[family]
+	var take := (int(previous_take.get(family,-1)) + randi_range(1,takes.size()-1)) % takes.size()
+	previous_take[family] = take
+	var voice := voices[voice_index]
+	voice_index = (voice_index+1) % voices.size()
+	voice.global_position = point
+	voice.stream = takes[take]
+	voice.pitch_scale = randf_range(.93,1.08)
+	voice.volume_db = gain_db
+	voice.play()
+
+func knock(h):
+	var side := -1.0 if randf() < .5 else 1.0
+	var near: Vector3 = h.camera.global_position + h.camera.global_basis.z*.8
+	play_at(&"knock",near+h.camera.global_basis.x*side*2.4,-6)
+	play_at(&"rattle",near-h.camera.global_basis.x*side*3.5,-13)
 
 func rush(h):
 	var rear: Vector3 = h.camera.global_basis.z.slide(Vector3.UP).normalized()
@@ -43,17 +64,27 @@ func rush(h):
 	step_index = 0
 	h.audio_cues.duck_power(1.8)
 
-func interrupt():
+func interrupt(cancel_audio := true):
 	rush_left = 0
-	sound.stop()
+	impact_family = &""
+	snap_active = false
+	if cancel_audio:
+		for voice in voices:
+			voice.stop()
 
 func tick(h,dt: float,allowed: bool):
 	face_lock = maxf(0,face_lock-dt)
+	burst_lock = maxf(0,burst_lock-dt)
 	if !allowed:
 		interrupt()
 		if is_instance_valid(h.apparition) or h.haunting_scare:
 			h._clear_haunt_visual()
 		return
+	if impact_family != &"":
+		impact_delay -= dt
+		if impact_delay <= 0:
+			play_at(impact_family,impact_position,impact_gain)
+			impact_family = &""
 	next_step -= dt
 	if rush_left > 0:
 		rush_left = maxf(0,rush_left-dt)
@@ -61,8 +92,8 @@ func tick(h,dt: float,allowed: bool):
 		if next_step <= 0:
 			var point := rush_origin.lerp(rush_end,f)
 			point.x += .14 if step_index%2 else -.14
-			beat(point)
-			sound.volume_db = lerpf(-11,-3,f)
+			play_at(&"boot",point,lerpf(-11,-4,f))
+			if rush_left <= .16: play_at(&"breath",rush_end,-9)
 			step_index += 1
 			next_step = lerpf(.26,.128,f)
 		return
@@ -73,6 +104,9 @@ func tick(h,dt: float,allowed: bool):
 		var at := minf(time,2.90)
 		if time > 3.18: at = maxf(0,2.90-(time-3.18)*2.35)
 		var a := h.apparition.find_children("*","AnimationPlayer",true,false)[0] as AnimationPlayer
+		if snap_active:
+			# Dart out in 0.13 s, hold eye contact, then duck back behind the jamb.
+			at = 2.55 * smoothstep(.03,.16,time) * (1.0-smoothstep(.32,.51,time))
 		var pose := &"Peek" if at < 1.55 else &"Approach_Peek"
 		if a.assigned_animation != pose:
 			a.play(pose)
@@ -82,7 +116,7 @@ func tick(h,dt: float,allowed: bool):
 		var f := clampf(time/duration_left,0,1)
 		h.apparition.position = path[0].lerp(path[1],f)
 		if next_step <= 0:
-			beat(h.apparition.global_position,clip == &"Crawl")
+			play_at(&"claw" if clip == &"Crawl" else &"boot",h.apparition.global_position,-6)
 			next_step = .22 if clip == &"Chase" else (.30 if clip == &"Crawl" else .64)
 	# Dither only at the edges, never materialize an idle figure in the open.
 	var alpha := minf(1,minf(time/.17,h.haunt_visual_left/.19))
@@ -99,6 +133,7 @@ func start(h,point: Vector3,heading: Vector3,action: StringName,duration: float)
 	time = 0
 	next_step = .13
 	clip = action
+	snap_active = false
 	var a := h.apparition.find_children("*","AnimationPlayer",true,false)[0] as AnimationPlayer
 	a.play(action)
 	a.advance(0)
@@ -160,6 +195,7 @@ func cross_hall(h,action: StringName) -> bool:
 func flash(h):
 	if face_lock > 0: return
 	face_lock = h.face_cooldown
+	burst_lock = 8.0
 	h._show_face(false)
 	h.haunting_scare = true
 	h.haunt_visual_left = .36
@@ -167,5 +203,60 @@ func flash(h):
 	h.scare_camera.fov = 53
 	h.scare_camera.create_tween().tween_property(h.scare_camera,"fov",34.0,.21).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 	h.audio_cues.nearby(HIT)
+	play_at(&"snarl",h.camera.global_position-h.camera.global_basis.z,-7)
 	h.mood.distort(.29,.66)
 
+
+func snap(h) -> bool:
+	if !peek(h): return false
+	snap_active = true
+	h.haunt_visual_left = .54
+	play_at(&"fracture",h.apparition.global_position+Vector3.UP*1.4,-5)
+	return true
+
+func queue_impact(family: StringName, point: Vector3, delay: float, gain: float):
+	impact_family = family
+	impact_position = point
+	impact_delay = delay
+	impact_gain = gain
+
+func burst(h, cue: Behaviour.Cue):
+	if burst_lock > 0: return
+	h._show_face()
+	h.haunting_scare = true
+	h.scare_view.transparent_bg = true
+	var display: TextureRect = h.scare_display
+	var view: Camera3D = h.scare_camera
+	var camera: Camera3D = h.camera
+	var center := camera.global_position-camera.global_basis.z*.9
+	var side := -1.0 if randf() < .5 else 1.0
+	var tween := display.create_tween()
+	burst_lock = randf_range(6.0,9.0)
+	h.audio_cues.duck_power(.7)
+	match cue:
+		Behaviour.Cue.SWIPE:
+			h.haunt_visual_left = .33
+			h.scare_camera.rotation.z = side*.23
+			view.h_offset = -side*1.25
+			tween.tween_property(view,"h_offset",side*.12,.17).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+			tween.tween_property(view,"h_offset",side*1.25,.16)
+			play_at(&"flyby",center+camera.global_basis.x*side,-4)
+			queue_impact(&"claw",center-camera.global_basis.x*side*.5,.17,-6)
+		Behaviour.Cue.DROP:
+			h.haunt_visual_left = .46
+			h.scare_camera.rotation.z = PI+side*.10
+			view.v_offset = -.95
+			tween.tween_property(view,"v_offset",-.035,.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+			tween.tween_interval(.12)
+			tween.tween_property(view,"v_offset",-.95,.20)
+			play_at(&"ceiling",center+Vector3.UP*1.4,-4)
+			queue_impact(&"sting",center,.14,-10)
+		Behaviour.Cue.RISE:
+			h.haunt_visual_left = .40
+			h.scare_camera.fov = 72
+			view.h_offset = -side*.10
+			view.v_offset = .98
+			tween.tween_property(view,"v_offset",0.0,.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+			h.scare_camera.create_tween().tween_property(h.scare_camera,"fov",32.0,.30).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+			play_at(&"scuttle",center-Vector3.UP*1.1,-5)
+			queue_impact(&"slam",center,.22,-8)

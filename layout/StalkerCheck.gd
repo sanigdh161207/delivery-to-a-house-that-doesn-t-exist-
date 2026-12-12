@@ -49,6 +49,30 @@ func run():
 	h.stalker.rush(h)
 	for i in 100: h.stalker.tick(h,.016,true)
 	assert(h.stalker.step_index>=7 and !is_instance_valid(h.apparition))
+	h.player.position = Vector3(1,.02,-4.95)
+	h.camera.look_at(Vector3(-1.59,1.27,-7.91))
+	await physics_frame
+	assert(h.stalker.snap(h) and h.haunt_visual_left < .6)
+	h._clear_haunt_visual()
+	for cue in [h.GhostBehaviour.Cue.SWIPE,h.GhostBehaviour.Cue.DROP,h.GhostBehaviour.Cue.RISE]:
+		h.stalker.burst_lock = 0
+		h._present_ghost_cue(cue)
+		assert(h.haunting_scare and h.scare_view.transparent_bg and h.haunt_visual_left < .5)
+		assert(h.stalker.impact_family != &"")
+		h.stalker.tick(h,.24,true)
+		assert(h.stalker.impact_family == &"")
+		h._clear_haunt_visual()
+		assert(!h.capture_started)
+	h.stalker.burst_lock = 0
+	h._present_ghost_cue(h.GhostBehaviour.Cue.DROP)
+	h.stalker.tick(h,.01,false)
+	assert(!h.haunting_scare and h.stalker.impact_family == &"")
+	for family in h.stalker.Sounds.BANK:
+		h.stalker.play_at(family,h.camera.global_position,-12)
+		var previous: int = h.stalker.previous_take[family]
+		h.stalker.play_at(family,h.camera.global_position,-12)
+		assert(previous != h.stalker.previous_take[family])
+	print("PASS four rapid scares, delayed impact, cancellation and all twelve sound families")
 	h.stalker.face_lock = 0
 	h.stalker.flash(h)
 	assert(!h.capture_started and h.haunting_scare)
@@ -58,5 +82,7 @@ func run():
 	h._set_blackout(true)
 	assert(!h.haunting_scare and !is_instance_valid(h.apparition))
 	print("PASS Wretch skeleton, doorway, three crossings, phantom steps and interrupted face scare")
+	h.queue_free()
+	for frame in 8: await process_frame
 	quit()
 

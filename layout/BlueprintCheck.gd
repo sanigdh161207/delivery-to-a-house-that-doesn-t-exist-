@@ -201,6 +201,10 @@ func check_dependencies(scene_path: String) -> bool:
 		var path: String = pending.pop_back()
 		if checked.has(path):
 			continue
+		if !ResourceLoader.exists(path) and (path.begins_with("res://assets/escape/doors/") or path.ends_with("SurvivorHands.glb")):
+			if path == game.KEYPAD_PATH and !require(game.floor_props["Ground"].has_node("ExitKeypad"),"fallback keypad missing"):
+				return false
+			continue
 		if !require(ResourceLoader.exists(path),"missing startup dependency " + path):
 			return false
 		checked[path] = true
@@ -666,6 +670,11 @@ func mask_and_wine() -> bool:
 	game._set_blackout(false)
 	start_z = game.spirit.position.z
 	await wait_frames(12)
+	if !require(is_equal_approx(start_z,game.spirit.position.z),"light return did not freeze pursuit"):
+		return false
+	await wait_frames(24)
+	start_z = game.spirit.position.z
+	await wait_frames(12)
 	if !require(absf(start_z-game.spirit.position.z-.164)<.001,"Wine did not raise retreat speed to 0.82 m/s"):
 		return false
 	print("PASS Mask input, 180-tick reveal, blackout-only inversion, and Wine movement speeds")
@@ -702,7 +711,7 @@ func painting_haunts() -> bool:
 	await wait_frames(1)
 	if !require(is_instance_valid(game.apparition) and game.spirit.position.y < -2.9,"Painting apparition missing or moved the ghost"):
 		return false
-	await wait_frames(55)
+	await wait_frames(ceili(game.haunt_visual_left*60)+2)
 	if !require(!is_instance_valid(game.apparition),"Painting apparition did not clear"):
 		return false
 	game.haunts._cues.assign([Haunts.Cue.SCARE])
@@ -980,7 +989,7 @@ func capture_replay(bathroom: bool, powered: bool, check_opening := false) -> bo
 		return false
 	var scare_rig := game.scare_view.find_child("Wretch",true,false) as Node3D
 	if !require(is_instance_valid(scare_rig) and scare_rig.scene_file_path == game.spirit.rig.scene_file_path
-		and scare_rig.get_node("AnimationPlayer").current_animation == &"Lunge","capture did not frame the replacement model"):
+		and game.spirit.animation_player(scare_rig).current_animation == &"Lunge","capture did not frame the replacement model"):
 		return false
 	await wait_frames(72)
 	if !require(game.ended and game.hint.text == "R   Restart","capture did not end on black with restart"):
@@ -1104,3 +1113,5 @@ func run() -> void:
 	if rendered:
 		await overhead()
 	quit()
+
+

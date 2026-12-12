@@ -4,7 +4,9 @@ const GROUND = preload("res://layout/Ground.tscn")
 const BASEMENT = preload("res://layout/Basement.tscn")
 const ATTIC = preload("res://layout/Attic.tscn")
 const STAIRS = preload("res://layout/StairCore.tscn")
-const WRETCH = preload("res://assets/ghost/model/Wretch.tscn")
+@export_group("Stalking")
+@export_range(18,120) var face_cooldown := 42.0
+var stalker := preload("res://layout/Stalker.gd").new()
 const HouseVisual = preload("res://assets/environment/HouseVisualReset.gd")
 const BOTTLES_PATH = "res://assets/escape/kitchen/psx_prop_bottles_01.fbx"
 const KEYPAD_PATH = "res://assets/escape/doors/Keypad.glb"
@@ -119,8 +121,9 @@ var mask_sight := ShaderMaterial.new()
 var sight_active := false
 
 func _ready() -> void:
-	spirit.model_scene = WRETCH
-	spirit.model_scale = 1.0
+	if ResourceLoader.exists("res://assets/ghost/model/wretch_textured.glb"):
+		spirit.model_scene = load("res://assets/ghost/model/Wretch.tscn")
+		spirit.model_scale = 1.0
 	super._ready()
 	player.position = SPAWN
 	spirit.position = START_SPIRIT
@@ -148,6 +151,7 @@ func _ready() -> void:
 	_setup_hud_polish()
 	if audio_cues.entity_footsteps:
 		step_audio.stream = audio_cues.entity_footsteps
+	stalker.install(self)
 	audio_cues.power_at(torch_lamp.global_position)
 	add_child(opening_audio)
 	add_child(distant_entity_audio)
@@ -371,6 +375,11 @@ func _place_thresholds() -> void:
 	register_points["exit"] = EXIT_CENTER+Vector3(0,1.35,.08)
 	var keypad_at := EXIT_CENTER+Vector3(.83,1.35,.132)
 	var keypad := _imported("Ground",KEYPAD_PATH,"ExitKeypad",keypad_at,Vector3(.17,.27,.09))
+	if !keypad:
+		keypad = optional_prop(KEYPAD_PATH).instantiate()
+		keypad.name = "ExitKeypad"
+		ground.add_child(keypad)
+		keypad.position = keypad_at
 	if keypad:
 		_prop_target("keypad",keypad,keypad_at+Vector3.FORWARD*(-.06),Vector3(.25,.28,.2))
 	_label(ground,"EXIT",EXIT_CENTER+Vector3(0,2.29,.13))
@@ -517,7 +526,7 @@ func _submit_keypad() -> void:
 func _draw_keypad() -> void:
 	keypad_title.text = "Door keypad" if keypad_message.is_empty() else keypad_message
 	keypad_title.modulate = Color("e4bd81") if !keypad_message.is_empty() else Color.WHITE
-	keypad_value.text = "   ".join((keypad_input + "·".repeat(CODE.length()-keypad_input.length())).split(""))
+	keypad_value.text = "   ".join((keypad_input + "Â·".repeat(CODE.length()-keypad_input.length())).split(""))
 
 func _hide_keypad() -> void:
 	keypad_open = false
@@ -786,6 +795,12 @@ func _move_ghost(dt: float) -> void:
 	if !delivered:
 		return
 	var origin := spirit.position
+	if light_return_glimpse > .45 and !blackout:
+		spirit.velocity = Vector3.ZERO
+		spirit.player.pause()
+		return
+	if !spirit.player.is_playing():
+		spirit.player.play()
 	if ghost_leaving_bathroom and _ghost_at_ward().x <= ward_clearance.position.x:
 		ghost_leaving_bathroom = false
 		_close_bathroom_route(true)
@@ -867,9 +882,7 @@ func _mask_outline() -> void:
 	_sync_ghost_visibility()
 
 func _sync_ghost_visibility() -> void:
-	var close_in_light := (delivered and !blackout and spirit.position.distance_squared_to(player.position) < 1.55*1.55
-		and !is_instance_valid(apparition))
-	spirit.rig.visible = behaviour.is_hunting() or sight_active or light_return_glimpse > 0.0 or close_in_light
+	spirit.rig.visible = behaviour.is_hunting() or sight_active or light_return_glimpse > 0.0
 
 func _tick_horror(dt: float) -> void:
 	if !delivered:
@@ -878,7 +891,14 @@ func _tick_horror(dt: float) -> void:
 	painting_silence = maxf(0.0,painting_silence-dt)
 	var protected := _inside_safe(player.position)
 	var can_present := !blackout and !protected and !keypad_open and !inspection.visible
-	_present_ghost_cue(behaviour.advance(dt,can_present and painting_silence <= 0.0 and light_return_glimpse <= 0.0))
+	var allowed := can_present and painting_silence <= 0.0 and light_return_glimpse <= 0.0
+	stalker.tick(self,dt,allowed)
+	var free := allowed and haunt_visual_left <= 0 and stalker.rush_left <= 0
+	if free and stalker.pending != &"" and behaviour._cue_left < 1.0:
+		if stalker.cross_hall(self,stalker.pending):
+			behaviour._cue_left = 2.5
+			free = false
+	_present_ghost_cue(behaviour.advance(dt,free))
 	flicker_left = maxf(0.0,flicker_left-dt) if can_present else 0.0
 	var falter := flicker_left > 0.0 and fmod(flicker_left,.15) > .05
 	beam.light_energy = TORCH_ENERGY*(.20 if falter else 1.0)
@@ -886,7 +906,20 @@ func _tick_horror(dt: float) -> void:
 	_sync_ghost_visibility()
 
 func _present_ghost_cue(cue: GhostBehaviour.Cue) -> void:
+	if cue == GhostBehaviour.Cue.NONE or haunt_visual_left > 0 or stalker.rush_left > 0:
+		return
 	match cue:
+		GhostBehaviour.Cue.CROSS,GhostBehaviour.Cue.RUN,GhostBehaviour.Cue.CRAWL:
+			var action := &"Walk" if cue == GhostBehaviour.Cue.CROSS else (&"Chase" if cue == GhostBehaviour.Cue.RUN else &"Crawl")
+			if action == &"Crawl" and !spirit.player.has_animation(action): action = &"Chase"
+			if !stalker.cross_hall(self,action):
+				stalker.pending = action
+				if !stalker.peek(self): stalker.rush(self)
+		GhostBehaviour.Cue.FACE:
+			if stalker.face_lock <= 0: stalker.flash(self)
+			else: stalker.peek(self)
+		GhostBehaviour.Cue.RUSH:
+			stalker.rush(self)
 		GhostBehaviour.Cue.NOISE:
 			_play_haunt_noise()
 		GhostBehaviour.Cue.FLICKER:
@@ -906,6 +939,7 @@ func _tick_painting_haunts(dt: float) -> void:
 	if (opening.phase != DeliveryOpening.Phase.COMPLETE or _inside_safe(player.position)
 		or keypad_open or inspection.visible or blackout or painting_silence > 0.0):
 		return
+	if haunt_visual_left > 0 or stalker.rush_left > 0: return
 	match haunts.tick(dt):
 		PaintingHaunts.Cue.NOISE:
 			_play_haunt_noise()
@@ -924,6 +958,7 @@ func _play_haunt_noise() -> void:
 		if sample != null and !samples.has(sample):
 			samples.append(sample)
 	if samples.is_empty():
+		stalker.rush(self)
 		return
 	var origins: Array[Vector3] = []
 	for id in nav.get_point_ids():
@@ -942,24 +977,18 @@ func _play_haunt_noise() -> void:
 func _show_apparition(cue: GhostBehaviour.Cue) -> void:
 	if is_instance_valid(apparition) or haunting_scare or light_return_glimpse > 0.0:
 		return
-	var anchors: Array[Vector3] = []
-	var distant := cue == GhostBehaviour.Cue.DOORWAY
-	var behind := cue == GhostBehaviour.Cue.BEHIND
-	if distant:
-		anchors = _glimpse_doorways()
-	if anchors.is_empty():
-		anchors = _glimpse_waypoints(behind,distant)
-	if anchors.is_empty():
+	if cue != GhostBehaviour.Cue.BEHIND:
+		if stalker.peek(self): return
+		if cue == GhostBehaviour.Cue.DOORWAY: return
+		if stalker.cross_hall(self,&"Walk"): return
+	# A rear glimpse starts outside the frustum and moves away from the player.
+	for point in _glimpse_waypoints(true,false):
+		var away := (point-player.position).slide(Vector3.UP).normalized()
+		var finish := point+away*1.15
+		if !_clear(point,finish) or _inside_safe(finish): continue
+		stalker.start(self,point,away,&"Walk",1.35)
+		stalker.path = PackedVector3Array([point,finish])
 		return
-	apparition = spirit.make_rig(art)
-	apparition.position = anchors.pick_random()
-	apparition.look_at(Vector3(player.position.x,apparition.position.y,player.position.z))
-	Ghost.animation_player(apparition).play(&"Idle")
-	if distant:
-		for mesh in apparition.find_children("*","MeshInstance3D",true,false):
-			mesh.material_override = silhouette
-	apparition_near_limit = 2.6 if distant else 1.65
-	haunt_visual_left = 1.35 if behind else (.69 if distant else .85)
 
 func _glimpse_doorways() -> Array[Vector3]:
 	var anchors: Array[Vector3] = []
@@ -968,13 +997,18 @@ func _glimpse_doorways() -> Array[Vector3]:
 			var header := floor_roots[floor_name].get_node(header_name) as Node3D
 			var opening := to_local(header.global_position)-Vector3.UP*2.35
 			var viewer_side := player.position.x-opening.x
-			if absf(viewer_side) < .45:
+			if absf(viewer_side) < .65 or absf(opening.z-player.position.z) > absf(viewer_side)*3.0:
 				continue
-			var point := opening-Vector3.RIGHT*signf(viewer_side)*.14
+			var normal := Vector3.RIGHT*signf(viewer_side)
+			var side := Vector3.UP.cross(normal)
+			var half := (header.get_node("Surface").mesh as BoxMesh).size.z*.5
+			var point := opening-normal*.27-side*(half-.36)
+			# Correct for parallax when looking down the hall at a shallow angle.
+			point.z += (opening.z-player.position.z)*.12/absf(viewer_side)
 			var distance := point.distance_to(player.position)
 			if absf(point.y-player.position.y) > .24 or distance < 3.7 or distance > 10.0 or _inside_safe(point):
 				continue
-			var chest := to_global(point+Vector3.UP*1.2)
+			var chest := to_global(opening+Vector3.UP*1.2)
 			var ray := PhysicsRayQueryParameters3D.create(camera.global_position,chest,1)
 			if camera.is_position_in_frustum(chest) and get_world_3d().direct_space_state.intersect_ray(ray).is_empty():
 				anchors.append(point)
@@ -1002,6 +1036,7 @@ func _glimpse_waypoints(behind: bool, distant: bool) -> Array[Vector3]:
 	return anchors
 
 func _clear_haunt_visual() -> void:
+	stalker.interrupt()
 	haunt_visual_left = 0.0
 	if is_instance_valid(apparition):
 		apparition.queue_free()
@@ -1024,8 +1059,8 @@ func _capture() -> void:
 
 func _frame_scare(view: Camera3D) -> void:
 	view.fov = 37
-	view.position = Vector3(.02,1.43,.96)
-	view.look_at(Vector3(.015,1.34,.22))
+	view.position = Vector3(.02,1.385,1.06)
+	view.look_at(Vector3(.015,1.27,.22))
 
 func _escape() -> void:
 	if ended:
@@ -1162,3 +1197,6 @@ func _physics_process(dt: float) -> void:
 		hint.text = "E   " + prompt.get(target,"")
 	status.hide()
 	cut_bar.hide()
+
+
+

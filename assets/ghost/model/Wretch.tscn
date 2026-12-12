@@ -2,61 +2,6 @@
 
 [ext_resource type="PackedScene" path="res://assets/ghost/model/wretch_textured.glb" id="1_model"]
 
-[sub_resource type="Animation" id="Animation_reset"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/path = NodePath("Pose:position")
-tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector3(0, 0, 0)]}
-tracks/1/type = "value"
-tracks/1/path = NodePath("Pose:rotation")
-tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector3(0, 0, 0)]}
-
-[sub_resource type="Animation" id="Animation_idle"]
-resource_name = "Idle"
-length = 2.2
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/path = NodePath("Pose:position")
-tracks/0/keys = {"times": PackedFloat32Array(0, 1.1, 2.2), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [Vector3(0, 0, 0), Vector3(0, 0.008, 0), Vector3(0, 0, 0)]}
-tracks/1/type = "value"
-tracks/1/path = NodePath("Pose:rotation")
-tracks/1/keys = {"times": PackedFloat32Array(0, 0.85, 1.6, 2.2), "transitions": PackedFloat32Array(1, 1, 1, 1), "update": 0, "values": [Vector3(0, 0, 0), Vector3(-0.012, 0.018, -0.015), Vector3(0.009, -0.015, 0.012), Vector3(0, 0, 0)]}
-
-[sub_resource type="Animation" id="Animation_walk"]
-resource_name = "Walk"
-length = 0.88
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/path = NodePath("Pose:position")
-tracks/0/keys = {"times": PackedFloat32Array(0, 0.22, 0.44, 0.66, 0.88), "transitions": PackedFloat32Array(1, 1, 1, 1, 1), "update": 0, "values": [Vector3(0, 0, 0), Vector3(-0.023, 0.021, 0), Vector3(0, 0, 0), Vector3(0.023, 0.021, 0), Vector3(0, 0, 0)]}
-tracks/1/type = "value"
-tracks/1/path = NodePath("Pose:rotation")
-tracks/1/keys = {"times": PackedFloat32Array(0, 0.22, 0.44, 0.66, 0.88), "transitions": PackedFloat32Array(1, 1, 1, 1, 1), "update": 0, "values": [Vector3(0, 0, 0), Vector3(0.025, 0.025, -0.029), Vector3(0, 0, 0), Vector3(0.025, -0.025, 0.029), Vector3(0, 0, 0)]}
-
-[sub_resource type="Animation" id="Animation_chase"]
-resource_name = "Chase"
-length = 0.52
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/path = NodePath("Pose:position")
-tracks/0/keys = {"times": PackedFloat32Array(0, 0.13, 0.26, 0.39, 0.52), "transitions": PackedFloat32Array(1, 1, 1, 1, 1), "update": 0, "values": [Vector3(0, 0, 0), Vector3(-0.027, 0.028, 0.01), Vector3(0, 0, 0), Vector3(0.027, 0.028, 0.01), Vector3(0, 0, 0)]}
-tracks/1/type = "value"
-tracks/1/path = NodePath("Pose:rotation")
-tracks/1/keys = {"times": PackedFloat32Array(0, 0.13, 0.26, 0.39, 0.52), "transitions": PackedFloat32Array(1, 1, 1, 1, 1), "update": 0, "values": [Vector3(0.063, 0, 0), Vector3(0.089, 0.04, -0.035), Vector3(0.063, 0, 0), Vector3(0.089, -0.04, 0.035), Vector3(0.063, 0, 0)]}
-
-[sub_resource type="Animation" id="Animation_lunge"]
-resource_name = "Lunge"
-length = 0.64
-tracks/0/type = "value"
-tracks/0/path = NodePath("Pose:position")
-tracks/0/keys = {"times": PackedFloat32Array(0, 0.055, 0.22, 0.64), "transitions": PackedFloat32Array(1, 2.2, 1, 1), "update": 0, "values": [Vector3(0, 0, 0), Vector3(0, 0, -0.035), Vector3(0, 0.025, 0.14), Vector3(0, 0.013, 0.115)]}
-tracks/1/type = "value"
-tracks/1/path = NodePath("Pose:rotation")
-tracks/1/keys = {"times": PackedFloat32Array(0, 0.055, 0.22, 0.64), "transitions": PackedFloat32Array(1, 2.2, 1, 1), "update": 0, "values": [Vector3(0, 0, 0), Vector3(-0.031, -0.018, -0.019), Vector3(0.092, 0.035, 0.048), Vector3(0.063, 0.021, 0.033)]}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_wretch"]
-_data = {&"Chase": SubResource("Animation_chase"), &"Idle": SubResource("Animation_idle"), &"Lunge": SubResource("Animation_lunge"), &"RESET": SubResource("Animation_reset"), &"Walk": SubResource("Animation_walk")}
-
 [node name="Wretch" type="Node3D"]
 
 [node name="Pose" type="Node3D" parent="."]
@@ -65,5 +10,3 @@ _data = {&"Chase": SubResource("Animation_chase"), &"Idle": SubResource("Animati
 position = Vector3(0, 0.860187, 0)
 scale = Vector3(0.86, 0.86, 0.86)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {&"": SubResource("AnimationLibrary_wretch")}

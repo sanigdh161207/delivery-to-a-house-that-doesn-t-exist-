@@ -1,0 +1,62 @@
+extends SceneTree
+
+var h
+func _initialize():
+	call_deferred("run")
+
+func shot(label: String):
+	if !"--shots" in OS.get_cmdline_user_args(): return
+	await process_frame
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png("res://.godot/"+label+".png")
+
+func run():
+	change_scene_to_file("res://layout/BlueprintHouse.tscn")
+	await scene_changed
+	h = current_scene
+	await physics_frame
+	h.set_physics_process(false)
+	h.delivered = true
+	h.has_torch = true
+	h._update_light()
+	h.player.position = Vector3(1,.02,-4.95)
+	h.camera.look_at(Vector3(-1.59,1.27,-7.91))
+	await physics_frame
+	print(h.spirit.player.get_animation_list())
+	assert(h.spirit.rig.find_children("*","Skeleton3D",true,false)[0].get_bone_count()>=15)
+	assert(h.stalker.peek(h))
+	print("peek ",h.apparition.position,h._glimpse_doorways())
+	for t in [0.32,1.52,2.88,4.35]:
+		h.stalker.tick(h,t-h.stalker.time,true)
+		h.haunt_visual_left = 4.45-t
+		var sk = h.apparition.find_children("*","Skeleton3D",true,false)[0]
+		await process_frame
+		print("head ",sk.to_global(sk.get_bone_global_pose(sk.find_bone("Skull")).origin))
+		await shot("peek"+str(t))
+	h._clear_haunt_visual()
+	h.player.position = Vector3(0,.02,-5)
+	h.camera.look_at(Vector3(0,.94,-8.6))
+	await physics_frame
+	for action in [&"Walk",&"Chase",&"Crawl"]:
+		assert(h.stalker.cross_hall(h,action))
+		var duration: float = h.haunt_visual_left
+		h.stalker.tick(h,duration*.5,true)
+		var anim: AnimationPlayer = h.spirit.animation_player(h.apparition)
+		anim.seek(.28,true)
+		print(action,h.apparition.position,h.stalker.path)
+		await shot(String(action))
+		h._clear_haunt_visual()
+	h.stalker.rush(h)
+	for i in 100: h.stalker.tick(h,.016,true)
+	assert(h.stalker.step_index>=7 and !is_instance_valid(h.apparition))
+	h.stalker.face_lock = 0
+	h.stalker.flash(h)
+	assert(!h.capture_started and h.haunting_scare)
+	await shot("face")
+	for i in 16: await process_frame
+	await shot("face2")
+	h._set_blackout(true)
+	assert(!h.haunting_scare and !is_instance_valid(h.apparition))
+	print("PASS Wretch skeleton, doorway, three crossings, phantom steps and interrupted face scare")
+	quit()
+

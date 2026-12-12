@@ -14,6 +14,12 @@ Install these assets from your locally obtained packs before opening the project
 | LESED PSX Survivor Hands | `models/LESED_Survivor_Hands.glb` | `assets/escape/hands/SurvivorHands.glb` |
 | Privately supplied Wretch model | `wretch_textured.glb` (lit variant) | `assets/ghost/model/wretch_textured.glb` |
 
-The final main scene requires the Wretch model. Obtain it separately with permission from its owner before importing the project.
+To use the animated Wretch, install NumPy for Python and run the following from the repository root, using the path to your own lit model. Godot imports the resulting rig on startup.
+
+```sh
+python tools/build_wretch.py "path/to/wretch_textured_v2.glb" assets/ghost/model/wretch_textured.glb
+```
+
+The same command accepts the unlit source with a separate output filename. The public checkout uses its bundled Cursed Woman rig when the private model is absent.
 
 Godot imports the embedded textures. The packs’ notices are in the destination folders. House assets and their licenses are listed in `assets/environment/provenance/CREDITS.md` and `assets/environment/provenance/Asset inventory.csv`.

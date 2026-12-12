@@ -1,7 +1,7 @@
 extends RefCounted
 
 enum State { OBSERVATION, STALKING, HUNTING }
-enum Cue { NONE, DOORWAY, GLIMPSE, BEHIND, FLICKER, NOISE }
+enum Cue { NONE, DOORWAY, GLIMPSE, BEHIND, FLICKER, NOISE, CROSS, RUN, CRAWL, RUSH, FACE }
 
 const STALK_AFTER := 26.0
 const MAX_AGGRESSION := 8.0
@@ -54,9 +54,8 @@ func advance(delta: float, allow_cue: bool) -> Cue:
 	if _rng.randf() < lerpf(.12,.24,pressure):
 		_cue_left += _rng.randf_range(3.5,6.5)
 		return Cue.NONE
-	var cues: Array[Cue] = [Cue.GLIMPSE,Cue.BEHIND,Cue.FLICKER,Cue.NOISE]
-	if pressure >= .55:
-		cues.append(Cue.DOORWAY)
+	var cues: Array[Cue] = [Cue.GLIMPSE,Cue.BEHIND,Cue.FLICKER,Cue.NOISE,Cue.CROSS,Cue.RUN,Cue.CRAWL,Cue.RUSH,Cue.FACE]
+	cues.append(Cue.DOORWAY)
 	cues.erase(_last_cue)
 	_last_cue = cues[_rng.randi_range(0,cues.size()-1)]
 	return _last_cue

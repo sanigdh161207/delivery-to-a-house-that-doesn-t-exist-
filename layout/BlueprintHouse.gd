@@ -34,7 +34,7 @@ const TORCH_ANCHOR := Vector3(-1.15,0.83,-3.19)
 const BATHROOM_WARD_LAYER := 5
 const BATHROOM_DOOR_POINT := 15
 const BATHROOM_INSIDE_POINT := 16
-const GHOST_CHASE_SPEED := 2.05
+const GHOST_CHASE_SPEED := 3.45
 const GHOST_RETREAT_SPEED := .32
 const GHOST_STALK_SPEED := 1.05
 const TORCH_ENERGY := 4.2
@@ -811,13 +811,14 @@ func _move_ghost(dt: float) -> void:
 		var heading := (_route_target(goal)-origin).slide(Vector3.UP)
 		var waiting := protected_player and origin.distance_squared_to(goal) < .01
 		spirit.switch(Ghost.State.BACK_IDLE if waiting else Ghost.State.CHASE)
-		spirit.face(heading,dt,11)
-		var speed := GHOST_CHASE_SPEED + artifacts.ghost_speed_bonus()
+		spirit.face(heading,dt,15)
+		var base_speed := 2.05 if opening.phase == DeliveryOpening.Phase.FIRST_ENCOUNTER else GHOST_CHASE_SPEED
+		var speed := base_speed + artifacts.ghost_speed_bonus()
 		_ground_move(spirit,heading.normalized()*minf(speed,heading.length()/dt),dt)
 		if _contact(spirit,player) and !protected_player:
 			_capture()
 			return
-		_ghost_steps(origin,dt,.44)
+		_ghost_steps(origin,dt,.31 * GHOST_CHASE_SPEED / speed)
 	elif ghost_leaving_bathroom:
 		_walk_ghost_toward(guard_post,GHOST_RETREAT_SPEED,dt)
 	elif (behaviour.state == GhostBehaviour.State.STALKING and opening.phase == DeliveryOpening.Phase.COMPLETE

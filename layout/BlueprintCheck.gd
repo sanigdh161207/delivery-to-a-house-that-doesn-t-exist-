@@ -664,7 +664,7 @@ func mask_and_wine() -> bool:
 		return false
 	start_z = game.spirit.position.z
 	await wait_frames(12)
-	if !require(absf(game.spirit.position.z-start_z-.51)<.001,"Wine did not raise pursuit speed to 2.55 m/s"):
+	if !require(absf(game.spirit.position.z-start_z-.79)<.001,"Wine did not raise pursuit speed to 3.95 m/s"):
 		return false
 	game.remaining = 300.0
 	game._set_blackout(false)
@@ -745,7 +745,9 @@ func chase_and_exit() -> bool:
 	game.spirit.velocity = Vector3.ZERO
 	game.remaining = .035
 	game.behaviour.recovery_left = 0.0
-	await wait_frames(125)
+	for step in 125:
+		await wait_frames(1)
+		if game.blackout and game.spirit.position.x < -.65 and game.spirit.position.z < -11.25: break
 	if !require(game.blackout and game.spirit.position.x<-.65 and game.spirit.position.z< -11.25 and !game.capture_started,
 		"ghost did not use the kitchen doorway during blackout"):
 		return false
@@ -869,7 +871,9 @@ func stair_pursuit() -> bool:
 		game.player.velocity = Vector3.ZERO
 		game.remaining = .015
 		game.behaviour.recovery_left = 0.0
-		await wait_frames(150)
+		for step in 150:
+			await wait_frames(1)
+			if game.blackout and game.spirit.position.y*trial[2] > 1.65: break
 		if !require(game.blackout and game.spirit.position.y*trial[2]>1.65 and !game.capture_started,
 			"ghost did not navigate the authored staircase"):
 			return false
@@ -885,7 +889,9 @@ func stair_pursuit() -> bool:
 		game.player.velocity = Vector3.ZERO
 		game.remaining = .015
 		game.behaviour.recovery_left = 0.0
-		await wait_frames(155)
+		for step in 155:
+			await wait_frames(1)
+			if game.blackout and game.spirit.position.y*trial[2] < 1.25: break
 		if !require(game.blackout and game.spirit.position.y*trial[2] < 1.25 and !game.capture_started,
 			"ghost could not return toward ground level on the authored staircase"):
 			return false

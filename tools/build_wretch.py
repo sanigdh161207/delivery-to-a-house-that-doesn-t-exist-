@@ -56,14 +56,26 @@ def pose(name,t):
   r[6,0]=6*sin(u-.8);r[7,0]=4*sin(u-1.4);r[8,1]=18*sin(u-1.1)
   for s,i in [(-1,9),(1,12)]:
    r[i]=[-7+s*18*amp*w,s*5*v,s*8];r[i+1,0]=-14-13*s*sin(u-.5);r[i+2,2]=s*9*v
+  if fast:
+   # Two uneven impacts per stride. The chest drops before the skull catches up.
+   impact=max(0,cos(2*u-.24))**4
+   r[2,0]+=10*impact
+   r[3,1]+=7*sin(u+.6)
+   r[5,0]-=8*max(0,cos(2*u-.82))**3
+   r[13,0]-=19*max(0,w)**2
   if crawl:
    m[1]=-.475+.026*cos(2*u);r[1]=[67,5*w,0];r[2]=[9,-9*w,0];r[3]=[3,7*w,0]
    r[4]=[-36,5*w,0];r[5]=[-25,0,7*v];r[6]=[7,0,4*w];r[7]=[-74,0,0]
    for s,i in [(-1,9),(1,12)]:
     r[i]=[-80+23*s*w,0,s*22];r[i+1]=[-15-17*s*v,0,0];r[i+2,0]=22*s*v
+    # Keep one claw extended through contact, then pull the torso past it.
+    plant=max(0,s*w)**2
+    r[i,0]-=18*plant
+    r[i+1,0]+=13*plant
+    r[3,1]+=s*6*plant
  elif name=='Lunge':
-  a=curve([(0,0),(.21,-.19),(.47,.88),(.57,1),(.72,.95),(1,.48)])
-  m[2]=.27*a;r[2,0]=18*a;r[4,0]=-12*a;r[5,2]=11*a
+  a=curve([(0,0),(.23,-.24),(.34,.73),(.43,1),(.56,1),(.72,.81),(1,.48)])
+  m[2]=.27*a;r[2,0]=18*a;r[4,0]=-12*a;r[5,2]=15*curve([(0,0),(.31,-.15),(.46,1),(.61,.83),(1,.35)])
   r[12,0]=-69*a;r[13,0]=-24*a;r[9,0]=-46*a;r[10,0]=-21*a
  elif name=='Hit_Stagger':
   a=curve([(0,0),(.14,1),(.43,.37),(.62,.53),(1,0)])
@@ -91,8 +103,8 @@ def build(path,out):
   ids,val=skin(p[i],i==0);nodes[i]['skin']=0
   mesh['primitives'][0]['attributes'].update(JOINTS_0=add(ids,'JOINT'),WEIGHTS_0=add(val,'VEC4'))
  j['animations']=[]
- for name,dur in dict(Idle=3.7,Peek=1.55,Approach_Peek=1.35,Reveal=1.65,Walk=1.36,Chase=.74,Crawl=1.04,Lunge=.68,Hit_Stagger=.91,Appear=1.15,Disappear=1.15).items():
-  times=np.linspace(0,dur,round(dur*60)+1);ti=add(times,'SCALAR')
+ for name,dur in dict(Idle=3.7,Peek=1.55,Approach_Peek=1.35,Reveal=1.65,Walk=1.36,Chase=.62,Crawl=.78,Lunge=.52,Hit_Stagger=.91,Appear=1.15,Disappear=1.15).items():
+  times=np.linspace(0,dur,round(dur*120)+1);ti=add(times,'SCALAR')
   sam=[];ch=[];poses=[pose(name,t/dur) for t in times]
   for i in range(len(bones)):
    vals=[m+bones[0][2] if i==0 else quat(*r[i]) for m,r in poses]

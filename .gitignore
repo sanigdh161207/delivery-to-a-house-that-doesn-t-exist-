@@ -20,6 +20,5 @@
 /assets/escape/hands/*
 !/assets/escape/hands/README.txt
 /assets/ghost/model/wretch_textured.glb
-/assets/ghost/model/wretch_textured.glb.import
 
 /assets/ghost/model/wretch_textured_*.jpg*

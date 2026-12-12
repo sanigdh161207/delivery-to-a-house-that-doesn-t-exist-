@@ -83,7 +83,7 @@ func tick(h,dt: float,allowed: bool):
 		h.apparition.position = path[0].lerp(path[1],f)
 		if next_step <= 0:
 			beat(h.apparition.global_position,clip == &"Crawl")
-			next_step = .21 if clip == &"Chase" else (.52 if clip == &"Crawl" else .64)
+			next_step = .22 if clip == &"Chase" else (.30 if clip == &"Crawl" else .64)
 	# Dither only at the edges, never materialize an idle figure in the open.
 	var alpha := minf(1,minf(time/.17,h.haunt_visual_left/.19))
 	for mesh in h.apparition.find_children("*","MeshInstance3D",true,false):
@@ -147,11 +147,11 @@ func cross_hall(h,action: StringName) -> bool:
 			var tmp := a
 			a = b
 			b = tmp
-		var speed := 4.9 if action == &"Chase" else (1.75 if action == &"Crawl" else 1.42)
+		var speed := 7.4 if action == &"Chase" else (3.15 if action == &"Crawl" else 1.85)
 		var duration := a.distance_to(b)/speed
 		var anim: AnimationPlayer = start(h,a,b-a,action,duration)
 		anim.get_animation(action).loop_mode = Animation.LOOP_LINEAR
-		anim.speed_scale = speed/(3.65 if action == &"Chase" else (1.55 if action == &"Crawl" else 1.24))
+		anim.speed_scale = speed/(5.4 if action == &"Chase" else (2.45 if action == &"Crawl" else 1.24))
 		path = PackedVector3Array([a,b])
 		pending = &""
 		return true

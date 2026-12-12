@@ -1,7 +1,6 @@
 extends RefCounted
 
 const STEP = preload("res://layout/Tread.wav")
-const HIT = preload("res://layout/Impact.wav")
 const Sounds = preload("res://layout/scares/ScareSounds.gd")
 const Behaviour = preload("res://layout/GhostBehaviour.gd")
 var voices: Array[AudioStreamPlayer3D] = []
@@ -18,6 +17,19 @@ var clip := &""
 var time := 0.0
 var next_step := 0.0
 var rush_left := 0.0
+enum Trail { APPROACH, PASS, HESITATE }
+const TRAIL_TIMES := [
+	[0,.72,1.39,1.97,2.45,2.83,3.12],
+	[0,.41,.77,1.09,1.39,1.73,2.13],
+	[0,.64,1.18,2.66,3.08],
+]
+var trail_style := -1
+var trail_active := false
+var trail_elapsed := 0.0
+var trail_foot := 0
+var trail_start := Vector3.ZERO
+var trail_end := Vector3.ZERO
+var trail_right := Vector3.RIGHT
 var rush_origin := Vector3.ZERO
 var rush_end := Vector3.ZERO
 var duration_left := 0.0
@@ -37,23 +49,52 @@ func install(house):
 	if !house.step_audio.stream:
 		house.step_audio.stream = STEP
 
-func play_at(family: StringName, point: Vector3, gain_db: float):
+func next_take(family: StringName) -> AudioStream:
 	var takes: Array = Sounds.BANK[family]
 	var take := (int(previous_take.get(family,-1)) + randi_range(1,takes.size()-1)) % takes.size()
 	previous_take[family] = take
+	return takes[take]
+
+func play_at(family: StringName, point: Vector3, gain_db: float):
 	var voice := voices[voice_index]
 	voice_index = (voice_index+1) % voices.size()
 	voice.global_position = point
-	voice.stream = takes[take]
+	voice.stream = next_take(family)
 	voice.pitch_scale = randf_range(.93,1.08)
 	voice.volume_db = gain_db
 	voice.play()
 
-func knock(h):
+func footsteps_busy() -> bool:
+	return trail_active or rush_left > 0
+
+func start_trail(h):
+	trail_style = (trail_style+randi_range(1,2)) % TRAIL_TIMES.size() if trail_style >= 0 else randi_range(0,2)
+	trail_active = true
+	trail_elapsed = 0
+	trail_foot = 0
+	var floor_at: Vector3 = h.player.global_position + Vector3.UP*.12
+	var rear: Vector3 = h.camera.global_basis.z.slide(Vector3.UP).normalized()
+	trail_right = rear.cross(Vector3.DOWN)
 	var side := -1.0 if randf() < .5 else 1.0
-	var near: Vector3 = h.camera.global_position + h.camera.global_basis.z*.8
-	play_at(&"knock",near+h.camera.global_basis.x*side*2.4,-6)
-	play_at(&"rattle",near-h.camera.global_basis.x*side*3.5,-13)
+	trail_start = floor_at + rear*5.4 + trail_right*side*1.2
+	trail_end = floor_at + rear*1.25 + trail_right*side*.45
+	if trail_style == Trail.PASS:
+		trail_start = floor_at + rear*2.8 + trail_right*side*2.6
+		trail_end = floor_at + rear*.85 - trail_right*side*2.6
+
+func tick_trail(dt: float):
+	trail_elapsed += dt
+	var times: Array = TRAIL_TIMES[trail_style]
+	while trail_foot < times.size() and trail_elapsed >= times[trail_foot]:
+		var progress := float(trail_foot)/(times.size()-1)
+		var point := trail_start.lerp(trail_end,progress)
+		point += trail_right*(.12 if trail_foot%2 else -.12)
+		var family := &"soft_sole" if progress < .35 else &"heel"
+		if trail_style == Trail.HESITATE and trail_foot == 2: family = &"sole_drag"
+		if trail_style == Trail.APPROACH and trail_foot == times.size()-1: family = &"landing"
+		play_at(family,point,lerpf(-10,-5,progress))
+		trail_foot += 1
+	if trail_foot == times.size(): trail_active = false
 
 func rush(h):
 	var rear: Vector3 = h.camera.global_basis.z.slide(Vector3.UP).normalized()
@@ -66,6 +107,7 @@ func rush(h):
 
 func interrupt(cancel_audio := true):
 	rush_left = 0
+	trail_active = false
 	impact_family = &""
 	snap_active = false
 	if cancel_audio:
@@ -85,6 +127,9 @@ func tick(h,dt: float,allowed: bool):
 		if impact_delay <= 0:
 			play_at(impact_family,impact_position,impact_gain)
 			impact_family = &""
+	if trail_active:
+		tick_trail(dt)
+		return
 	next_step -= dt
 	if rush_left > 0:
 		rush_left = maxf(0,rush_left-dt)
@@ -92,7 +137,7 @@ func tick(h,dt: float,allowed: bool):
 		if next_step <= 0:
 			var point := rush_origin.lerp(rush_end,f)
 			point.x += .14 if step_index%2 else -.14
-			play_at(&"boot",point,lerpf(-11,-4,f))
+			play_at(&"heel" if step_index%2 else &"soft_sole",point,lerpf(-11,-4,f))
 			if rush_left <= .16: play_at(&"breath",rush_end,-9)
 			step_index += 1
 			next_step = lerpf(.26,.128,f)
@@ -116,7 +161,7 @@ func tick(h,dt: float,allowed: bool):
 		var f := clampf(time/duration_left,0,1)
 		h.apparition.position = path[0].lerp(path[1],f)
 		if next_step <= 0:
-			play_at(&"claw" if clip == &"Crawl" else &"boot",h.apparition.global_position,-6)
+			play_at(&"claw" if clip == &"Crawl" else &"heel",h.apparition.global_position,-6)
 			next_step = .22 if clip == &"Chase" else (.30 if clip == &"Crawl" else .64)
 	# Dither only at the edges, never materialize an idle figure in the open.
 	var alpha := minf(1,minf(time/.17,h.haunt_visual_left/.19))
@@ -202,7 +247,7 @@ func flash(h):
 	h.scare_camera.rotation.z = randf_range(-.085,.085)
 	h.scare_camera.fov = 53
 	h.scare_camera.create_tween().tween_property(h.scare_camera,"fov",34.0,.21).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	h.audio_cues.nearby(HIT)
+	h.audio_cues.nearby(next_take(&"landing"))
 	play_at(&"snarl",h.camera.global_position-h.camera.global_basis.z,-7)
 	h.mood.distort(.29,.66)
 
@@ -250,7 +295,7 @@ func burst(h, cue: Behaviour.Cue):
 			tween.tween_interval(.12)
 			tween.tween_property(view,"v_offset",-.95,.20)
 			play_at(&"ceiling",center+Vector3.UP*1.4,-4)
-			queue_impact(&"sting",center,.14,-10)
+			queue_impact(&"landing",center,.14,-6)
 		Behaviour.Cue.RISE:
 			h.haunt_visual_left = .40
 			h.scare_camera.fov = 72

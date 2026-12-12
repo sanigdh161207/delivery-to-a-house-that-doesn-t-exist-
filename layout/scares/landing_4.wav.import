@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://bjbjr07bf6oyq"
-path="res://.godot/imported/rattle_2.wav-e8c3882f9011d65167442949b3b529bd.sample"
+uid="uid://6pry7gx3l2wl"
+path="res://.godot/imported/landing_4.wav-9d4c5163372ac698c9efeac048d8379d.sample"
 
 [deps]
 
-source_file="res://layout/scares/rattle_2.wav"
-dest_files=["res://.godot/imported/rattle_2.wav-e8c3882f9011d65167442949b3b529bd.sample"]
+source_file="res://layout/scares/landing_4.wav"
+dest_files=["res://.godot/imported/landing_4.wav-9d4c5163372ac698c9efeac048d8379d.sample"]
 
 [params]
 

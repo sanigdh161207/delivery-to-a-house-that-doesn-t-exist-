@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://bprojd160ysnd"
-path="res://.godot/imported/sting_3.wav-255a973c3f3b0b3d4f8f14ac4080f989.sample"
+uid="uid://cjf63nbw0wg4t"
+path="res://.godot/imported/heel_3.wav-3c5e1c4a81d27fe193d52cce910c0878.sample"
 
 [deps]
 
-source_file="res://layout/scares/sting_3.wav"
-dest_files=["res://.godot/imported/sting_3.wav-255a973c3f3b0b3d4f8f14ac4080f989.sample"]
+source_file="res://layout/scares/heel_3.wav"
+dest_files=["res://.godot/imported/heel_3.wav-3c5e1c4a81d27fe193d52cce910c0878.sample"]
 
 [params]
 

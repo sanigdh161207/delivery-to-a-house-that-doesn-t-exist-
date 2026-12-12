@@ -871,6 +871,8 @@ func _ghost_steps(origin: Vector3, dt: float, interval: float) -> void:
 	next_step -= dt
 	if next_step <= 0.0:
 		next_step = interval
+		if !audio_cues.entity_footsteps:
+			step_audio.stream = stalker.next_take(&"heel" if behaviour.is_hunting() else &"soft_sole")
 		step_audio.play()
 
 func _mask_outline() -> void:
@@ -894,7 +896,7 @@ func _tick_horror(dt: float) -> void:
 	var can_present := !blackout and !protected and !keypad_open and !inspection.visible
 	var allowed := can_present and painting_silence <= 0.0 and light_return_glimpse <= 0.0
 	stalker.tick(self,dt,allowed)
-	var free := allowed and haunt_visual_left <= 0 and stalker.rush_left <= 0
+	var free := allowed and haunt_visual_left <= 0 and !stalker.footsteps_busy()
 	if free and stalker.pending != &"" and behaviour._cue_left < 1.0:
 		if stalker.cross_hall(self,stalker.pending):
 			behaviour._cue_left = 2.5
@@ -907,7 +909,7 @@ func _tick_horror(dt: float) -> void:
 	_sync_ghost_visibility()
 
 func _present_ghost_cue(cue: GhostBehaviour.Cue) -> void:
-	if cue == GhostBehaviour.Cue.NONE or haunt_visual_left > 0 or stalker.rush_left > 0:
+	if cue == GhostBehaviour.Cue.NONE or haunt_visual_left > 0 or stalker.footsteps_busy():
 		return
 	match cue:
 		GhostBehaviour.Cue.CROSS,GhostBehaviour.Cue.RUN,GhostBehaviour.Cue.CRAWL:
@@ -917,12 +919,12 @@ func _present_ghost_cue(cue: GhostBehaviour.Cue) -> void:
 				stalker.pending = action
 				if !stalker.peek(self): stalker.rush(self)
 		GhostBehaviour.Cue.SNAP:
-			if !stalker.snap(self): stalker.knock(self)
-		GhostBehaviour.Cue.KNOCK:
-			stalker.knock(self)
+			if !stalker.snap(self): stalker.start_trail(self)
+		GhostBehaviour.Cue.FOOTSTEPS:
+			stalker.start_trail(self)
 		GhostBehaviour.Cue.SWIPE,GhostBehaviour.Cue.DROP,GhostBehaviour.Cue.RISE:
 			if stalker.burst_lock > 0:
-				if !stalker.snap(self): stalker.knock(self)
+				if !stalker.snap(self): stalker.start_trail(self)
 			else:
 				stalker.burst(self,cue)
 		GhostBehaviour.Cue.FACE:
@@ -949,7 +951,7 @@ func _tick_painting_haunts(dt: float) -> void:
 	if (opening.phase != DeliveryOpening.Phase.COMPLETE or _inside_safe(player.position)
 		or keypad_open or inspection.visible or blackout or painting_silence > 0.0):
 		return
-	if haunt_visual_left > 0 or stalker.rush_left > 0: return
+	if haunt_visual_left > 0 or stalker.footsteps_busy(): return
 	match haunts.tick(dt):
 		PaintingHaunts.Cue.NOISE:
 			_play_haunt_noise()
@@ -968,7 +970,7 @@ func _play_haunt_noise() -> void:
 		if sample != null and !samples.has(sample):
 			samples.append(sample)
 	if samples.is_empty():
-		stalker.knock(self)
+		stalker.start_trail(self)
 		return
 	var origins: Array[Vector3] = []
 	for id in nav.get_point_ids():

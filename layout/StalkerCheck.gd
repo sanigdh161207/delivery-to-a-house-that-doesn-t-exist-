@@ -46,6 +46,20 @@ func run():
 		print(action,h.apparition.position,h.stalker.path)
 		await shot(String(action))
 		h._clear_haunt_visual()
+	var seen := {}
+	for attempt in 18:
+		h.stalker.start_trail(h)
+		seen[h.stalker.trail_style] = true
+		for frame in 210: h.stalker.tick(h,1.0/60,true)
+		assert(!h.stalker.footsteps_busy())
+		assert(h.stalker.trail_foot == h.stalker.TRAIL_TIMES[h.stalker.trail_style].size())
+		if seen.size() == 3: break
+	assert(seen.size() == 3)
+	h.stalker.start_trail(h)
+	h.stalker.tick(h,.7,true)
+	h.stalker.tick(h,.01,false)
+	assert(!h.stalker.footsteps_busy())
+	print("PASS approaching, crossing and hesitant footfalls plus cancellation")
 	h.stalker.rush(h)
 	for i in 100: h.stalker.tick(h,.016,true)
 	assert(h.stalker.step_index>=7 and !is_instance_valid(h.apparition))
@@ -72,7 +86,7 @@ func run():
 		var previous: int = h.stalker.previous_take[family]
 		h.stalker.play_at(family,h.camera.global_position,-12)
 		assert(previous != h.stalker.previous_take[family])
-	print("PASS four rapid scares, delayed impact, cancellation and all twelve sound families")
+	print("PASS four rapid scares, delayed impact, cancellation and all sound families")
 	h.stalker.face_lock = 0
 	h.stalker.flash(h)
 	assert(!h.capture_started and h.haunting_scare)

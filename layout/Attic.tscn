@@ -1,0 +1,557 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environment/07 Surface textures/Worn pine floor.png" id="Tex_Oak"]
+[ext_resource type="Texture2D" path="res://assets/environment/visual_reset/HouseVisual_plaster.jpg" id="Tex_Ceiling"]
+[ext_resource type="Texture2D" path="res://assets/environment/07 Surface textures/Peeling wood.png" id="Tex_Trim"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_Oak"]
+albedo_color = Color(0.88, 0.85, 0.81, 1)
+albedo_texture = ExtResource("Tex_Oak")
+texture_filter = 2
+roughness = 0.92
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Ceiling"]
+albedo_color = Color(0.51, 0.48, 0.42, 1)
+albedo_texture = ExtResource("Tex_Ceiling")
+texture_filter = 2
+roughness = 0.92
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.65, 0.65, 0.65)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Trim"]
+albedo_color = Color(0.54, 0.39, 0.26, 1)
+albedo_texture = ExtResource("Tex_Trim")
+texture_filter = 2
+roughness = 0.92
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+
+[sub_resource type="BoxMesh" id="Mesh_1"]
+material = SubResource("Mat_Oak")
+size = Vector3(3.1, 0.14, 8.43)
+
+[sub_resource type="BoxMesh" id="Mesh_2"]
+material = SubResource("Mat_Ceiling")
+size = Vector3(3.1, 0.12, 8.43)
+
+[sub_resource type="BoxMesh" id="Mesh_3"]
+material = SubResource("Mat_Oak")
+size = Vector3(5.7, 0.14, 5.37)
+
+[sub_resource type="BoxMesh" id="Mesh_4"]
+material = SubResource("Mat_Ceiling")
+size = Vector3(5.7, 0.12, 5.37)
+
+[sub_resource type="BoxMesh" id="Mesh_5"]
+material = SubResource("Mat_Oak")
+size = Vector3(4.75, 0.14, 5.37)
+
+[sub_resource type="BoxMesh" id="Mesh_6"]
+material = SubResource("Mat_Ceiling")
+size = Vector3(4.75, 0.12, 5.37)
+
+[sub_resource type="BoxMesh" id="Mesh_7"]
+material = SubResource("Mat_Oak")
+size = Vector3(3.1, 0.14, 1.2)
+
+[sub_resource type="BoxMesh" id="Mesh_8"]
+material = SubResource("Mat_Ceiling")
+size = Vector3(3.1, 0.12, 1.2)
+
+[sub_resource type="BoxMesh" id="Mesh_9"]
+material = SubResource("Mat_Oak")
+size = Vector3(1.54, 0.14, 4.05)
+
+[sub_resource type="BoxMesh" id="Mesh_10"]
+material = SubResource("Mat_Ceiling")
+size = Vector3(1.54, 0.12, 4.05)
+
+[sub_resource type="BoxMesh" id="Mesh_11"]
+material = SubResource("Mat_Trim")
+size = Vector3(0.16, 2.6, 5.37)
+
+[sub_resource type="BoxMesh" id="Mesh_12"]
+material = SubResource("Mat_Trim")
+size = Vector3(0.196, 0.095, 5.37)
+
+[sub_resource type="BoxMesh" id="Mesh_13"]
+material = SubResource("Mat_Trim")
+size = Vector3(5.7, 2.6, 0.16)
+
+[sub_resource type="BoxMesh" id="Mesh_14"]
+material = SubResource("Mat_Trim")
+size = Vector3(5.7, 0.095, 0.196)
+
+[sub_resource type="BoxMesh" id="Mesh_15"]
+material = SubResource("Mat_Trim")
+size = Vector3(0.16, 2.6, 2.35)
+
+[sub_resource type="BoxMesh" id="Mesh_16"]
+material = SubResource("Mat_Trim")
+size = Vector3(0.196, 0.095, 2.35)
+
+[sub_resource type="BoxMesh" id="Mesh_17"]
+material = SubResource("Mat_Trim")
+size = Vector3(0.16, 0.5, 1.12)
+
+[sub_resource type="BoxMesh" id="Mesh_18"]
+material = SubResource("Mat_Trim")
+size = Vector3(0.16, 2.6, 4.96)
+
+[sub_resource type="BoxMesh" id="Mesh_19"]
+material = SubResource("Mat_Trim")
+size = Vector3(0.196, 0.095, 4.96)
+
+[sub_resource type="BoxMesh" id="Mesh_20"]
+material = SubResource("Mat_Trim")
+size = Vector3(4.75, 2.6, 0.16)
+
+[sub_resource type="BoxMesh" id="Mesh_21"]
+material = SubResource("Mat_Trim")
+size = Vector3(4.75, 0.095, 0.196)
+
+[sub_resource type="BoxMesh" id="Mesh_22"]
+material = SubResource("Mat_Trim")
+size = Vector3(3.1, 2.6, 0.16)
+
+[sub_resource type="BoxMesh" id="Mesh_23"]
+material = SubResource("Mat_Trim")
+size = Vector3(3.1, 0.095, 0.196)
+
+[sub_resource type="BoxMesh" id="Mesh_24"]
+material = SubResource("Mat_Trim")
+size = Vector3(7.26, 2.6, 0.16)
+
+[sub_resource type="BoxMesh" id="Mesh_25"]
+material = SubResource("Mat_Trim")
+size = Vector3(7.26, 0.095, 0.196)
+
+[sub_resource type="BoxMesh" id="Mesh_26"]
+material = SubResource("Mat_Trim")
+size = Vector3(0.16, 2.6, 5.25)
+
+[sub_resource type="BoxMesh" id="Mesh_27"]
+material = SubResource("Mat_Trim")
+size = Vector3(0.196, 0.095, 5.25)
+
+[sub_resource type="BoxMesh" id="Mesh_28"]
+material = SubResource("Mat_Trim")
+size = Vector3(0.16, 1.05, 4.08)
+
+[sub_resource type="BoxMesh" id="Mesh_29"]
+material = SubResource("Mat_Trim")
+size = Vector3(0.196, 0.095, 4.08)
+
+[sub_resource type="BoxShape3D" id="Shape_1"]
+size = Vector3(3.1, 0.14, 8.43)
+
+[sub_resource type="BoxShape3D" id="Shape_2"]
+size = Vector3(5.7, 0.14, 5.37)
+
+[sub_resource type="BoxShape3D" id="Shape_3"]
+size = Vector3(4.75, 0.14, 5.37)
+
+[sub_resource type="BoxShape3D" id="Shape_4"]
+size = Vector3(3.1, 0.14, 1.2)
+
+[sub_resource type="BoxShape3D" id="Shape_5"]
+size = Vector3(1.54, 0.14, 4.05)
+
+[sub_resource type="BoxShape3D" id="Shape_6"]
+size = Vector3(0.16, 2.6, 5.37)
+
+[sub_resource type="BoxShape3D" id="Shape_7"]
+size = Vector3(5.7, 2.6, 0.16)
+
+[sub_resource type="BoxShape3D" id="Shape_8"]
+size = Vector3(0.16, 2.6, 2.35)
+
+[sub_resource type="BoxShape3D" id="Shape_9"]
+size = Vector3(0.16, 0.5, 1.12)
+
+[sub_resource type="BoxShape3D" id="Shape_10"]
+size = Vector3(0.16, 2.6, 4.96)
+
+[sub_resource type="BoxShape3D" id="Shape_11"]
+size = Vector3(4.75, 2.6, 0.16)
+
+[sub_resource type="BoxShape3D" id="Shape_12"]
+size = Vector3(3.1, 2.6, 0.16)
+
+[sub_resource type="BoxShape3D" id="Shape_13"]
+size = Vector3(7.26, 2.6, 0.16)
+
+[sub_resource type="BoxShape3D" id="Shape_14"]
+size = Vector3(0.16, 2.6, 5.25)
+
+[sub_resource type="BoxShape3D" id="Shape_15"]
+size = Vector3(0.16, 1.05, 4.08)
+
+[node name="Attic" type="Node3D"]
+
+[node name="DustyStorageFloor" type="Node3D" parent="."]
+position = Vector3(0.1, 2.98, -7.935)
+
+[node name="Surface" type="MeshInstance3D" parent="DustyStorageFloor"]
+mesh = SubResource("Mesh_1")
+
+[node name="Body" type="StaticBody3D" parent="DustyStorageFloor"]
+
+[node name="Solid" type="CollisionShape3D" parent="DustyStorageFloor/Body"]
+shape = SubResource("Shape_1")
+
+[node name="DustyStorageCeiling" type="Node3D" parent="."]
+position = Vector3(0.1, 5.7, -7.935)
+
+[node name="Surface" type="MeshInstance3D" parent="DustyStorageCeiling"]
+mesh = SubResource("Mesh_2")
+
+[node name="RaftersFloor" type="Node3D" parent="."]
+position = Vector3(-4.3, 2.98, -9.465)
+
+[node name="Surface" type="MeshInstance3D" parent="RaftersFloor"]
+mesh = SubResource("Mesh_3")
+
+[node name="Body" type="StaticBody3D" parent="RaftersFloor"]
+
+[node name="Solid" type="CollisionShape3D" parent="RaftersFloor/Body"]
+shape = SubResource("Shape_2")
+
+[node name="RaftersCeiling" type="Node3D" parent="."]
+position = Vector3(-4.3, 5.7, -9.465)
+
+[node name="Surface" type="MeshInstance3D" parent="RaftersCeiling"]
+mesh = SubResource("Mesh_4")
+
+[node name="SecretFloor" type="Node3D" parent="."]
+position = Vector3(4.025, 2.98, -9.465)
+
+[node name="Surface" type="MeshInstance3D" parent="SecretFloor"]
+mesh = SubResource("Mesh_5")
+
+[node name="Body" type="StaticBody3D" parent="SecretFloor"]
+
+[node name="Solid" type="CollisionShape3D" parent="SecretFloor/Body"]
+shape = SubResource("Shape_3")
+
+[node name="SecretCeiling" type="Node3D" parent="."]
+position = Vector3(4.025, 5.7, -9.465)
+
+[node name="Surface" type="MeshInstance3D" parent="SecretCeiling"]
+mesh = SubResource("Mesh_6")
+
+[node name="TopLandingFloor" type="Node3D" parent="."]
+position = Vector3(0.1, 2.98, -16.8)
+
+[node name="Surface" type="MeshInstance3D" parent="TopLandingFloor"]
+mesh = SubResource("Mesh_7")
+
+[node name="Body" type="StaticBody3D" parent="TopLandingFloor"]
+
+[node name="Solid" type="CollisionShape3D" parent="TopLandingFloor/Body"]
+shape = SubResource("Shape_4")
+
+[node name="TopLandingCeiling" type="Node3D" parent="."]
+position = Vector3(0.1, 5.7, -16.8)
+
+[node name="Surface" type="MeshInstance3D" parent="TopLandingCeiling"]
+mesh = SubResource("Mesh_8")
+
+[node name="AtticStairReturnFloor" type="Node3D" parent="."]
+position = Vector3(0.88, 2.98, -14.175)
+
+[node name="Surface" type="MeshInstance3D" parent="AtticStairReturnFloor"]
+mesh = SubResource("Mesh_9")
+
+[node name="Body" type="StaticBody3D" parent="AtticStairReturnFloor"]
+
+[node name="Solid" type="CollisionShape3D" parent="AtticStairReturnFloor/Body"]
+shape = SubResource("Shape_5")
+
+[node name="AtticStairReturnCeiling" type="Node3D" parent="."]
+position = Vector3(0.88, 5.7, -14.175)
+
+[node name="Surface" type="MeshInstance3D" parent="AtticStairReturnCeiling"]
+mesh = SubResource("Mesh_10")
+
+[node name="RaftersWest" type="Node3D" parent="."]
+position = Vector3(-7.15, 4.35, -9.465)
+
+[node name="Surface" type="MeshInstance3D" parent="RaftersWest"]
+mesh = SubResource("Mesh_11")
+
+[node name="Body" type="StaticBody3D" parent="RaftersWest"]
+
+[node name="Solid" type="CollisionShape3D" parent="RaftersWest/Body"]
+shape = SubResource("Shape_6")
+
+[node name="RaftersWestBase" type="Node3D" parent="."]
+position = Vector3(-7.15, 3.0975, -9.465)
+
+[node name="Surface" type="MeshInstance3D" parent="RaftersWestBase"]
+mesh = SubResource("Mesh_12")
+
+[node name="RaftersSouth" type="Node3D" parent="."]
+position = Vector3(-4.3, 4.35, -6.78)
+
+[node name="Surface" type="MeshInstance3D" parent="RaftersSouth"]
+mesh = SubResource("Mesh_13")
+
+[node name="Body" type="StaticBody3D" parent="RaftersSouth"]
+
+[node name="Solid" type="CollisionShape3D" parent="RaftersSouth/Body"]
+shape = SubResource("Shape_7")
+
+[node name="RaftersSouthBase" type="Node3D" parent="."]
+position = Vector3(-4.3, 3.0975, -6.78)
+
+[node name="Surface" type="MeshInstance3D" parent="RaftersSouthBase"]
+mesh = SubResource("Mesh_14")
+
+[node name="RaftersJoinPier0" type="Node3D" parent="."]
+position = Vector3(-1.45, 4.35, -10.975)
+
+[node name="Surface" type="MeshInstance3D" parent="RaftersJoinPier0"]
+mesh = SubResource("Mesh_15")
+
+[node name="Body" type="StaticBody3D" parent="RaftersJoinPier0"]
+
+[node name="Solid" type="CollisionShape3D" parent="RaftersJoinPier0/Body"]
+shape = SubResource("Shape_8")
+
+[node name="RaftersJoinBase0" type="Node3D" parent="."]
+position = Vector3(-1.45, 3.0975, -10.975)
+
+[node name="Surface" type="MeshInstance3D" parent="RaftersJoinBase0"]
+mesh = SubResource("Mesh_16")
+
+[node name="RaftersJoinHeader0" type="Node3D" parent="."]
+position = Vector3(-1.45, 5.4, -9.24)
+
+[node name="Surface" type="MeshInstance3D" parent="RaftersJoinHeader0"]
+mesh = SubResource("Mesh_17")
+
+[node name="Body" type="StaticBody3D" parent="RaftersJoinHeader0"]
+
+[node name="Solid" type="CollisionShape3D" parent="RaftersJoinHeader0/Body"]
+shape = SubResource("Shape_9")
+
+[node name="RaftersJoin" type="Node3D" parent="."]
+position = Vector3(-1.45, 4.35, -6.2)
+
+[node name="Surface" type="MeshInstance3D" parent="RaftersJoin"]
+mesh = SubResource("Mesh_18")
+
+[node name="Body" type="StaticBody3D" parent="RaftersJoin"]
+
+[node name="Solid" type="CollisionShape3D" parent="RaftersJoin/Body"]
+shape = SubResource("Shape_10")
+
+[node name="RaftersJoinBase" type="Node3D" parent="."]
+position = Vector3(-1.45, 3.0975, -6.2)
+
+[node name="Surface" type="MeshInstance3D" parent="RaftersJoinBase"]
+mesh = SubResource("Mesh_19")
+
+[node name="SecretEast" type="Node3D" parent="."]
+position = Vector3(6.4, 4.35, -9.465)
+
+[node name="Surface" type="MeshInstance3D" parent="SecretEast"]
+mesh = SubResource("Mesh_11")
+
+[node name="Body" type="StaticBody3D" parent="SecretEast"]
+
+[node name="Solid" type="CollisionShape3D" parent="SecretEast/Body"]
+shape = SubResource("Shape_6")
+
+[node name="SecretEastBase" type="Node3D" parent="."]
+position = Vector3(6.4, 3.0975, -9.465)
+
+[node name="Surface" type="MeshInstance3D" parent="SecretEastBase"]
+mesh = SubResource("Mesh_12")
+
+[node name="SecretSouth" type="Node3D" parent="."]
+position = Vector3(4.025, 4.35, -6.78)
+
+[node name="Surface" type="MeshInstance3D" parent="SecretSouth"]
+mesh = SubResource("Mesh_20")
+
+[node name="Body" type="StaticBody3D" parent="SecretSouth"]
+
+[node name="Solid" type="CollisionShape3D" parent="SecretSouth/Body"]
+shape = SubResource("Shape_11")
+
+[node name="SecretSouthBase" type="Node3D" parent="."]
+position = Vector3(4.025, 3.0975, -6.78)
+
+[node name="Surface" type="MeshInstance3D" parent="SecretSouthBase"]
+mesh = SubResource("Mesh_21")
+
+[node name="SecretJoinPier0" type="Node3D" parent="."]
+position = Vector3(1.65, 4.35, -10.975)
+
+[node name="Surface" type="MeshInstance3D" parent="SecretJoinPier0"]
+mesh = SubResource("Mesh_15")
+
+[node name="Body" type="StaticBody3D" parent="SecretJoinPier0"]
+
+[node name="Solid" type="CollisionShape3D" parent="SecretJoinPier0/Body"]
+shape = SubResource("Shape_8")
+
+[node name="SecretJoinBase0" type="Node3D" parent="."]
+position = Vector3(1.65, 3.0975, -10.975)
+
+[node name="Surface" type="MeshInstance3D" parent="SecretJoinBase0"]
+mesh = SubResource("Mesh_16")
+
+[node name="SecretJoinHeader0" type="Node3D" parent="."]
+position = Vector3(1.65, 5.4, -9.24)
+
+[node name="Surface" type="MeshInstance3D" parent="SecretJoinHeader0"]
+mesh = SubResource("Mesh_17")
+
+[node name="Body" type="StaticBody3D" parent="SecretJoinHeader0"]
+
+[node name="Solid" type="CollisionShape3D" parent="SecretJoinHeader0/Body"]
+shape = SubResource("Shape_9")
+
+[node name="SecretJoin" type="Node3D" parent="."]
+position = Vector3(1.65, 4.35, -6.2)
+
+[node name="Surface" type="MeshInstance3D" parent="SecretJoin"]
+mesh = SubResource("Mesh_18")
+
+[node name="Body" type="StaticBody3D" parent="SecretJoin"]
+
+[node name="Solid" type="CollisionShape3D" parent="SecretJoin/Body"]
+shape = SubResource("Shape_10")
+
+[node name="SecretJoinBase" type="Node3D" parent="."]
+position = Vector3(1.65, 3.0975, -6.2)
+
+[node name="Surface" type="MeshInstance3D" parent="SecretJoinBase"]
+mesh = SubResource("Mesh_19")
+
+[node name="StorageSouth" type="Node3D" parent="."]
+position = Vector3(0.1, 4.35, -3.72)
+
+[node name="Surface" type="MeshInstance3D" parent="StorageSouth"]
+mesh = SubResource("Mesh_22")
+
+[node name="Body" type="StaticBody3D" parent="StorageSouth"]
+
+[node name="Solid" type="CollisionShape3D" parent="StorageSouth/Body"]
+shape = SubResource("Shape_12")
+
+[node name="StorageSouthBase" type="Node3D" parent="."]
+position = Vector3(0.1, 3.0975, -3.72)
+
+[node name="Surface" type="MeshInstance3D" parent="StorageSouthBase"]
+mesh = SubResource("Mesh_23")
+
+[node name="AtticNorthWest" type="Node3D" parent="."]
+position = Vector3(-3.52, 4.35, -12.15)
+
+[node name="Surface" type="MeshInstance3D" parent="AtticNorthWest"]
+mesh = SubResource("Mesh_24")
+
+[node name="Body" type="StaticBody3D" parent="AtticNorthWest"]
+
+[node name="Solid" type="CollisionShape3D" parent="AtticNorthWest/Body"]
+shape = SubResource("Shape_13")
+
+[node name="AtticNorthWestBase" type="Node3D" parent="."]
+position = Vector3(-3.52, 3.0975, -12.15)
+
+[node name="Surface" type="MeshInstance3D" parent="AtticNorthWestBase"]
+mesh = SubResource("Mesh_25")
+
+[node name="AtticNorthEast" type="Node3D" parent="."]
+position = Vector3(4.025, 4.35, -12.15)
+
+[node name="Surface" type="MeshInstance3D" parent="AtticNorthEast"]
+mesh = SubResource("Mesh_20")
+
+[node name="Body" type="StaticBody3D" parent="AtticNorthEast"]
+
+[node name="Solid" type="CollisionShape3D" parent="AtticNorthEast/Body"]
+shape = SubResource("Shape_11")
+
+[node name="AtticNorthEastBase" type="Node3D" parent="."]
+position = Vector3(4.025, 3.0975, -12.15)
+
+[node name="Surface" type="MeshInstance3D" parent="AtticNorthEastBase"]
+mesh = SubResource("Mesh_21")
+
+[node name="AtticLandingNorth" type="Node3D" parent="."]
+position = Vector3(0.1, 4.35, -17.4)
+
+[node name="Surface" type="MeshInstance3D" parent="AtticLandingNorth"]
+mesh = SubResource("Mesh_22")
+
+[node name="Body" type="StaticBody3D" parent="AtticLandingNorth"]
+
+[node name="Solid" type="CollisionShape3D" parent="AtticLandingNorth/Body"]
+shape = SubResource("Shape_12")
+
+[node name="AtticLandingNorthBase" type="Node3D" parent="."]
+position = Vector3(0.1, 3.0975, -17.4)
+
+[node name="Surface" type="MeshInstance3D" parent="AtticLandingNorthBase"]
+mesh = SubResource("Mesh_23")
+
+[node name="StairSideUpperWest" type="Node3D" parent="."]
+position = Vector3(-1.45, 4.35, -14.775)
+
+[node name="Surface" type="MeshInstance3D" parent="StairSideUpperWest"]
+mesh = SubResource("Mesh_26")
+
+[node name="Body" type="StaticBody3D" parent="StairSideUpperWest"]
+
+[node name="Solid" type="CollisionShape3D" parent="StairSideUpperWest/Body"]
+shape = SubResource("Shape_14")
+
+[node name="StairSideUpperWestBase" type="Node3D" parent="."]
+position = Vector3(-1.45, 3.0975, -14.775)
+
+[node name="Surface" type="MeshInstance3D" parent="StairSideUpperWestBase"]
+mesh = SubResource("Mesh_27")
+
+[node name="StairSideUpperEast" type="Node3D" parent="."]
+position = Vector3(1.65, 4.35, -14.775)
+
+[node name="Surface" type="MeshInstance3D" parent="StairSideUpperEast"]
+mesh = SubResource("Mesh_26")
+
+[node name="Body" type="StaticBody3D" parent="StairSideUpperEast"]
+
+[node name="Solid" type="CollisionShape3D" parent="StairSideUpperEast/Body"]
+shape = SubResource("Shape_14")
+
+[node name="StairSideUpperEastBase" type="Node3D" parent="."]
+position = Vector3(1.65, 3.0975, -14.775)
+
+[node name="Surface" type="MeshInstance3D" parent="StairSideUpperEastBase"]
+mesh = SubResource("Mesh_27")
+
+[node name="StairRail" type="Node3D" parent="."]
+position = Vector3(0.07, 3.575, -14.19)
+
+[node name="Surface" type="MeshInstance3D" parent="StairRail"]
+mesh = SubResource("Mesh_28")
+
+[node name="Body" type="StaticBody3D" parent="StairRail"]
+
+[node name="Solid" type="CollisionShape3D" parent="StairRail/Body"]
+shape = SubResource("Shape_15")
+
+[node name="StairRailBase" type="Node3D" parent="."]
+position = Vector3(0.07, 3.0975, -14.19)
+
+[node name="Surface" type="MeshInstance3D" parent="StairRailBase"]
+mesh = SubResource("Mesh_29")

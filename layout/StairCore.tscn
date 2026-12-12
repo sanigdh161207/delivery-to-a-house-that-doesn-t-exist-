@@ -1,0 +1,224 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environment/visual_reset/HouseVisual_plaster.jpg" id="Tex_Plaster"]
+[ext_resource type="Texture2D" path="res://assets/environment/07 Surface textures/Peeling wood.png" id="Tex_Trim"]
+[ext_resource type="Texture2D" path="res://assets/environment/07 Surface textures/Brushed basement concrete.png" id="Tex_Concrete"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_Plaster"]
+albedo_color = Color(0.76, 0.68, 0.57, 1)
+albedo_texture = ExtResource("Tex_Plaster")
+texture_filter = 2
+roughness = 0.92
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.65, 0.65, 0.65)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Trim"]
+albedo_color = Color(0.54, 0.39, 0.26, 1)
+albedo_texture = ExtResource("Tex_Trim")
+texture_filter = 2
+roughness = 0.92
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Concrete"]
+albedo_color = Color(0.67, 0.7, 0.7, 1)
+albedo_texture = ExtResource("Tex_Concrete")
+texture_filter = 2
+roughness = 0.92
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+
+[sub_resource type="BoxMesh" id="Mesh_1"]
+material = SubResource("Mat_Plaster")
+size = Vector3(0.16, 3.04, 1.17)
+
+[sub_resource type="BoxMesh" id="Mesh_2"]
+material = SubResource("Mat_Trim")
+size = Vector3(0.196, 0.095, 1.17)
+
+[sub_resource type="BoxMesh" id="Mesh_3"]
+material = SubResource("Mat_Trim")
+size = Vector3(0.16, 1.2, 4.2)
+
+[sub_resource type="BoxMesh" id="Mesh_4"]
+material = SubResource("Mat_Trim")
+size = Vector3(0.196, 0.095, 4.2)
+
+[sub_resource type="BoxMesh" id="Mesh_5"]
+material = SubResource("Mat_Plaster")
+size = Vector3(3.1, 2.76, 0.16)
+
+[sub_resource type="BoxMesh" id="Mesh_6"]
+material = SubResource("Mat_Trim")
+size = Vector3(3.1, 0.095, 0.196)
+
+[sub_resource type="BoxMesh" id="Mesh_7"]
+material = SubResource("Mat_Concrete")
+size = Vector3(0.14, 3.06, 4.32)
+
+[sub_resource type="BoxMesh" id="Mesh_8"]
+material = SubResource("Mat_Concrete")
+size = Vector3(1.54, 3.02, 0.14)
+
+[sub_resource type="BoxShape3D" id="Shape_1"]
+size = Vector3(1.4, 0.15, 5.62)
+
+[sub_resource type="BoxShape3D" id="Shape_2"]
+size = Vector3(0.16, 3.04, 1.17)
+
+[sub_resource type="BoxShape3D" id="Shape_3"]
+size = Vector3(0.16, 1.2, 4.2)
+
+[sub_resource type="BoxShape3D" id="Shape_4"]
+size = Vector3(3.1, 2.76, 0.16)
+
+[sub_resource type="BoxShape3D" id="Shape_5"]
+size = Vector3(0.14, 3.06, 4.32)
+
+[sub_resource type="BoxShape3D" id="Shape_6"]
+size = Vector3(1.54, 3.02, 0.14)
+
+[sub_resource type="BoxShape3D" id="Shape_Down"]
+size = Vector3(1.4, 0.15, 4.256)
+
+[sub_resource type="BoxShape3D" id="Shape_Landing"]
+size = Vector3(1.55, 0.14, 1.24)
+
+[sub_resource type="BoxMesh" id="Mesh_Landing"]
+material = SubResource("Mat_Trim")
+size = Vector3(1.55, 0.14, 1.24)
+
+[node name="StairCore" type="Node3D"]
+
+[node name="BathroomLanding" type="Node3D" parent="."]
+position = Vector3(0.875, -0.07, -12.71)
+
+[node name="Surface" type="MeshInstance3D" parent="BathroomLanding"]
+mesh = SubResource("Mesh_Landing")
+
+[node name="Body" type="StaticBody3D" parent="BathroomLanding"]
+
+[node name="Solid" type="CollisionShape3D" parent="BathroomLanding/Body"]
+shape = SubResource("Shape_Landing")
+
+[node name="UpRamp" type="Node3D" parent="."]
+position = Vector3(-0.7, 1.49, -14.046)
+rotation = Vector3(0.652, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="UpRamp"]
+
+[node name="Solid" type="CollisionShape3D" parent="UpRamp/Body"]
+shape = SubResource("Shape_1")
+
+[node name="DownRamp" type="Node3D" parent="."]
+position = Vector3(0.86, -1.581, -14.798)
+rotation = Vector3(-0.798, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="DownRamp"]
+
+[node name="Solid" type="CollisionShape3D" parent="DownRamp/Body"]
+shape = SubResource("Shape_Down")
+
+[node name="ShaftLeft" type="Node3D" parent="."]
+position = Vector3(-1.45, 1.52, -15.755)
+
+[node name="Surface" type="MeshInstance3D" parent="ShaftLeft"]
+mesh = SubResource("Mesh_1")
+
+[node name="Body" type="StaticBody3D" parent="ShaftLeft"]
+
+[node name="Solid" type="CollisionShape3D" parent="ShaftLeft/Body"]
+shape = SubResource("Shape_2")
+
+[node name="ShaftLeftBase" type="Node3D" parent="."]
+position = Vector3(-1.45, 0.0475, -15.755)
+
+[node name="Surface" type="MeshInstance3D" parent="ShaftLeftBase"]
+mesh = SubResource("Mesh_2")
+
+[node name="ShaftRight" type="Node3D" parent="."]
+position = Vector3(1.65, 1.52, -15.755)
+
+[node name="Surface" type="MeshInstance3D" parent="ShaftRight"]
+mesh = SubResource("Mesh_1")
+
+[node name="Body" type="StaticBody3D" parent="ShaftRight"]
+
+[node name="Solid" type="CollisionShape3D" parent="ShaftRight/Body"]
+shape = SubResource("Shape_2")
+
+[node name="ShaftRightBase" type="Node3D" parent="."]
+position = Vector3(1.65, 0.0475, -15.755)
+
+[node name="Surface" type="MeshInstance3D" parent="ShaftRightBase"]
+mesh = SubResource("Mesh_2")
+
+[node name="GroundLandingRail" type="Node3D" parent="."]
+position = Vector3(0.07, 0.6, -14.2)
+
+[node name="Surface" type="MeshInstance3D" parent="GroundLandingRail"]
+mesh = SubResource("Mesh_3")
+
+[node name="Body" type="StaticBody3D" parent="GroundLandingRail"]
+
+[node name="Solid" type="CollisionShape3D" parent="GroundLandingRail/Body"]
+shape = SubResource("Shape_3")
+
+[node name="GroundLandingRailBase" type="Node3D" parent="."]
+position = Vector3(0.07, 0.0475, -14.2)
+
+[node name="Surface" type="MeshInstance3D" parent="GroundLandingRailBase"]
+mesh = SubResource("Mesh_4")
+
+[node name="GroundRear" type="Node3D" parent="."]
+position = Vector3(0.1, 1.38, -16.48)
+
+[node name="Surface" type="MeshInstance3D" parent="GroundRear"]
+mesh = SubResource("Mesh_5")
+
+[node name="Body" type="StaticBody3D" parent="GroundRear"]
+
+[node name="Solid" type="CollisionShape3D" parent="GroundRear/Body"]
+shape = SubResource("Shape_4")
+
+[node name="GroundRearBase" type="Node3D" parent="."]
+position = Vector3(0.1, 0.0475, -16.38)
+
+[node name="Surface" type="MeshInstance3D" parent="GroundRearBase"]
+mesh = SubResource("Mesh_6")
+
+[node name="ShaftWestLower" type="Node3D" parent="."]
+position = Vector3(0.07, -1.48, -14.2)
+
+[node name="Surface" type="MeshInstance3D" parent="ShaftWestLower"]
+mesh = SubResource("Mesh_7")
+
+[node name="Body" type="StaticBody3D" parent="ShaftWestLower"]
+
+[node name="Solid" type="CollisionShape3D" parent="ShaftWestLower/Body"]
+shape = SubResource("Shape_5")
+
+[node name="ShaftEastLower" type="Node3D" parent="."]
+position = Vector3(1.65, -1.48, -14.2)
+
+[node name="Surface" type="MeshInstance3D" parent="ShaftEastLower"]
+mesh = SubResource("Mesh_7")
+
+[node name="Body" type="StaticBody3D" parent="ShaftEastLower"]
+
+[node name="Solid" type="CollisionShape3D" parent="ShaftEastLower/Body"]
+shape = SubResource("Shape_5")
+
+[node name="ShaftLowerClosedEnd" type="Node3D" parent="."]
+position = Vector3(0.86, -1.49, -12.04)
+
+[node name="Surface" type="MeshInstance3D" parent="ShaftLowerClosedEnd"]
+mesh = SubResource("Mesh_8")
+
+[node name="Body" type="StaticBody3D" parent="ShaftLowerClosedEnd"]
+
+[node name="Solid" type="CollisionShape3D" parent="ShaftLowerClosedEnd/Body"]
+shape = SubResource("Shape_6")

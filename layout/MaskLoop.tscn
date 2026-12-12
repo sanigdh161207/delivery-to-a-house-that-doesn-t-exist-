@@ -1,0 +1,146 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environment/07 Surface textures/Brushed basement concrete.png" id="Tex_Concrete"]
+[ext_resource type="Texture2D" path="res://assets/environment/visual_reset/HouseVisual_plaster.jpg" id="Tex_Ceiling"]
+[ext_resource type="Texture2D" path="res://assets/environment/07 Surface textures/Peeling wood.png" id="Tex_Trim"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_Concrete"]
+albedo_color = Color(0.67, 0.7, 0.7, 1)
+albedo_texture = ExtResource("Tex_Concrete")
+texture_filter = 2
+roughness = 0.92
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Ceiling"]
+albedo_color = Color(0.51, 0.48, 0.42, 1)
+albedo_texture = ExtResource("Tex_Ceiling")
+texture_filter = 2
+roughness = 0.92
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.65, 0.65, 0.65)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Trim"]
+albedo_color = Color(0.54, 0.39, 0.26, 1)
+albedo_texture = ExtResource("Tex_Trim")
+texture_filter = 2
+roughness = 0.92
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+
+[sub_resource type="BoxMesh" id="Mesh_1"]
+material = SubResource("Mat_Concrete")
+size = Vector3(5.7, 0.14, 3)
+
+[sub_resource type="BoxMesh" id="Mesh_2"]
+material = SubResource("Mat_Ceiling")
+size = Vector3(5.7, 0.12, 3)
+
+[sub_resource type="BoxMesh" id="Mesh_3"]
+material = SubResource("Mat_Concrete")
+size = Vector3(5.7, 2.6, 0.16)
+
+[sub_resource type="BoxMesh" id="Mesh_4"]
+material = SubResource("Mat_Trim")
+size = Vector3(5.7, 0.095, 0.196)
+
+[sub_resource type="BoxMesh" id="Mesh_5"]
+material = SubResource("Mat_Concrete")
+size = Vector3(0.16, 2.6, 3)
+
+[sub_resource type="BoxMesh" id="Mesh_6"]
+material = SubResource("Mat_Trim")
+size = Vector3(0.196, 0.095, 3)
+
+[sub_resource type="BoxMesh" id="Mesh_7"]
+material = SubResource("Mat_Concrete")
+size = Vector3(4.17, 2.6, 0.16)
+
+[sub_resource type="BoxMesh" id="Mesh_8"]
+material = SubResource("Mat_Trim")
+size = Vector3(4.17, 0.095, 0.196)
+
+[sub_resource type="BoxShape3D" id="Shape_1"]
+size = Vector3(5.7, 0.14, 3)
+
+[sub_resource type="BoxShape3D" id="Shape_2"]
+size = Vector3(5.7, 2.6, 0.16)
+
+[sub_resource type="BoxShape3D" id="Shape_3"]
+size = Vector3(0.16, 2.6, 3)
+
+[sub_resource type="BoxShape3D" id="Shape_4"]
+size = Vector3(4.17, 2.6, 0.16)
+
+[node name="MaskLoop" type="Node3D"]
+
+[node name="LoopFloor" type="Node3D" parent="."]
+position = Vector3(4.5, -0.07, -5.25)
+
+[node name="Surface" type="MeshInstance3D" parent="LoopFloor"]
+mesh = SubResource("Mesh_1")
+
+[node name="Body" type="StaticBody3D" parent="LoopFloor"]
+
+[node name="Solid" type="CollisionShape3D" parent="LoopFloor/Body"]
+shape = SubResource("Shape_1")
+
+[node name="LoopCeiling" type="Node3D" parent="."]
+position = Vector3(4.5, 2.65, -5.25)
+
+[node name="Surface" type="MeshInstance3D" parent="LoopCeiling"]
+mesh = SubResource("Mesh_2")
+
+[node name="LoopSouth" type="Node3D" parent="."]
+position = Vector3(4.5, 1.3, -3.75)
+
+[node name="Surface" type="MeshInstance3D" parent="LoopSouth"]
+mesh = SubResource("Mesh_3")
+
+[node name="Body" type="StaticBody3D" parent="LoopSouth"]
+
+[node name="Solid" type="CollisionShape3D" parent="LoopSouth/Body"]
+shape = SubResource("Shape_2")
+
+[node name="LoopSouthBase" type="Node3D" parent="."]
+position = Vector3(4.5, 0.0475, -3.75)
+
+[node name="Surface" type="MeshInstance3D" parent="LoopSouthBase"]
+mesh = SubResource("Mesh_4")
+
+[node name="LoopEast" type="Node3D" parent="."]
+position = Vector3(7.35, 1.3, -5.25)
+
+[node name="Surface" type="MeshInstance3D" parent="LoopEast"]
+mesh = SubResource("Mesh_5")
+
+[node name="Body" type="StaticBody3D" parent="LoopEast"]
+
+[node name="Solid" type="CollisionShape3D" parent="LoopEast/Body"]
+shape = SubResource("Shape_3")
+
+[node name="LoopEastBase" type="Node3D" parent="."]
+position = Vector3(7.35, 0.0475, -5.25)
+
+[node name="Surface" type="MeshInstance3D" parent="LoopEastBase"]
+mesh = SubResource("Mesh_6")
+
+[node name="LoopBaffle" type="Node3D" parent="."]
+position = Vector3(3.735, 1.3, -4.97)
+
+[node name="Surface" type="MeshInstance3D" parent="LoopBaffle"]
+mesh = SubResource("Mesh_7")
+
+[node name="Body" type="StaticBody3D" parent="LoopBaffle"]
+
+[node name="Solid" type="CollisionShape3D" parent="LoopBaffle/Body"]
+shape = SubResource("Shape_4")
+
+[node name="LoopBaffleBase" type="Node3D" parent="."]
+position = Vector3(3.735, 0.0475, -4.97)
+
+[node name="Surface" type="MeshInstance3D" parent="LoopBaffleBase"]
+mesh = SubResource("Mesh_8")

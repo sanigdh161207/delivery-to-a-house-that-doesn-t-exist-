@@ -10,8 +10,8 @@ config_version=5
 
 [application]
 
-config/name="LightsOut 0.2"
-run/main_scene="res://EscapeHall.tscn"
+config/name="Delivery to a House That Doesn't Exist"
+run/main_scene="res://layout/BlueprintHouse.tscn"
 config/features=PackedStringArray("4.7")
 
 [display]

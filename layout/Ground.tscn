@@ -285,27 +285,11 @@ size = Vector3(0.16, 0.5, 1.07)
 
 [sub_resource type="BoxMesh" id="Mesh_54"]
 material = SubResource("Mat_Plaster")
-size = Vector3(0.16, 2.6, 2.63)
+size = Vector3(0.16, 2.6, 4.98)
 
 [sub_resource type="BoxMesh" id="Mesh_55"]
 material = SubResource("Mat_Trim")
-size = Vector3(0.196, 0.095, 2.63)
-
-[sub_resource type="BoxMesh" id="Mesh_56"]
-material = SubResource("Mat_Plaster")
-size = Vector3(0.16, 2.6, 0.14)
-
-[sub_resource type="BoxMesh" id="Mesh_57"]
-material = SubResource("Mat_Trim")
-size = Vector3(0.196, 0.095, 0.14)
-
-[sub_resource type="BoxMesh" id="Mesh_58"]
-material = SubResource("Mat_Plaster")
-size = Vector3(0.16, 2.6, 0.09)
-
-[sub_resource type="BoxMesh" id="Mesh_59"]
-material = SubResource("Mat_Trim")
-size = Vector3(0.196, 0.095, 0.09)
+size = Vector3(0.196, 0.095, 4.98)
 
 [sub_resource type="BoxMesh" id="Mesh_60"]
 material = SubResource("Mat_Tile")
@@ -445,13 +429,7 @@ size = Vector3(0.16, 2.6, 2.4)
 size = Vector3(0.16, 0.5, 1.07)
 
 [sub_resource type="BoxShape3D" id="Shape_32"]
-size = Vector3(0.16, 2.6, 2.63)
-
-[sub_resource type="BoxShape3D" id="Shape_33"]
-size = Vector3(0.16, 2.6, 0.14)
-
-[sub_resource type="BoxShape3D" id="Shape_34"]
-size = Vector3(0.16, 2.6, 0.09)
+size = Vector3(0.16, 2.6, 4.98)
 
 [sub_resource type="BoxShape3D" id="Shape_35"]
 size = Vector3(4.35, 2.6, 0.16)
@@ -470,6 +448,12 @@ size = Vector3(0.16, 2.6, 2.2)
 
 [sub_resource type="BoxShape3D" id="Shape_40"]
 size = Vector3(2.14, 0.19, 0.55)
+
+[sub_resource type="BoxShape3D" id="Shape_BathroomZone"]
+size = Vector3(4.35, 2.5, 3)
+
+[sub_resource type="BoxShape3D" id="Shape_BathroomWard"]
+size = Vector3(0.16, 2.1, 1.06)
 
 [node name="Ground" type="Node3D"]
 
@@ -568,6 +552,37 @@ position = Vector3(3.825, 2.65, -13.65)
 
 [node name="Surface" type="MeshInstance3D" parent="BathroomCeiling"]
 mesh = SubResource("Mesh_11")
+
+[node name="BathroomSafeZone" type="Area3D" parent="."]
+position = Vector3(3.825, 1.2, -13.65)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="Bounds" type="CollisionShape3D" parent="BathroomSafeZone"]
+shape = SubResource("Shape_BathroomZone")
+
+[node name="BathroomWard" type="StaticBody3D" parent="."]
+position = Vector3(1.65, 1.05, -12.78)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Solid" type="CollisionShape3D" parent="BathroomWard"]
+shape = SubResource("Shape_BathroomWard")
+
+[node name="BathroomGuardPost" type="Marker3D" parent="."]
+position = Vector3(0.65, 0, -11.67)
+
+[node name="BathroomPowerSign" type="Label3D" parent="."]
+visible = false
+position = Vector3(1.55, 2.03, -12.78)
+rotation = Vector3(0, -1.5707963, 0)
+pixel_size = 0.0032
+modulate = Color(0.91, 0.79, 0.46, 1)
+text = "PROTECTED"
+font_size = 24
+outline_size = 5
 
 [node name="BedroomFloor" type="Node3D" parent="."]
 position = Vector3(4.6, -0.07, -9.45)
@@ -975,7 +990,7 @@ mesh = SubResource("Mesh_53")
 shape = SubResource("Shape_31")
 
 [node name="HallRightPier2" type="Node3D" parent="."]
-position = Vector3(1.65, 1.3, -7.415)
+position = Vector3(1.65, 1.3, -6.24)
 
 [node name="Surface" type="MeshInstance3D" parent="HallRightPier2"]
 mesh = SubResource("Mesh_54")
@@ -986,66 +1001,10 @@ mesh = SubResource("Mesh_54")
 shape = SubResource("Shape_32")
 
 [node name="HallRightBase2" type="Node3D" parent="."]
-position = Vector3(1.65, 0.0475, -7.415)
+position = Vector3(1.65, 0.0475, -6.24)
 
 [node name="Surface" type="MeshInstance3D" parent="HallRightBase2"]
 mesh = SubResource("Mesh_55")
-
-[node name="HallRightHeader2" type="Node3D" parent="."]
-position = Vector3(1.65, 2.35, -5.57)
-
-[node name="Surface" type="MeshInstance3D" parent="HallRightHeader2"]
-mesh = SubResource("Mesh_43")
-
-[node name="Body" type="StaticBody3D" parent="HallRightHeader2"]
-
-[node name="Solid" type="CollisionShape3D" parent="HallRightHeader2/Body"]
-shape = SubResource("Shape_25")
-
-[node name="HallRightPier3" type="Node3D" parent="."]
-position = Vector3(1.65, 1.3, -4.97)
-
-[node name="Surface" type="MeshInstance3D" parent="HallRightPier3"]
-mesh = SubResource("Mesh_56")
-
-[node name="Body" type="StaticBody3D" parent="HallRightPier3"]
-
-[node name="Solid" type="CollisionShape3D" parent="HallRightPier3/Body"]
-shape = SubResource("Shape_33")
-
-[node name="HallRightBase3" type="Node3D" parent="."]
-position = Vector3(1.65, 0.0475, -4.97)
-
-[node name="Surface" type="MeshInstance3D" parent="HallRightBase3"]
-mesh = SubResource("Mesh_57")
-
-[node name="HallRightHeader3" type="Node3D" parent="."]
-position = Vector3(1.65, 2.35, -4.37)
-
-[node name="Surface" type="MeshInstance3D" parent="HallRightHeader3"]
-mesh = SubResource("Mesh_43")
-
-[node name="Body" type="StaticBody3D" parent="HallRightHeader3"]
-
-[node name="Solid" type="CollisionShape3D" parent="HallRightHeader3/Body"]
-shape = SubResource("Shape_25")
-
-[node name="HallRight" type="Node3D" parent="."]
-position = Vector3(1.65, 1.3, -3.795)
-
-[node name="Surface" type="MeshInstance3D" parent="HallRight"]
-mesh = SubResource("Mesh_58")
-
-[node name="Body" type="StaticBody3D" parent="HallRight"]
-
-[node name="Solid" type="CollisionShape3D" parent="HallRight/Body"]
-shape = SubResource("Shape_34")
-
-[node name="HallRightBase" type="Node3D" parent="."]
-position = Vector3(1.65, 0.0475, -3.795)
-
-[node name="Surface" type="MeshInstance3D" parent="HallRightBase"]
-mesh = SubResource("Mesh_59")
 
 [node name="BathNorth" type="Node3D" parent="."]
 position = Vector3(3.825, 1.3, -15.15)

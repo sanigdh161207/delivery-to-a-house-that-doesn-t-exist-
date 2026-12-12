@@ -1,4 +1,4 @@
-# Running the baseline
+# Running the game
 
 Open this directory in Godot 4.7.2, let it finish importing and press F5. The main scene is `layout/BlueprintHouse.tscn`. The earlier escape prototype is still available in `EscapeHall.tscn`.
 
@@ -12,5 +12,8 @@ Install these assets from your locally obtained packs before opening the project
 | PSX Doors Free Sample by Fanix Studio | `GLB/PSX_Sign_Exit.glb` | `assets/escape/doors/ExitSign.glb` |
 | PSX Doors Free Sample by Fanix Studio | `GLB/PSX_Keypad.glb` | `assets/escape/doors/Keypad.glb` |
 | LESED PSX Survivor Hands | `models/LESED_Survivor_Hands.glb` | `assets/escape/hands/SurvivorHands.glb` |
+| Privately supplied Wretch model | `wretch_textured.glb` (lit variant) | `assets/ghost/model/wretch_textured.glb` |
+
+The final main scene requires the Wretch model. Obtain it separately with permission from its owner before importing the project.
 
 Godot imports the embedded textures. The packs’ notices are in the destination folders. House assets and their licenses are listed in `assets/environment/provenance/CREDITS.md` and `assets/environment/provenance/Asset inventory.csv`.

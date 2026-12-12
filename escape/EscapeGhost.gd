@@ -6,10 +6,12 @@ enum State { BACK_IDLE, WALK_AWAY, CHASE, SCARE }
 var state: State = State.BACK_IDLE
 var player: AnimationPlayer
 var rig: Node3D
+var model_scene := RIG
+var model_scale := .71
 
-static func make_rig(parent: Node3D) -> Node3D:
-	var model := RIG.instantiate() as Node3D
-	model.scale = Vector3.ONE * 0.71
+func make_rig(parent: Node3D) -> Node3D:
+	var model := model_scene.instantiate() as Node3D
+	model.scale = Vector3.ONE * model_scale
 	parent.add_child(model)
 	return model
 

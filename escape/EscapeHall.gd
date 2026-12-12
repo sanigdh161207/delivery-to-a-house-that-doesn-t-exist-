@@ -368,12 +368,12 @@ func _setup_route() -> void:
 		[0,9],[9,10],[10,11],[11,12],[12,13],[13,3],[5,15],[7,16]]:
 		nav.connect_points(edge[0],edge[1])
 
-func _clear(from: Vector3, to: Vector3) -> bool:
+func _clear(from: Vector3, to: Vector3, collision_mask := 1) -> bool:
 	var query := PhysicsShapeQueryParameters3D.new()
 	query.shape = probe
 	query.transform.origin = from + Vector3.UP*0.7
 	query.motion = to-from
-	query.collision_mask = 1
+	query.collision_mask = collision_mask
 	return get_world_3d().direct_space_state.cast_motion(query)[0] > 0.999
 
 func _reachable(from: Vector3) -> int:
@@ -491,18 +491,20 @@ func _cycle(dt: float) -> void:
 	remaining -= dt
 	if remaining > 0.0:
 		return
-	blackout = !blackout
+	remaining += torch_on_seconds if blackout else torch_off_seconds
+	_set_blackout(!blackout)
+
+func _set_blackout(active: bool) -> void:
+	blackout = active
 	if blackout:
 		last_seen = spirit.position
 		cycle += 1
-		remaining += torch_off_seconds
 		spirit.switch(Ghost.State.CHASE)
 		next_step = 0.0
 		cutting = -1
 		cut_time = 0.0
 	else:
 		last_light_stop = spirit.position
-		remaining += torch_on_seconds
 		spirit.velocity = Vector3.ZERO
 		spirit.back_to(player.position,1.0)
 		spirit.switch(Ghost.State.BACK_IDLE)
@@ -625,7 +627,7 @@ func _capture() -> void:
 		hint.text = "R   Restart"
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
-func _show_face() -> void:
+func _show_face(from_behind := false) -> void:
 	scare_view = SubViewport.new()
 	scare_view.size = Vector2i(640,360)
 	scare_view.own_world_3d = true
@@ -638,18 +640,18 @@ func _show_face() -> void:
 	background.environment.background_mode = Environment.BG_COLOR
 	background.environment.background_color = Color("09080c")
 	scene.add_child(background)
-	var model := Ghost.make_rig(scene)
+	var model := spirit.make_rig(scene)
 	var animation := Ghost.animation_player(model)
-	animation.play(&"Lunge")
+	if from_behind:
+		model.rotation.y = PI
+	animation.play(&"Idle" if from_behind else &"Lunge")
 	animation.advance(0.0)
 	var camera_rig := Node3D.new()
 	scene.add_child(camera_rig)
 	scare_camera = Camera3D.new()
-	scare_camera.fov = 37
 	scare_camera.near = 0.015
 	camera_rig.add_child(scare_camera)
-	scare_camera.position = Vector3(0.026,1.69,0.70)
-	scare_camera.look_at(Vector3(0,1.67,0.045))
+	_frame_scare(scare_camera)
 	scare_camera.make_current()
 	var key := OmniLight3D.new()
 	key.position = Vector3(0.35,1.79,0.8)
@@ -668,3 +670,8 @@ func _show_face() -> void:
 	scare_display.texture = scare_view.get_texture()
 	scare_display.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.add_child(scare_display)
+
+func _frame_scare(view: Camera3D) -> void:
+	view.fov = 37
+	view.position = Vector3(0.026,1.69,0.70)
+	view.look_at(Vector3(0,1.67,0.045))

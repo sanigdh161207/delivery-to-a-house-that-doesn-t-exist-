@@ -1,0 +1,14 @@
+PSX Doors - license (Fanix Studio)
+
+You CAN:
+  - use these assets in any number of personal or commercial projects (games, apps, videos, renders, jams);
+  - modify them as much as you want;
+  - ship them inside your compiled / packaged project.
+
+You CANNOT:
+  - resell, share or redistribute the assets themselves (as they are or modified), alone or in another asset
+    pack, template, kit or library;
+  - use them to train AI models, or claim that you made them.
+
+No credit is required (a mention of "Fanix Studio" is always appreciated).
+The assets are provided as they are, without warranty.

@@ -1,0 +1,96 @@
+{
+  "Idle": {
+    "duration": 3.2,
+    "loop": true,
+    "frames_at_60_fps": 193
+  },
+  "Peek": {
+    "duration": 1.55,
+    "loop": false,
+    "frames_at_60_fps": 94
+  },
+  "Approach_Peek": {
+    "duration": 1.35,
+    "loop": false,
+    "frames_at_60_fps": 82
+  },
+  "Reveal": {
+    "duration": 1.65,
+    "loop": false,
+    "frames_at_60_fps": 100
+  },
+  "Walk": {
+    "duration": 1.4666666666666666,
+    "loop": true,
+    "frames_at_60_fps": 89
+  },
+  "Chase": {
+    "duration": 0.9333333333333333,
+    "loop": true,
+    "frames_at_60_fps": 57
+  },
+  "Lunge": {
+    "duration": 0.8333333333333334,
+    "loop": false,
+    "frames_at_60_fps": 51
+  },
+  "Hit_Stagger": {
+    "duration": 1.0833333333333333,
+    "loop": false,
+    "frames_at_60_fps": 66
+  },
+  "Appear": {
+    "duration": 1.15,
+    "loop": false,
+    "frames_at_60_fps": 70,
+    "opacity_normalized": [
+      [
+        0,
+        0
+      ],
+      [
+        0.16,
+        0.03
+      ],
+      [
+        0.46,
+        0.46
+      ],
+      [
+        0.78,
+        0.88
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "Disappear": {
+    "duration": 1.15,
+    "loop": false,
+    "frames_at_60_fps": 70,
+    "opacity_normalized": [
+      [
+        0,
+        1
+      ],
+      [
+        0.22,
+        0.88
+      ],
+      [
+        0.54,
+        0.46
+      ],
+      [
+        0.84,
+        0.03
+      ],
+      [
+        1,
+        0
+      ]
+    ]
+  }
+}

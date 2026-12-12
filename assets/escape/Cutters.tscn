@@ -1,0 +1,30 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environment/01 Basement/Loose pipe.glb" id="1"]
+
+[node name="BoltCutters" type="Node3D"]
+
+[node name="LeftHandle" parent="." instance=ExtResource("1")]
+position = Vector3(-0.076, 0.026, 0.079)
+rotation = Vector3(0, -0.44, 0)
+scale = Vector3(0.01, 0.01, 0.048)
+
+[node name="RightHandle" parent="." instance=ExtResource("1")]
+position = Vector3(0.076, 0.026, 0.079)
+rotation = Vector3(0, 0.44, 0)
+scale = Vector3(0.01, 0.01, 0.048)
+
+[node name="LeftJaw" parent="." instance=ExtResource("1")]
+position = Vector3(-0.032, 0.026, -0.087)
+rotation = Vector3(0, 0.32, 0)
+scale = Vector3(0.012, 0.011, 0.023)
+
+[node name="RightJaw" parent="." instance=ExtResource("1")]
+position = Vector3(0.032, 0.026, -0.087)
+rotation = Vector3(0, -0.32, 0)
+scale = Vector3(0.012, 0.011, 0.023)
+
+[node name="Pivot" parent="." instance=ExtResource("1")]
+position = Vector3(0, 0.033, -0.035)
+rotation = Vector3(1.5707963,0,0)
+scale = Vector3(0.0145, 0.0145, 0.0072)

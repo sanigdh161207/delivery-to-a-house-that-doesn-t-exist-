@@ -1,0 +1,15 @@
+# Running the baseline
+
+Open this directory in Godot 4.7.2, let it finish importing and press F5. The baseline main scene is `EscapeHall.tscn`.
+
+Install these assets from your locally obtained packs before opening the project. These directories are ignored by Git.
+
+| Pack | File in the pack | Destination |
+| --- | --- | --- |
+| PSX Doors Free Sample by Fanix Studio | `GLB/PSX_DoorFrame_Wood.glb` | `assets/escape/doors/DoorFrame.glb` |
+| PSX Doors Free Sample by Fanix Studio | `GLB/PSX_Door_Wood.glb` | `assets/escape/doors/Door.glb` |
+| PSX Doors Free Sample by Fanix Studio | `GLB/PSX_ChainAndPadlock.glb` | `assets/escape/doors/Chain.glb` |
+| PSX Doors Free Sample by Fanix Studio | `GLB/PSX_Sign_Exit.glb` | `assets/escape/doors/ExitSign.glb` |
+| LESED PSX Survivor Hands | `models/LESED_Survivor_Hands.glb` | `assets/escape/hands/SurvivorHands.glb` |
+
+Godot imports the embedded textures. The packs’ notices are in the destination folders. House assets and their licenses are listed in `assets/environment/provenance/CREDITS.md` and `assets/environment/provenance/Asset inventory.csv`.

@@ -12,17 +12,17 @@ const ARTIFACT_ROOMS := {
 
 const CLUES := {
 	"ticket": {
-		"rooms": BASEMENT_ROOMS, "title": "Delivery Ticket", "digit": "4",
+		"rooms": BASEMENT_ROOMS, "title": "Delivery Ticket",
 		"symbol": "✉", "symbol_name": "Envelope",
 		"text": "Rider copy\nOne pizza for delivery.\nLeave the box on the couch.",
 	},
 	"playbill": {
-		"rooms": [Room.DUSTY_STORAGE], "title": "Torn Playbill", "digit": "2",
+		"rooms": ATTIC_ROOMS, "title": "Torn Playbill",
 		"symbol": "☾", "symbol_name": "Crescent",
 		"text": "Tonight’s performance\nThe final act has been torn away.",
 	},
 	"receipt": {
-		"rooms": [Room.MASTER_BEDROOM], "title": "Pizzeria Receipt", "digit": "7",
+		"rooms": [Room.MASTER_BEDROOM], "title": "Pizzeria Receipt",
 		"symbol": "👁", "symbol_name": "Eye",
 		"text": "Cash payment received.\nDelivery address left blank.",
 	},
@@ -30,40 +30,84 @@ const CLUES := {
 
 const LOOT := {
 	"mask": {
-		"title": "Pallid Mask", "text": "The cloth around the mask is stitched shut. Someone sewed the two directions backward.",
-		"action": "UNSEAL", "after": "Press F as a blackout begins to reveal the entity for three seconds. Movement is reversed in darkness.",
+		"title": "Pallid Mask", "text": "A stitch around each eye has been cut. The Mask reveals what moves in the dark.",
+		"action": "UNSEAL", "after": "Press F during a blackout. The glimpse lasts up to three seconds, once per blackout.",
 	},
 	"wine": {
-		"title": "Sealed Wine", "text": "The bottle is warm. Drag marks lead away from the wax seal.",
+		"title": "Sealed Wine", "text": "The bottle is warm. You will move 25% faster. The entity will also gain speed.",
 		"action": "UNSEAL", "after": "Your legs feel lighter. Something elsewhere picks up its pace.",
 	},
 	"painting": {
-		"title": "Family Painting", "text": "The back is scratched where someone tore it off its hook.",
+		"title": "Sacred Painting", "text": "The back is scratched where someone tore it off its hook.",
 		"after": "You are carrying the painting. Take it to the empty mount in the central hallway.",
 	},
+	"painting_note": {
+		"title": "Observatory Note", "document": true,
+		"text": "The Sacred Painting belongs on the bare hook in the central hall.\nThe last time we hung it, the house went quiet.",
+	},
+	"basement_key": {"title": "Cellar Key", "text": "A brass key for the locked basement door."},
+	"fuse_a": {"title": "Generator Fuse", "text": "Fits one of the two empty generator sockets."},
+	"fuse_b": {"title": "Generator Fuse", "text": "Fits one of the two empty generator sockets."},
 	"battery": {"title": "Spare Battery", "text": "Enough charge to extend a lit torch cycle."},
 	"note": {"title": "Household Note", "text": "When the lights go out, count the steps to the bathroom. Leave the generator running."},
 }
 
 var slots: Dictionary = {}
 var read_clues: Dictionary = {}
+var digits: Dictionary = {}
+var clue_order: Array = []
+
+func roll_code(rng: RandomNumberGenerator) -> void:
+	clue_order = CLUES.keys()
+	for index in range(clue_order.size()-1,0,-1):
+		var swap := rng.randi_range(0,index)
+		var id: String = clue_order[index]
+		clue_order[index] = clue_order[swap]
+		clue_order[swap] = id
+	for id in CLUES:
+		digits[id] = str(rng.randi_range(0,9))
+
+func exit_code() -> String:
+	var code := ""
+	for id in clue_order:
+		code += digits[id]
+	return code
+
+func sequence_hint() -> String:
+	var symbols := PackedStringArray()
+	for id in clue_order:
+		symbols.append(CLUES[id].symbol_name)
+	return "First %s. Then %s. Last %s." % [symbols[0],symbols[1],symbols[2]]
+
 
 func register(id: String, title: String, room: Room) -> void:
 	assert(!slots.has(id),"Duplicate container: "+id)
 	slots[id] = {"title": title, "room": room, "item": "", "resolved": false}
 
-func populate(rng: RandomNumberGenerator) -> void:
+func populate(rng: RandomNumberGenerator, marked_slots: Dictionary = {}) -> void:
 	read_clues.clear()
 	for slot in slots.values():
 		slot.item = ""
 		slot.resolved = false
+	# Reserve the positions marked on the plans before rolling loose supplies.
+	var reserved := {}
+	for key in marked_slots:
+		var item: String = marked_slots[key]
+		slots[key].item = item
+		reserved[item] = true
 	for id in CLUES:
-		_place_loot(id,CLUES[id].rooms,rng)
-	for id in ["mask","painting","wine"]:
-		_place_loot(id,ARTIFACT_ROOMS[id],rng)
-	_place_loot("battery",BASEMENT_ROOMS,rng)
-	_place_loot("battery",ATTIC_ROOMS,rng)
-	_place_loot("battery",ATTIC_ROOMS,rng)
+		if !reserved.has(id):
+			_place_loot(id,CLUES[id].rooms,rng)
+	for id in ARTIFACT_ROOMS:
+		if !reserved.has(id):
+			_place_loot(id,ARTIFACT_ROOMS[id],rng)
+	for region in [BASEMENT_ROOMS,ATTIC_ROOMS]:
+		var remaining := 1 if region == BASEMENT_ROOMS else 2
+		for key in marked_slots:
+			if marked_slots[key] == "battery" and slots[key].room in region:
+				remaining -= 1
+		for count in remaining:
+			_place_loot("battery",region,rng)
 	_place_loot("note",Room.values(),rng)
 
 func _place_loot(item: String, rooms: Array, rng: RandomNumberGenerator) -> void:

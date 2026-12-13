@@ -1,224 +1,221 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/environment/visual_reset/HouseVisual_plaster.jpg" id="Tex_Plaster"]
-[ext_resource type="Texture2D" path="res://assets/environment/07 Surface textures/Peeling wood.png" id="Tex_Trim"]
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/floorFull.glb" id="Ref_floorFull"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/wall.glb" id="Ref_wall"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/stairs.glb" id="Ref_stairs"]
+
 [ext_resource type="Texture2D" path="res://assets/environment/07 Surface textures/Brushed basement concrete.png" id="Tex_Concrete"]
+[ext_resource type="Texture2D" path="res://assets/environment/07 Surface textures/Worn pine floor.png" id="Tex_Oak"]
+[ext_resource type="Texture2D" path="res://assets/environment/visual_reset/HouseVisual_plaster.jpg" id="Tex_Ceiling"]
+[ext_resource type="Texture2D" path="res://assets/environment/visual_reset/HouseVisual_vinyl.jpg" id="Tex_Vinyl"]
+[ext_resource type="Texture2D" path="res://assets/environment/07 Surface textures/Peeling wood.png" id="Tex_Trim"]
 
-[sub_resource type="StandardMaterial3D" id="Mat_Plaster"]
-albedo_color = Color(0.76, 0.68, 0.57, 1)
-albedo_texture = ExtResource("Tex_Plaster")
-texture_filter = 2
-roughness = 0.92
-uv1_triplanar = true
-uv1_world_triplanar = true
-uv1_scale = Vector3(0.65, 0.65, 0.65)
-
-[sub_resource type="StandardMaterial3D" id="Mat_Trim"]
-albedo_color = Color(0.54, 0.39, 0.26, 1)
-albedo_texture = ExtResource("Tex_Trim")
+[sub_resource type="StandardMaterial3D" id="Mat_Oak"]
+albedo_color = Color(0.88, 0.85, 0.81, 1)
+albedo_texture = ExtResource("Tex_Oak")
 texture_filter = 2
 roughness = 0.92
 uv1_triplanar = true
 uv1_world_triplanar = true
 uv1_scale = Vector3(0.6, 0.6, 0.6)
 
-[sub_resource type="StandardMaterial3D" id="Mat_Concrete"]
-albedo_color = Color(0.67, 0.7, 0.7, 1)
-albedo_texture = ExtResource("Tex_Concrete")
-texture_filter = 2
-roughness = 0.92
-uv1_triplanar = true
-uv1_world_triplanar = true
-uv1_scale = Vector3(0.6, 0.6, 0.6)
+[sub_resource type="BoxMesh" id="Part_7"]
+size = Vector3(1.045, 0.15, 2.76)
+material = SubResource("Mat_Oak")
 
-[sub_resource type="BoxMesh" id="Mesh_1"]
-material = SubResource("Mat_Plaster")
-size = Vector3(0.16, 3.04, 1.17)
+[sub_resource type="BoxMesh" id="Part_11"]
+size = Vector3(0.69, 0.15, 1.27)
+material = SubResource("Mat_Oak")
 
-[sub_resource type="BoxMesh" id="Mesh_2"]
-material = SubResource("Mat_Trim")
-size = Vector3(0.196, 0.095, 1.17)
+[sub_resource type="BoxShape3D" id="Part_12"]
+size = Vector3(0.69, 0.15, 1.27)
 
-[sub_resource type="BoxMesh" id="Mesh_3"]
-material = SubResource("Mat_Trim")
-size = Vector3(0.16, 1.2, 4.2)
+[sub_resource type="BoxShape3D" id="SwitchbackPartitionBounds"]
+size = Vector3(3.54, 5.72, 0.125)
 
-[sub_resource type="BoxMesh" id="Mesh_4"]
-material = SubResource("Mat_Trim")
-size = Vector3(0.196, 0.095, 4.2)
+[sub_resource type="BoxShape3D" id="CellarStairSidewallBounds"]
+size = Vector3(4.55, 3.05, 0.105)
 
-[sub_resource type="BoxMesh" id="Mesh_5"]
-material = SubResource("Mat_Plaster")
-size = Vector3(3.1, 2.76, 0.16)
+[sub_resource type="ConvexPolygonShape3D" id="AtticLowerFlightRamp"]
+points = PackedVector3Array(-1.612, -0.15, -9.27, -1.612, 0, -9.27, -0.222, -0.15, -9.27, -0.222, 0, -9.27, -1.612, 1.83, -12.28, -1.612, 1.98, -12.28, -0.222, 1.83, -12.28, -0.222, 1.98, -12.28)
 
-[sub_resource type="BoxMesh" id="Mesh_6"]
-material = SubResource("Mat_Trim")
-size = Vector3(3.1, 0.095, 0.196)
+[sub_resource type="ConvexPolygonShape3D" id="AtticUpperFlightRamp"]
+points = PackedVector3Array(0.036, 1.83, -12.28, 0.036, 1.98, -12.28, 1.426, 1.83, -12.28, 1.426, 1.98, -12.28, 0.036, 2.9, -9.27, 0.036, 3.05, -9.27, 1.426, 2.9, -9.27, 1.426, 3.05, -9.27)
 
-[sub_resource type="BoxMesh" id="Mesh_7"]
-material = SubResource("Mat_Concrete")
-size = Vector3(0.14, 3.06, 4.32)
+[sub_resource type="BoxShape3D" id="AtticTurnBounds"]
+size = Vector3(3.04, 0.14, 1.32)
 
-[sub_resource type="BoxMesh" id="Mesh_8"]
-material = SubResource("Mat_Concrete")
-size = Vector3(1.54, 3.02, 0.14)
+[sub_resource type="BoxShape3D" id="AtticSpineBounds"]
+size = Vector3(0.19, 1.26, 3.02)
 
-[sub_resource type="BoxShape3D" id="Shape_1"]
-size = Vector3(1.4, 0.15, 5.62)
+[sub_resource type="BoxShape3D" id="AtticEastSeamBounds"]
+size = Vector3(0.16, 0.39, 4.3)
 
-[sub_resource type="BoxShape3D" id="Shape_2"]
-size = Vector3(0.16, 3.04, 1.17)
+[sub_resource type="BoxShape3D" id="AtticWestSeamBounds"]
+size = Vector3(0.16, 0.39, 4.3)
 
-[sub_resource type="BoxShape3D" id="Shape_3"]
-size = Vector3(0.16, 1.2, 4.2)
+[sub_resource type="BoxShape3D" id="AtticNorthSeamBounds"]
+size = Vector3(3.3, 0.39, 0.19)
 
-[sub_resource type="BoxShape3D" id="Shape_4"]
-size = Vector3(3.1, 2.76, 0.16)
-
-[sub_resource type="BoxShape3D" id="Shape_5"]
-size = Vector3(0.14, 3.06, 4.32)
-
-[sub_resource type="BoxShape3D" id="Shape_6"]
-size = Vector3(1.54, 3.02, 0.14)
-
-[sub_resource type="BoxShape3D" id="Shape_Down"]
-size = Vector3(1.4, 0.15, 4.256)
-
-[sub_resource type="BoxShape3D" id="Shape_Landing"]
-size = Vector3(1.55, 0.14, 1.24)
-
-[sub_resource type="BoxMesh" id="Mesh_Landing"]
-material = SubResource("Mat_Trim")
-size = Vector3(1.55, 0.14, 1.24)
+[sub_resource type="ConcavePolygonShape3D" id="BasementStairSurface"]
+data = PackedVector3Array(1.84, 0, -2.605, 5.18, -1.525, -2.605, 5.18, -1.525, -1.395, 1.84, 0, -2.605, 5.18, -1.525, -1.395, 1.84, 0, -1.395, 1.8, -3.05, -4.065, 5.18, -1.525, -4.065, 5.18, -1.525, -2.775, 1.8, -3.05, -4.065, 5.18, -1.525, -2.775, 1.8, -3.05, -2.775, 5.18, -1.525, -4.1, 6.225, -1.525, -4.1, 6.225, -1.525, -1.34, 5.18, -1.525, -4.1, 6.225, -1.525, -1.34, 5.18, -1.525, -1.34)
 
 [node name="StairCore" type="Node3D"]
 
-[node name="BathroomLanding" type="Node3D" parent="."]
-position = Vector3(0.875, -0.07, -12.71)
+[node name="BasementStairCollision" type="StaticBody3D" parent="."]
+metadata/footstep_surface = "wood_stairs"
 
-[node name="Surface" type="MeshInstance3D" parent="BathroomLanding"]
-mesh = SubResource("Mesh_Landing")
+[node name="WalkableSurface" type="CollisionShape3D" parent="BasementStairCollision"]
+shape = SubResource("BasementStairSurface")
 
-[node name="Body" type="StaticBody3D" parent="BathroomLanding"]
+[node name="BasementTurnLanding" type="Node3D" parent="."]
+position = Vector3(5.7025, -1.6, -2.72)
 
-[node name="Solid" type="CollisionShape3D" parent="BathroomLanding/Body"]
-shape = SubResource("Shape_Landing")
+[node name="Surface" type="MeshInstance3D" parent="BasementTurnLanding"]
+mesh = SubResource("Part_7")
 
-[node name="UpRamp" type="Node3D" parent="."]
-position = Vector3(-0.7, 1.49, -14.046)
-rotation = Vector3(0.652, 0, 0)
+[node name="CellarLandingApron" type="Node3D" parent="."]
+position = Vector3(1.52, -3.127, -3.42)
 
-[node name="Body" type="StaticBody3D" parent="UpRamp"]
+[node name="Surface" type="MeshInstance3D" parent="CellarLandingApron"]
+mesh = SubResource("Part_11")
 
-[node name="Solid" type="CollisionShape3D" parent="UpRamp/Body"]
-shape = SubResource("Shape_1")
+[node name="Body" type="StaticBody3D" parent="CellarLandingApron"]
+metadata/footstep_surface = "wood_stairs"
 
-[node name="DownRamp" type="Node3D" parent="."]
-position = Vector3(0.86, -1.581, -14.798)
-rotation = Vector3(-0.798, 0, 0)
+[node name="Solid" type="CollisionShape3D" parent="CellarLandingApron/Body"]
+shape = SubResource("Part_12")
 
-[node name="Body" type="StaticBody3D" parent="DownRamp"]
+[node name="CellarUpperFlight" type="Node3D" parent="."]
+position = Vector3(3.56, -1.525, -2)
+rotation = Vector3(0, 3.1415927, 0)
 
-[node name="Solid" type="CollisionShape3D" parent="DownRamp/Body"]
-shape = SubResource("Shape_Down")
+[node name="Model" parent="CellarUpperFlight" instance=ExtResource("Ref_stairs")]
+transform = Transform3D(1.7878347, 0, 0, 0, 1.1384576, 0, 0, 0, 1.5569621, -1.63, -1.4024936e-15, 0.615)
 
-[node name="ShaftLeft" type="Node3D" parent="."]
-position = Vector3(-1.45, 1.52, -15.755)
+[node name="CellarLowerFlight" type="Node3D" parent="."]
+position = Vector3(3.51, -3.05, -3.42)
+rotation = Vector3(0, 0, 0)
 
-[node name="Surface" type="MeshInstance3D" parent="ShaftLeft"]
-mesh = SubResource("Mesh_1")
+[node name="Model" parent="CellarLowerFlight" instance=ExtResource("Ref_stairs")]
+transform = Transform3D(1.8371921, 0, 0, 0, 1.1384576, 0, 0, 0, 1.6329115, -1.675, -1.4024936e-15, 0.645)
 
-[node name="Body" type="StaticBody3D" parent="ShaftLeft"]
+[node name="SwitchbackPartition" type="Node3D" parent="."]
+position = Vector3(3.405, -3.05, -2.715)
+rotation = Vector3(0, 0, 0)
 
-[node name="Solid" type="CollisionShape3D" parent="ShaftLeft/Body"]
-shape = SubResource("Shape_2")
+[node name="Model" parent="SwitchbackPartition" instance=ExtResource("Ref_wall")]
+transform = Transform3D(3.54, 0, 0, 0, 4.4357188, 0, 0, 0, 2.5, -1.77, -0, 0.0625)
 
-[node name="ShaftLeftBase" type="Node3D" parent="."]
-position = Vector3(-1.45, 0.0475, -15.755)
+[node name="Body" type="StaticBody3D" parent="SwitchbackPartition"]
 
-[node name="Surface" type="MeshInstance3D" parent="ShaftLeftBase"]
-mesh = SubResource("Mesh_2")
+[node name="Solid" type="CollisionShape3D" parent="SwitchbackPartition/Body"]
+position = Vector3(0, 2.86, 0)
+shape = SubResource("SwitchbackPartitionBounds")
 
-[node name="ShaftRight" type="Node3D" parent="."]
-position = Vector3(1.65, 1.52, -15.755)
+[node name="CellarStairSidewall" type="Node3D" parent="."]
+position = Vector3(4.01, -3.05, -4.13)
+rotation = Vector3(0, 0, 0)
 
-[node name="Surface" type="MeshInstance3D" parent="ShaftRight"]
-mesh = SubResource("Mesh_1")
+[node name="Model" parent="CellarStairSidewall" instance=ExtResource("Ref_wall")]
+transform = Transform3D(4.55, 0, 0, 0, 2.3651997, 0, 0, 0, 2.1, -2.275, -0, 0.0525)
 
-[node name="Body" type="StaticBody3D" parent="ShaftRight"]
+[node name="Body" type="StaticBody3D" parent="CellarStairSidewall"]
 
-[node name="Solid" type="CollisionShape3D" parent="ShaftRight/Body"]
-shape = SubResource("Shape_2")
+[node name="Solid" type="CollisionShape3D" parent="CellarStairSidewall/Body"]
+position = Vector3(0, 1.525, 0)
+shape = SubResource("CellarStairSidewallBounds")
 
-[node name="ShaftRightBase" type="Node3D" parent="."]
-position = Vector3(1.65, 0.0475, -15.755)
+[node name="AtticLowerFlight" type="Node3D" parent="."]
+position = Vector3(-0.917, 0, -10.775)
+rotation = Vector3(0, 1.5707963, 0)
 
-[node name="Surface" type="MeshInstance3D" parent="ShaftRightBase"]
-mesh = SubResource("Mesh_2")
+[node name="Model" parent="AtticLowerFlight" instance=ExtResource("Ref_stairs")]
+transform = Transform3D(1.6507308, 0, 0, 0, 1.4781286, 0, 0, 0, 1.7594938, -1.505, -1.8209425e-15, 0.695)
 
-[node name="GroundLandingRail" type="Node3D" parent="."]
-position = Vector3(0.07, 0.6, -14.2)
+[node name="AtticLowerFlightRampBody" type="StaticBody3D" parent="."]
+metadata/footstep_surface = "wood_stairs"
 
-[node name="Surface" type="MeshInstance3D" parent="GroundLandingRail"]
-mesh = SubResource("Mesh_3")
+[node name="Solid" type="CollisionShape3D" parent="AtticLowerFlightRampBody"]
+shape = SubResource("AtticLowerFlightRamp")
 
-[node name="Body" type="StaticBody3D" parent="GroundLandingRail"]
+[node name="AtticUpperFlight" type="Node3D" parent="."]
+position = Vector3(0.731, 1.98, -10.775)
+rotation = Vector3(0, -1.5707963, 0)
 
-[node name="Solid" type="CollisionShape3D" parent="GroundLandingRail/Body"]
-shape = SubResource("Shape_3")
+[node name="Model" parent="AtticUpperFlight" instance=ExtResource("Ref_stairs")]
+transform = Transform3D(1.6507308, 0, 0, 0, 0.79878664, 0, 0, 0, 1.7594938, -1.505, -9.8404467e-16, 0.695)
 
-[node name="GroundLandingRailBase" type="Node3D" parent="."]
-position = Vector3(0.07, 0.0475, -14.2)
+[node name="AtticUpperFlightRampBody" type="StaticBody3D" parent="."]
+metadata/footstep_surface = "wood_stairs"
 
-[node name="Surface" type="MeshInstance3D" parent="GroundLandingRailBase"]
-mesh = SubResource("Mesh_4")
+[node name="Solid" type="CollisionShape3D" parent="AtticUpperFlightRampBody"]
+shape = SubResource("AtticUpperFlightRamp")
 
-[node name="GroundRear" type="Node3D" parent="."]
-position = Vector3(0.1, 1.38, -16.48)
+[node name="AtticTurn" type="Node3D" parent="."]
+position = Vector3(-0.045, 1.84, -12.91)
+rotation = Vector3(0, 0, 0)
 
-[node name="Surface" type="MeshInstance3D" parent="GroundRear"]
-mesh = SubResource("Mesh_5")
+[node name="Model" parent="AtticTurn" instance=ExtResource("Ref_floorFull")]
+transform = Transform3D(3.04, 0, 0, 0, 2.8, 0, 0, 0, 1.32, -1.52, -0, 0.66)
 
-[node name="Body" type="StaticBody3D" parent="GroundRear"]
+[node name="Body" type="StaticBody3D" parent="AtticTurn"]
+metadata/footstep_surface = "wood_stairs"
 
-[node name="Solid" type="CollisionShape3D" parent="GroundRear/Body"]
-shape = SubResource("Shape_4")
+[node name="Solid" type="CollisionShape3D" parent="AtticTurn/Body"]
+position = Vector3(0, 0.07, 0)
+shape = SubResource("AtticTurnBounds")
 
-[node name="GroundRearBase" type="Node3D" parent="."]
-position = Vector3(0.1, 0.0475, -16.38)
+[node name="AtticSpine" type="Node3D" parent="."]
+position = Vector3(-0.094, 2.67, -10.76)
+rotation = Vector3(0, 0, 0)
 
-[node name="Surface" type="MeshInstance3D" parent="GroundRearBase"]
-mesh = SubResource("Mesh_6")
+[node name="Model" parent="AtticSpine" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.19, 0, 0, 0, 0.97709889, 0, 0, 0, 60.399999, -0.095, -0, 1.51)
 
-[node name="ShaftWestLower" type="Node3D" parent="."]
-position = Vector3(0.07, -1.48, -14.2)
+[node name="Body" type="StaticBody3D" parent="AtticSpine"]
 
-[node name="Surface" type="MeshInstance3D" parent="ShaftWestLower"]
-mesh = SubResource("Mesh_7")
+[node name="Solid" type="CollisionShape3D" parent="AtticSpine/Body"]
+position = Vector3(0, 0.63, 0)
+shape = SubResource("AtticSpineBounds")
 
-[node name="Body" type="StaticBody3D" parent="ShaftWestLower"]
+[node name="AtticEastSeam" type="Node3D" parent="."]
+position = Vector3(1.65, 2.67, -11.42)
+rotation = Vector3(0, 0, 0)
 
-[node name="Solid" type="CollisionShape3D" parent="ShaftWestLower/Body"]
-shape = SubResource("Shape_5")
+[node name="Model" parent="AtticEastSeam" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 0.30243537, 0, 0, 0, 85.999999, -0.08, -0, 2.15)
 
-[node name="ShaftEastLower" type="Node3D" parent="."]
-position = Vector3(1.65, -1.48, -14.2)
+[node name="Body" type="StaticBody3D" parent="AtticEastSeam"]
 
-[node name="Surface" type="MeshInstance3D" parent="ShaftEastLower"]
-mesh = SubResource("Mesh_7")
+[node name="Solid" type="CollisionShape3D" parent="AtticEastSeam/Body"]
+position = Vector3(0, 0.195, 0)
+shape = SubResource("AtticEastSeamBounds")
 
-[node name="Body" type="StaticBody3D" parent="ShaftEastLower"]
+[node name="AtticWestSeam" type="Node3D" parent="."]
+position = Vector3(-1.65, 2.67, -11.42)
+rotation = Vector3(0, 0, 0)
 
-[node name="Solid" type="CollisionShape3D" parent="ShaftEastLower/Body"]
-shape = SubResource("Shape_5")
+[node name="Model" parent="AtticWestSeam" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 0.30243537, 0, 0, 0, 85.999999, -0.08, -0, 2.15)
 
-[node name="ShaftLowerClosedEnd" type="Node3D" parent="."]
-position = Vector3(0.86, -1.49, -12.04)
+[node name="Body" type="StaticBody3D" parent="AtticWestSeam"]
 
-[node name="Surface" type="MeshInstance3D" parent="ShaftLowerClosedEnd"]
-mesh = SubResource("Mesh_8")
+[node name="Solid" type="CollisionShape3D" parent="AtticWestSeam/Body"]
+position = Vector3(0, 0.195, 0)
+shape = SubResource("AtticWestSeamBounds")
 
-[node name="Body" type="StaticBody3D" parent="ShaftLowerClosedEnd"]
+[node name="AtticNorthSeam" type="Node3D" parent="."]
+position = Vector3(0, 2.67, -13.57)
+rotation = Vector3(0, 0, 0)
 
-[node name="Solid" type="CollisionShape3D" parent="ShaftLowerClosedEnd/Body"]
-shape = SubResource("Shape_6")
+[node name="Model" parent="AtticNorthSeam" instance=ExtResource("Ref_wall")]
+transform = Transform3D(3.3, 0, 0, 0, 0.30243537, 0, 0, 0, 3.7999999, -1.65, -0, 0.095)
+
+[node name="Body" type="StaticBody3D" parent="AtticNorthSeam"]
+
+[node name="Solid" type="CollisionShape3D" parent="AtticNorthSeam/Body"]
+position = Vector3(0, 0.195, 0)
+shape = SubResource("AtticNorthSeamBounds")

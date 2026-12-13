@@ -1,8 +1,49 @@
 [gd_scene format=3]
 
+[ext_resource type="ShaderMaterial" path="res://assets/environment/01 Basement/Sacred Portrait.tres" id="SacredPortrait"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/05 Gameplay/Battery.glb" id="Ref_Battery"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/bookcaseClosedDoors.glb" id="Ref_attic_cupboard"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/02 Ground floor/Bedroom/Nightstand.glb" id="Ref_Nightstand"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/02 Ground floor/Hall/Candles.glb" id="Ref_Candles"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/03 First floor - Storage/Storage drawers.glb" id="Ref_Storage_drawers"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/chairCushion.glb" id="Ref_chairCushion"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/bookcaseOpen.glb" id="Ref_bookcaseOpen"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/03 First floor - Storage/Brass Telescope.glb" id="Ref_Brass_Telescope"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/books.glb" id="Ref_books"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/01 Basement/Family photo frame - replace insert.glb" id="Ref_Family_photo_frame___replace_insert"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/desk.glb" id="Ref_desk"]
+
+[ext_resource type="PackedScene" path="res://assets/escape/kitchen/psx_prop_newspapers_01.fbx" id="Ref_psx_prop_newspapers_01"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/03 First floor - Storage/Wooden Crate.glb" id="Ref_Wooden_Crate"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/03 First floor - Storage/Storage trunk - closed.glb" id="Ref_Storage_trunk___closed"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/04 Shared/Ceiling light.glb" id="Ref_Ceiling_light"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/04 Shared/Small window.glb" id="Ref_Small_window"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/wall.glb" id="Ref_wall"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/floorFull.glb" id="Ref_floorFull"]
+
+[ext_resource type="Texture2D" path="res://assets/environment/07 Surface textures/Brushed basement concrete.png" id="Tex_Concrete"]
 [ext_resource type="Texture2D" path="res://assets/environment/07 Surface textures/Worn pine floor.png" id="Tex_Oak"]
 [ext_resource type="Texture2D" path="res://assets/environment/visual_reset/HouseVisual_plaster.jpg" id="Tex_Ceiling"]
+[ext_resource type="Texture2D" path="res://assets/environment/visual_reset/HouseVisual_vinyl.jpg" id="Tex_Vinyl"]
 [ext_resource type="Texture2D" path="res://assets/environment/07 Surface textures/Peeling wood.png" id="Tex_Trim"]
+[ext_resource type="Texture2D" path="res://assets/environment/visual_reset/HouseVisual_plaster.jpg" id="Tex_Plaster"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_Oak"]
 albedo_color = Color(0.88, 0.85, 0.81, 1)
@@ -31,527 +72,1640 @@ uv1_triplanar = true
 uv1_world_triplanar = true
 uv1_scale = Vector3(0.6, 0.6, 0.6)
 
-[sub_resource type="BoxMesh" id="Mesh_1"]
-material = SubResource("Mat_Oak")
-size = Vector3(3.1, 0.14, 8.43)
+[sub_resource type="BoxShape3D" id="FloorHallBounds"]
+size = Vector3(3.3, 0.14, 1.95)
 
-[sub_resource type="BoxMesh" id="Mesh_2"]
-material = SubResource("Mat_Ceiling")
-size = Vector3(3.1, 0.12, 8.43)
+[sub_resource type="BoxShape3D" id="FloorCrossBounds"]
+size = Vector3(13.04, 0.14, 4.86)
 
-[sub_resource type="BoxMesh" id="Mesh_3"]
-material = SubResource("Mat_Oak")
-size = Vector3(5.7, 0.14, 5.37)
+[sub_resource type="BoxShape3D" id="FloorDustyBounds"]
+size = Vector3(6.21, 0.14, 4.48)
 
-[sub_resource type="BoxMesh" id="Mesh_4"]
-material = SubResource("Mat_Ceiling")
-size = Vector3(5.7, 0.12, 5.37)
+[sub_resource type="BoxShape3D" id="FloorLoopNorthBounds"]
+size = Vector3(1.11, 0.14, 2.74)
 
-[sub_resource type="BoxMesh" id="Mesh_5"]
-material = SubResource("Mat_Oak")
-size = Vector3(4.75, 0.14, 5.37)
+[sub_resource type="BoxShape3D" id="FloorLoopEastBounds"]
+size = Vector3(1.12, 0.14, 1.17)
 
-[sub_resource type="BoxMesh" id="Mesh_6"]
-material = SubResource("Mat_Ceiling")
-size = Vector3(4.75, 0.12, 5.37)
+[sub_resource type="BoxShape3D" id="StairNorthLeftBounds"]
+size = Vector3(1.21, 2.64, 0.16)
 
-[sub_resource type="BoxMesh" id="Mesh_7"]
-material = SubResource("Mat_Oak")
-size = Vector3(3.1, 0.14, 1.2)
+[sub_resource type="BoxShape3D" id="StairWindowSillBounds"]
+size = Vector3(1.04, 1.04, 0.16)
 
-[sub_resource type="BoxMesh" id="Mesh_8"]
-material = SubResource("Mat_Ceiling")
-size = Vector3(3.1, 0.12, 1.2)
+[sub_resource type="BoxShape3D" id="StairWindowHeaderBounds"]
+size = Vector3(1.04, 0.86, 0.16)
 
-[sub_resource type="BoxMesh" id="Mesh_9"]
-material = SubResource("Mat_Oak")
-size = Vector3(1.54, 0.14, 4.05)
+[sub_resource type="BoxShape3D" id="StairWindowBounds"]
+size = Vector3(1.04, 0.74, 0.17)
 
-[sub_resource type="BoxMesh" id="Mesh_10"]
-material = SubResource("Mat_Ceiling")
-size = Vector3(1.54, 0.12, 4.05)
+[sub_resource type="BoxShape3D" id="StairNorthRightBounds"]
+size = Vector3(1.21, 2.64, 0.16)
 
-[sub_resource type="BoxMesh" id="Mesh_11"]
-material = SubResource("Mat_Trim")
-size = Vector3(0.16, 2.6, 5.37)
+[sub_resource type="BoxShape3D" id="WestStairWallBounds"]
+size = Vector3(0.16, 2.64, 6.25)
 
-[sub_resource type="BoxMesh" id="Mesh_12"]
-material = SubResource("Mat_Trim")
-size = Vector3(0.196, 0.095, 5.37)
+[sub_resource type="BoxShape3D" id="WestWingHeadBounds"]
+size = Vector3(4.88, 2.64, 0.16)
 
-[sub_resource type="BoxMesh" id="Mesh_13"]
-material = SubResource("Mat_Trim")
-size = Vector3(5.7, 2.6, 0.16)
+[sub_resource type="BoxShape3D" id="WestWingNorthWallBounds"]
+size = Vector3(0.16, 2.64, 1.93)
 
-[sub_resource type="BoxMesh" id="Mesh_14"]
-material = SubResource("Mat_Trim")
-size = Vector3(5.7, 0.095, 0.196)
+[sub_resource type="BoxShape3D" id="WestWingWindowSillBounds"]
+size = Vector3(0.16, 1.04, 1.06)
 
-[sub_resource type="BoxMesh" id="Mesh_15"]
-material = SubResource("Mat_Trim")
-size = Vector3(0.16, 2.6, 2.35)
+[sub_resource type="BoxShape3D" id="WestWingWindowHeaderBounds"]
+size = Vector3(0.16, 0.86, 1.06)
 
-[sub_resource type="BoxMesh" id="Mesh_16"]
-material = SubResource("Mat_Trim")
-size = Vector3(0.196, 0.095, 2.35)
+[sub_resource type="BoxShape3D" id="WestWingWindowBounds"]
+size = Vector3(1.06, 0.74, 0.17)
 
-[sub_resource type="BoxMesh" id="Mesh_17"]
-material = SubResource("Mat_Trim")
-size = Vector3(0.16, 0.5, 1.12)
+[sub_resource type="BoxShape3D" id="WestWingSouthWallBounds"]
+size = Vector3(0.16, 2.64, 1.87)
 
-[sub_resource type="BoxMesh" id="Mesh_18"]
-material = SubResource("Mat_Trim")
-size = Vector3(0.16, 2.6, 4.96)
+[sub_resource type="BoxShape3D" id="WestDoorHeadBounds"]
+size = Vector3(0.16, 2.64, 1.97)
 
-[sub_resource type="BoxMesh" id="Mesh_19"]
-material = SubResource("Mat_Trim")
-size = Vector3(0.196, 0.095, 4.96)
+[sub_resource type="BoxShape3D" id="WestDoorFootBounds"]
+size = Vector3(0.16, 2.64, 1.9)
 
-[sub_resource type="BoxMesh" id="Mesh_20"]
-material = SubResource("Mat_Trim")
-size = Vector3(4.75, 2.6, 0.16)
+[sub_resource type="BoxShape3D" id="RaftersJoinHeader0Bounds"]
+size = Vector3(0.16, 0.46, 0.99)
 
-[sub_resource type="BoxMesh" id="Mesh_21"]
-material = SubResource("Mat_Trim")
-size = Vector3(4.75, 0.095, 0.196)
+[sub_resource type="BoxShape3D" id="EastStairWallBounds"]
+size = Vector3(0.16, 2.64, 6.25)
 
-[sub_resource type="BoxMesh" id="Mesh_22"]
-material = SubResource("Mat_Trim")
-size = Vector3(3.1, 2.6, 0.16)
+[sub_resource type="BoxShape3D" id="EastWingHeadBounds"]
+size = Vector3(4.86, 2.64, 0.16)
 
-[sub_resource type="BoxMesh" id="Mesh_23"]
-material = SubResource("Mat_Trim")
-size = Vector3(3.1, 0.095, 0.196)
+[sub_resource type="BoxShape3D" id="EastWingNorthWallBounds"]
+size = Vector3(0.16, 2.64, 1.93)
 
-[sub_resource type="BoxMesh" id="Mesh_24"]
-material = SubResource("Mat_Trim")
-size = Vector3(7.26, 2.6, 0.16)
+[sub_resource type="BoxShape3D" id="EastWingWindowSillBounds"]
+size = Vector3(0.16, 1.04, 1.06)
 
-[sub_resource type="BoxMesh" id="Mesh_25"]
-material = SubResource("Mat_Trim")
-size = Vector3(7.26, 0.095, 0.196)
+[sub_resource type="BoxShape3D" id="EastWingWindowHeaderBounds"]
+size = Vector3(0.16, 0.86, 1.06)
 
-[sub_resource type="BoxMesh" id="Mesh_26"]
-material = SubResource("Mat_Trim")
-size = Vector3(0.16, 2.6, 5.25)
+[sub_resource type="BoxShape3D" id="EastWingWindowBounds"]
+size = Vector3(1.06, 0.74, 0.17)
 
-[sub_resource type="BoxMesh" id="Mesh_27"]
-material = SubResource("Mat_Trim")
-size = Vector3(0.196, 0.095, 5.25)
+[sub_resource type="BoxShape3D" id="EastWingSouthWallBounds"]
+size = Vector3(0.16, 2.64, 1.87)
 
-[sub_resource type="BoxMesh" id="Mesh_28"]
-material = SubResource("Mat_Trim")
-size = Vector3(0.16, 1.05, 4.08)
+[sub_resource type="BoxShape3D" id="EastDoorHeadBounds"]
+size = Vector3(0.16, 2.64, 1.97)
 
-[sub_resource type="BoxMesh" id="Mesh_29"]
-material = SubResource("Mat_Trim")
-size = Vector3(0.196, 0.095, 4.08)
+[sub_resource type="BoxShape3D" id="EastDoorFootBounds"]
+size = Vector3(0.16, 2.64, 1.9)
 
-[sub_resource type="BoxShape3D" id="Shape_1"]
-size = Vector3(3.1, 0.14, 8.43)
+[sub_resource type="BoxShape3D" id="SecretJoinHeader0Bounds"]
+size = Vector3(0.16, 0.46, 0.99)
 
-[sub_resource type="BoxShape3D" id="Shape_2"]
-size = Vector3(5.7, 0.14, 5.37)
+[sub_resource type="BoxShape3D" id="WestWingFootBounds"]
+size = Vector3(1.17, 2.64, 0.16)
 
-[sub_resource type="BoxShape3D" id="Shape_3"]
-size = Vector3(4.75, 0.14, 5.37)
+[sub_resource type="BoxShape3D" id="WestInsetTopBounds"]
+size = Vector3(3.76, 2.64, 0.16)
 
-[sub_resource type="BoxShape3D" id="Shape_4"]
-size = Vector3(3.1, 0.14, 1.2)
+[sub_resource type="BoxShape3D" id="EastWingFootBounds"]
+size = Vector3(6.04, 2.64, 0.16)
 
-[sub_resource type="BoxShape3D" id="Shape_5"]
-size = Vector3(1.54, 0.14, 4.05)
+[sub_resource type="BoxShape3D" id="EastDustWallBounds"]
+size = Vector3(0.16, 2.64, 4.48)
 
-[sub_resource type="BoxShape3D" id="Shape_6"]
-size = Vector3(0.16, 2.6, 5.37)
+[sub_resource type="BoxShape3D" id="WestDustUpperBounds"]
+size = Vector3(0.16, 2.64, 1.57)
 
-[sub_resource type="BoxShape3D" id="Shape_7"]
-size = Vector3(5.7, 2.6, 0.16)
+[sub_resource type="BoxShape3D" id="WestDustLowerBounds"]
+size = Vector3(0.16, 2.64, 1.74)
 
-[sub_resource type="BoxShape3D" id="Shape_8"]
-size = Vector3(0.16, 2.6, 2.35)
+[sub_resource type="BoxShape3D" id="LoopOuterBounds"]
+size = Vector3(0.16, 2.64, 2.74)
 
-[sub_resource type="BoxShape3D" id="Shape_9"]
-size = Vector3(0.16, 0.5, 1.12)
+[sub_resource type="BoxShape3D" id="LoopInsetBounds"]
+size = Vector3(0.16, 2.64, 1.57)
 
-[sub_resource type="BoxShape3D" id="Shape_10"]
-size = Vector3(0.16, 2.6, 4.96)
+[sub_resource type="BoxShape3D" id="LoopInsetFootBounds"]
+size = Vector3(1.12, 2.64, 0.16)
 
-[sub_resource type="BoxShape3D" id="Shape_11"]
-size = Vector3(4.75, 2.6, 0.16)
+[sub_resource type="BoxShape3D" id="LoopOuterFootBounds"]
+size = Vector3(2.23, 2.64, 0.16)
 
-[sub_resource type="BoxShape3D" id="Shape_12"]
-size = Vector3(3.1, 2.6, 0.16)
+[sub_resource type="BoxShape3D" id="DustSouthLeftBounds"]
+size = Vector3(2.61, 2.64, 0.16)
 
-[sub_resource type="BoxShape3D" id="Shape_13"]
-size = Vector3(7.26, 2.6, 0.16)
+[sub_resource type="BoxShape3D" id="DustWindowSillBounds"]
+size = Vector3(1.04, 1.04, 0.16)
 
-[sub_resource type="BoxShape3D" id="Shape_14"]
-size = Vector3(0.16, 2.6, 5.25)
+[sub_resource type="BoxShape3D" id="DustWindowHeaderBounds"]
+size = Vector3(1.04, 0.86, 0.16)
 
-[sub_resource type="BoxShape3D" id="Shape_15"]
-size = Vector3(0.16, 1.05, 4.08)
+[sub_resource type="BoxShape3D" id="DustWindowBounds"]
+size = Vector3(1.04, 0.74, 0.17)
+
+[sub_resource type="BoxShape3D" id="DustSouthRightBounds"]
+size = Vector3(2.56, 2.64, 0.16)
+
+[sub_resource type="BoxShape3D" id="DustyLintelBounds"]
+size = Vector3(0.96, 0.46, 0.16)
+
+[sub_resource type="BoxShape3D" id="StairToeGuardBounds"]
+size = Vector3(1.49, 1.05, 0.15)
+
+[sub_resource type="BoxShape3D" id="RafterChestBounds"]
+size = Vector3(1.17, 0.73922601, 0.74440277)
+
+[sub_resource type="BoxShape3D" id="SmallTrunkBounds"]
+size = Vector3(0.83, 0.52440819, 0.5280806)
+
+[sub_resource type="BoxShape3D" id="CrateStackBounds"]
+size = Vector3(0.55, 0.54999987, 0.55014451)
+
+[sub_resource type="BoxShape3D" id="NorthCrateBounds"]
+size = Vector3(0.67, 0.66999984, 0.67017603)
+
+[sub_resource type="BoxShape3D" id="WestFloorCratesBounds"]
+size = Vector3(0.76, 0.75999982, 0.76019968)
+
+[sub_resource type="BoxShape3D" id="EastFloorCratesBounds"]
+size = Vector3(0.56, 0.55999987, 0.56014713)
+
+[sub_resource type="BoxShape3D" id="PlaybillDeskBounds"]
+size = Vector3(0.58, 0.045, 0.46)
+
+[sub_resource type="BoxShape3D" id="ObservatoryDeskBounds"]
+size = Vector3(1.62, 0.79, 0.74)
+
+[sub_resource type="BoxShape3D" id="TelescopeBounds"]
+size = Vector3(0.64, 1.43, 1.16)
+
+[sub_resource type="BoxShape3D" id="ObservatoryShelfBounds"]
+size = Vector3(0.95, 1.46, 0.43)
+
+[sub_resource type="BoxShape3D" id="ObservatoryChairBounds"]
+size = Vector3(0.45, 1.035, 0.45)
+
+[sub_resource type="BoxShape3D" id="ObservatorySideboardBounds"]
+size = Vector3(1.46, 0.74, 0.53)
+
+[sub_resource type="BoxShape3D" id="PaintingClueBounds"]
+size = Vector3(0.57, 0.56582284, 0.57000007)
+
+[sub_resource type="BoxShape3D" id="SecretArtifactBounds"]
+size = Vector3(0.76, 0.480181, 0.48354368)
+
+[sub_resource type="BoxShape3D" id="WorkshopDeskBounds"]
+size = Vector3(1.34, 0.77, 0.69)
+
+[sub_resource type="BoxShape3D" id="WorkshopChairBounds"]
+size = Vector3(0.42, 0.966, 0.42)
+
+[sub_resource type="BoxShape3D" id="DustyDrawersBounds"]
+size = Vector3(1.43, 0.78, 0.64)
+
+[sub_resource type="BoxShape3D" id="DustyShelfBounds"]
+size = Vector3(0.98, 1.55, 0.39)
+
+[sub_resource type="BoxShape3D" id="DustyChairBounds"]
+size = Vector3(0.42, 0.966, 0.42)
+
+[sub_resource type="BoxShape3D" id="DustyWritingTableBounds"]
+size = Vector3(1.18, 0.73, 0.65)
+
+[sub_resource type="BoxShape3D" id="DustyCratesBounds"]
+size = Vector3(0.57, 0.56999986, 0.57014976)
+
+[sub_resource type="BoxShape3D" id="DustyChestBounds"]
+size = Vector3(1.04, 0.65708979, 0.66169135)
+
+[sub_resource type="BoxShape3D" id="AtticBatteryBounds"]
+size = Vector3(0.49, 0.48640911, 0.49000006)
+
+[sub_resource type="StandardMaterial3D" id="Mat_WindowGlass"]
+albedo_color = Color(0.044, 0.057, 0.097, 1)
+roughness = 0.73
 
 [node name="Attic" type="Node3D"]
 
-[node name="DustyStorageFloor" type="Node3D" parent="."]
-position = Vector3(0.1, 2.98, -7.935)
+[node name="Furnishings" type="Node3D" parent="."]
 
-[node name="Surface" type="MeshInstance3D" parent="DustyStorageFloor"]
-mesh = SubResource("Mesh_1")
+[node name="FloorHall" type="Node3D" parent="."]
+position = Vector3(0, 2.91, -8.295)
+rotation = Vector3(0, 0, 0)
 
-[node name="Body" type="StaticBody3D" parent="DustyStorageFloor"]
+[node name="Model" parent="FloorHall" instance=ExtResource("Ref_floorFull")]
+transform = Transform3D(3.3, 0, 0, 0, 2.8, 0, 0, 0, 1.95, -1.65, -0, 0.975)
 
-[node name="Solid" type="CollisionShape3D" parent="DustyStorageFloor/Body"]
-shape = SubResource("Shape_1")
+[node name="Body" type="StaticBody3D" parent="FloorHall"]
 
-[node name="DustyStorageCeiling" type="Node3D" parent="."]
-position = Vector3(0.1, 5.7, -7.935)
+[node name="Solid" type="CollisionShape3D" parent="FloorHall/Body"]
+position = Vector3(0, 0.07, 0)
+shape = SubResource("FloorHallBounds")
 
-[node name="Surface" type="MeshInstance3D" parent="DustyStorageCeiling"]
-mesh = SubResource("Mesh_2")
+[node name="floorFull(Clone)" parent="FloorHall/Model" index="0"]
+material_override = SubResource("Mat_Oak")
 
-[node name="RaftersFloor" type="Node3D" parent="."]
-position = Vector3(-4.3, 2.98, -9.465)
+[node name="CeilingHall" type="Node3D" parent="."]
+position = Vector3(0, 5.69, -8.295)
+rotation = Vector3(0, 0, 0)
 
-[node name="Surface" type="MeshInstance3D" parent="RaftersFloor"]
-mesh = SubResource("Mesh_3")
+[node name="Model" parent="CeilingHall" instance=ExtResource("Ref_floorFull")]
+transform = Transform3D(3.3, 0, 0, 0, 2, 0, 0, 0, 1.95, -1.65, -0, 0.975)
 
-[node name="Body" type="StaticBody3D" parent="RaftersFloor"]
+[node name="floorFull(Clone)" parent="CeilingHall/Model" index="0"]
+material_override = SubResource("Mat_Ceiling")
 
-[node name="Solid" type="CollisionShape3D" parent="RaftersFloor/Body"]
-shape = SubResource("Shape_2")
+[node name="FloorCross" type="Node3D" parent="."]
+position = Vector3(-0.01, 2.91, -4.89)
+rotation = Vector3(0, 0, 0)
 
-[node name="RaftersCeiling" type="Node3D" parent="."]
-position = Vector3(-4.3, 5.7, -9.465)
+[node name="Model" parent="FloorCross" instance=ExtResource("Ref_floorFull")]
+transform = Transform3D(13.04, 0, 0, 0, 2.8, 0, 0, 0, 4.86, -6.52, -0, 2.43)
 
-[node name="Surface" type="MeshInstance3D" parent="RaftersCeiling"]
-mesh = SubResource("Mesh_4")
+[node name="Body" type="StaticBody3D" parent="FloorCross"]
 
-[node name="SecretFloor" type="Node3D" parent="."]
-position = Vector3(4.025, 2.98, -9.465)
+[node name="Solid" type="CollisionShape3D" parent="FloorCross/Body"]
+position = Vector3(0, 0.07, 0)
+shape = SubResource("FloorCrossBounds")
 
-[node name="Surface" type="MeshInstance3D" parent="SecretFloor"]
-mesh = SubResource("Mesh_5")
+[node name="floorFull(Clone)" parent="FloorCross/Model" index="0"]
+material_override = SubResource("Mat_Oak")
 
-[node name="Body" type="StaticBody3D" parent="SecretFloor"]
+[node name="CeilingCross" type="Node3D" parent="."]
+position = Vector3(-0.01, 5.69, -4.89)
+rotation = Vector3(0, 0, 0)
 
-[node name="Solid" type="CollisionShape3D" parent="SecretFloor/Body"]
-shape = SubResource("Shape_3")
+[node name="Model" parent="CeilingCross" instance=ExtResource("Ref_floorFull")]
+transform = Transform3D(13.04, 0, 0, 0, 2, 0, 0, 0, 4.86, -6.52, -0, 2.43)
 
-[node name="SecretCeiling" type="Node3D" parent="."]
-position = Vector3(4.025, 5.7, -9.465)
+[node name="floorFull(Clone)" parent="CeilingCross/Model" index="0"]
+material_override = SubResource("Mat_Ceiling")
 
-[node name="Surface" type="MeshInstance3D" parent="SecretCeiling"]
-mesh = SubResource("Mesh_6")
+[node name="FloorDusty" type="Node3D" parent="."]
+position = Vector3(-0.025, 2.91, -0.22)
+rotation = Vector3(0, 0, 0)
 
-[node name="TopLandingFloor" type="Node3D" parent="."]
-position = Vector3(0.1, 2.98, -16.8)
+[node name="Model" parent="FloorDusty" instance=ExtResource("Ref_floorFull")]
+transform = Transform3D(6.21, 0, 0, 0, 2.8, 0, 0, 0, 4.48, -3.105, -0, 2.24)
 
-[node name="Surface" type="MeshInstance3D" parent="TopLandingFloor"]
-mesh = SubResource("Mesh_7")
+[node name="Body" type="StaticBody3D" parent="FloorDusty"]
 
-[node name="Body" type="StaticBody3D" parent="TopLandingFloor"]
+[node name="Solid" type="CollisionShape3D" parent="FloorDusty/Body"]
+position = Vector3(0, 0.07, 0)
+shape = SubResource("FloorDustyBounds")
 
-[node name="Solid" type="CollisionShape3D" parent="TopLandingFloor/Body"]
-shape = SubResource("Shape_4")
+[node name="floorFull(Clone)" parent="FloorDusty/Model" index="0"]
+material_override = SubResource("Mat_Oak")
 
-[node name="TopLandingCeiling" type="Node3D" parent="."]
-position = Vector3(0.1, 5.7, -16.8)
+[node name="CeilingDusty" type="Node3D" parent="."]
+position = Vector3(-0.025, 5.69, -0.22)
+rotation = Vector3(0, 0, 0)
 
-[node name="Surface" type="MeshInstance3D" parent="TopLandingCeiling"]
-mesh = SubResource("Mesh_8")
+[node name="Model" parent="CeilingDusty" instance=ExtResource("Ref_floorFull")]
+transform = Transform3D(6.21, 0, 0, 0, 2, 0, 0, 0, 4.48, -3.105, -0, 2.24)
 
-[node name="AtticStairReturnFloor" type="Node3D" parent="."]
-position = Vector3(0.88, 2.98, -14.175)
+[node name="floorFull(Clone)" parent="CeilingDusty/Model" index="0"]
+material_override = SubResource("Mat_Ceiling")
 
-[node name="Surface" type="MeshInstance3D" parent="AtticStairReturnFloor"]
-mesh = SubResource("Mesh_9")
+[node name="FloorLoopNorth" type="Node3D" parent="."]
+position = Vector3(-4.805, 2.91, -1.09)
+rotation = Vector3(0, 0, 0)
 
-[node name="Body" type="StaticBody3D" parent="AtticStairReturnFloor"]
+[node name="Model" parent="FloorLoopNorth" instance=ExtResource("Ref_floorFull")]
+transform = Transform3D(1.11, 0, 0, 0, 2.8, 0, 0, 0, 2.74, -0.555, -0, 1.37)
 
-[node name="Solid" type="CollisionShape3D" parent="AtticStairReturnFloor/Body"]
-shape = SubResource("Shape_5")
+[node name="Body" type="StaticBody3D" parent="FloorLoopNorth"]
 
-[node name="AtticStairReturnCeiling" type="Node3D" parent="."]
-position = Vector3(0.88, 5.7, -14.175)
+[node name="Solid" type="CollisionShape3D" parent="FloorLoopNorth/Body"]
+position = Vector3(0, 0.07, 0)
+shape = SubResource("FloorLoopNorthBounds")
 
-[node name="Surface" type="MeshInstance3D" parent="AtticStairReturnCeiling"]
-mesh = SubResource("Mesh_10")
+[node name="floorFull(Clone)" parent="FloorLoopNorth/Model" index="0"]
+material_override = SubResource("Mat_Oak")
 
-[node name="RaftersWest" type="Node3D" parent="."]
-position = Vector3(-7.15, 4.35, -9.465)
+[node name="CeilingLoopNorth" type="Node3D" parent="."]
+position = Vector3(-4.805, 5.69, -1.09)
+rotation = Vector3(0, 0, 0)
 
-[node name="Surface" type="MeshInstance3D" parent="RaftersWest"]
-mesh = SubResource("Mesh_11")
+[node name="Model" parent="CeilingLoopNorth" instance=ExtResource("Ref_floorFull")]
+transform = Transform3D(1.11, 0, 0, 0, 2, 0, 0, 0, 2.74, -0.555, -0, 1.37)
 
-[node name="Body" type="StaticBody3D" parent="RaftersWest"]
+[node name="floorFull(Clone)" parent="CeilingLoopNorth/Model" index="0"]
+material_override = SubResource("Mat_Ceiling")
 
-[node name="Solid" type="CollisionShape3D" parent="RaftersWest/Body"]
-shape = SubResource("Shape_6")
+[node name="FloorLoopEast" type="Node3D" parent="."]
+position = Vector3(-3.69, 2.91, -0.305)
+rotation = Vector3(0, 0, 0)
 
-[node name="RaftersWestBase" type="Node3D" parent="."]
-position = Vector3(-7.15, 3.0975, -9.465)
+[node name="Model" parent="FloorLoopEast" instance=ExtResource("Ref_floorFull")]
+transform = Transform3D(1.12, 0, 0, 0, 2.8, 0, 0, 0, 1.17, -0.56, -0, 0.585)
 
-[node name="Surface" type="MeshInstance3D" parent="RaftersWestBase"]
-mesh = SubResource("Mesh_12")
+[node name="Body" type="StaticBody3D" parent="FloorLoopEast"]
 
-[node name="RaftersSouth" type="Node3D" parent="."]
-position = Vector3(-4.3, 4.35, -6.78)
+[node name="Solid" type="CollisionShape3D" parent="FloorLoopEast/Body"]
+position = Vector3(0, 0.07, 0)
+shape = SubResource("FloorLoopEastBounds")
 
-[node name="Surface" type="MeshInstance3D" parent="RaftersSouth"]
-mesh = SubResource("Mesh_13")
+[node name="floorFull(Clone)" parent="FloorLoopEast/Model" index="0"]
+material_override = SubResource("Mat_Oak")
 
-[node name="Body" type="StaticBody3D" parent="RaftersSouth"]
+[node name="CeilingLoopEast" type="Node3D" parent="."]
+position = Vector3(-3.69, 5.69, -0.305)
+rotation = Vector3(0, 0, 0)
 
-[node name="Solid" type="CollisionShape3D" parent="RaftersSouth/Body"]
-shape = SubResource("Shape_7")
+[node name="Model" parent="CeilingLoopEast" instance=ExtResource("Ref_floorFull")]
+transform = Transform3D(1.12, 0, 0, 0, 2, 0, 0, 0, 1.17, -0.56, -0, 0.585)
 
-[node name="RaftersSouthBase" type="Node3D" parent="."]
-position = Vector3(-4.3, 3.0975, -6.78)
+[node name="floorFull(Clone)" parent="CeilingLoopEast/Model" index="0"]
+material_override = SubResource("Mat_Ceiling")
 
-[node name="Surface" type="MeshInstance3D" parent="RaftersSouthBase"]
-mesh = SubResource("Mesh_14")
+[node name="CeilingStairs" type="Node3D" parent="."]
+position = Vector3(0, 5.69, -11.42)
+rotation = Vector3(0, 0, 0)
 
-[node name="RaftersJoinPier0" type="Node3D" parent="."]
-position = Vector3(-1.45, 4.35, -10.975)
+[node name="Model" parent="CeilingStairs" instance=ExtResource("Ref_floorFull")]
+transform = Transform3D(3.3, 0, 0, 0, 2, 0, 0, 0, 4.3, -1.65, -0, 2.15)
 
-[node name="Surface" type="MeshInstance3D" parent="RaftersJoinPier0"]
-mesh = SubResource("Mesh_15")
+[node name="floorFull(Clone)" parent="CeilingStairs/Model" index="0"]
+material_override = SubResource("Mat_Ceiling")
 
-[node name="Body" type="StaticBody3D" parent="RaftersJoinPier0"]
+[node name="StairNorthLeft" type="Node3D" parent="."]
+position = Vector3(-1.125, 3.05, -13.57)
+rotation = Vector3(0, 0, 0)
 
-[node name="Solid" type="CollisionShape3D" parent="RaftersJoinPier0/Body"]
-shape = SubResource("Shape_8")
+[node name="Model" parent="StairNorthLeft" instance=ExtResource("Ref_wall")]
+transform = Transform3D(1.21, 0, 0, 0, 2.0472548, 0, 0, 0, 3.2, -0.605, -0, 0.08)
 
-[node name="RaftersJoinBase0" type="Node3D" parent="."]
-position = Vector3(-1.45, 3.0975, -10.975)
+[node name="Body" type="StaticBody3D" parent="StairNorthLeft"]
 
-[node name="Surface" type="MeshInstance3D" parent="RaftersJoinBase0"]
-mesh = SubResource("Mesh_16")
+[node name="Solid" type="CollisionShape3D" parent="StairNorthLeft/Body"]
+position = Vector3(0, 1.32, 0)
+shape = SubResource("StairNorthLeftBounds")
+
+[node name="wall(Clone)" parent="StairNorthLeft/Model" index="0"]
+material_override = SubResource("Mat_Trim")
+
+[node name="StairWindowSill" type="Node3D" parent="."]
+position = Vector3(0, 3.05, -13.57)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="StairWindowSill" instance=ExtResource("Ref_wall")]
+transform = Transform3D(1.04, 0, 0, 0, 0.80649432, 0, 0, 0, 3.2, -0.52, -0, 0.08)
+
+[node name="Body" type="StaticBody3D" parent="StairWindowSill"]
+
+[node name="Solid" type="CollisionShape3D" parent="StairWindowSill/Body"]
+position = Vector3(0, 0.52, 0)
+shape = SubResource("StairWindowSillBounds")
+
+[node name="wall(Clone)" parent="StairWindowSill/Model" index="0"]
+material_override = SubResource("Mat_Trim")
+
+[node name="StairWindowHeader" type="Node3D" parent="."]
+position = Vector3(0, 4.83, -13.57)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="StairWindowHeader" instance=ExtResource("Ref_wall")]
+transform = Transform3D(1.04, 0, 0, 0, 0.66690877, 0, 0, 0, 3.2, -0.52, -0, 0.08)
+
+[node name="Body" type="StaticBody3D" parent="StairWindowHeader"]
+
+[node name="Solid" type="CollisionShape3D" parent="StairWindowHeader/Body"]
+position = Vector3(0, 0.43, 0)
+shape = SubResource("StairWindowHeaderBounds")
+
+[node name="wall(Clone)" parent="StairWindowHeader/Model" index="0"]
+material_override = SubResource("Mat_Trim")
+
+[node name="StairWindow" type="Node3D" parent="."]
+position = Vector3(0, 4.09, -13.57)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="StairWindow" instance=ExtResource("Ref_Small_window")]
+transform = Transform3D(1.1204502, 0, 0, 0, 0.59776187, 0, 0, 0, 1.2047832, -5.676643e-07, 1.4754499e-07, 8.9763346e-08)
+
+[node name="Body" type="StaticBody3D" parent="StairWindow"]
+
+[node name="Solid" type="CollisionShape3D" parent="StairWindow/Body"]
+position = Vector3(0, 0.37, 0)
+shape = SubResource("StairWindowBounds")
+
+[node name="Window_Small2" parent="StairWindow/Model/RootNode" index="0"]
+surface_material_override/0 = SubResource("Mat_Trim")
+surface_material_override/1 = SubResource("Mat_WindowGlass")
+
+[node name="StairNorthRight" type="Node3D" parent="."]
+position = Vector3(1.125, 3.05, -13.57)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="StairNorthRight" instance=ExtResource("Ref_wall")]
+transform = Transform3D(1.21, 0, 0, 0, 2.0472548, 0, 0, 0, 3.2, -0.605, -0, 0.08)
+
+[node name="Body" type="StaticBody3D" parent="StairNorthRight"]
+
+[node name="Solid" type="CollisionShape3D" parent="StairNorthRight/Body"]
+position = Vector3(0, 1.32, 0)
+shape = SubResource("StairNorthRightBounds")
+
+[node name="wall(Clone)" parent="StairNorthRight/Model" index="0"]
+material_override = SubResource("Mat_Trim")
+
+[node name="WestStairWall" type="Node3D" parent="."]
+position = Vector3(-1.65, 3.05, -10.445)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="WestStairWall" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 2.0472548, 0, 0, 0, 125, -0.08, -0, 3.125)
+
+[node name="Body" type="StaticBody3D" parent="WestStairWall"]
+
+[node name="Solid" type="CollisionShape3D" parent="WestStairWall/Body"]
+position = Vector3(0, 1.32, 0)
+shape = SubResource("WestStairWallBounds")
+
+[node name="wall(Clone)" parent="WestStairWall/Model" index="0"]
+material_override = SubResource("Mat_Trim")
+
+[node name="WestWingHead" type="Node3D" parent="."]
+position = Vector3(-4.09, 3.05, -7.32)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="WestWingHead" instance=ExtResource("Ref_wall")]
+transform = Transform3D(4.88, 0, 0, 0, 2.0472548, 0, 0, 0, 3.2, -2.44, -0, 0.08)
+
+[node name="Body" type="StaticBody3D" parent="WestWingHead"]
+
+[node name="Solid" type="CollisionShape3D" parent="WestWingHead/Body"]
+position = Vector3(0, 1.32, 0)
+shape = SubResource("WestWingHeadBounds")
+
+[node name="wall(Clone)" parent="WestWingHead/Model" index="0"]
+material_override = SubResource("Mat_Trim")
+
+[node name="WestWingNorthWall" type="Node3D" parent="."]
+position = Vector3(-6.53, 3.05, -6.355)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="WestWingNorthWall" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 2.0472548, 0, 0, 0, 38.599999, -0.08, -0, 0.965)
+
+[node name="Body" type="StaticBody3D" parent="WestWingNorthWall"]
+
+[node name="Solid" type="CollisionShape3D" parent="WestWingNorthWall/Body"]
+position = Vector3(0, 1.32, 0)
+shape = SubResource("WestWingNorthWallBounds")
+
+[node name="wall(Clone)" parent="WestWingNorthWall/Model" index="0"]
+material_override = SubResource("Mat_Trim")
+
+[node name="WestWingWindowSill" type="Node3D" parent="."]
+position = Vector3(-6.53, 3.05, -4.86)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="WestWingWindowSill" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 0.80649432, 0, 0, 0, 21.2, -0.08, -0, 0.53)
+
+[node name="Body" type="StaticBody3D" parent="WestWingWindowSill"]
+
+[node name="Solid" type="CollisionShape3D" parent="WestWingWindowSill/Body"]
+position = Vector3(0, 0.52, 0)
+shape = SubResource("WestWingWindowSillBounds")
+
+[node name="wall(Clone)" parent="WestWingWindowSill/Model" index="0"]
+material_override = SubResource("Mat_Trim")
+
+[node name="WestWingWindowHeader" type="Node3D" parent="."]
+position = Vector3(-6.53, 4.83, -4.86)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="WestWingWindowHeader" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 0.66690877, 0, 0, 0, 21.2, -0.08, -0, 0.53)
+
+[node name="Body" type="StaticBody3D" parent="WestWingWindowHeader"]
+
+[node name="Solid" type="CollisionShape3D" parent="WestWingWindowHeader/Body"]
+position = Vector3(0, 0.43, 0)
+shape = SubResource("WestWingWindowHeaderBounds")
+
+[node name="wall(Clone)" parent="WestWingWindowHeader/Model" index="0"]
+material_override = SubResource("Mat_Trim")
+
+[node name="WestWingWindow" type="Node3D" parent="."]
+position = Vector3(-6.53, 4.09, -4.86)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Model" parent="WestWingWindow" instance=ExtResource("Ref_Small_window")]
+transform = Transform3D(1.1419973, 0, 0, 0, 0.59776187, 0, 0, 0, 1.2047832, -5.7858092e-07, 1.4754499e-07, 8.9763346e-08)
+
+[node name="Body" type="StaticBody3D" parent="WestWingWindow"]
+
+[node name="Solid" type="CollisionShape3D" parent="WestWingWindow/Body"]
+position = Vector3(0, 0.37, 0)
+shape = SubResource("WestWingWindowBounds")
+
+[node name="Window_Small2" parent="WestWingWindow/Model/RootNode" index="0"]
+surface_material_override/0 = SubResource("Mat_Trim")
+surface_material_override/1 = SubResource("Mat_WindowGlass")
+
+[node name="WestWingSouthWall" type="Node3D" parent="."]
+position = Vector3(-6.53, 3.05, -3.395)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="WestWingSouthWall" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 2.0472548, 0, 0, 0, 37.399999, -0.08, -0, 0.935)
+
+[node name="Body" type="StaticBody3D" parent="WestWingSouthWall"]
+
+[node name="Solid" type="CollisionShape3D" parent="WestWingSouthWall/Body"]
+position = Vector3(0, 1.32, 0)
+shape = SubResource("WestWingSouthWallBounds")
+
+[node name="wall(Clone)" parent="WestWingSouthWall/Model" index="0"]
+material_override = SubResource("Mat_Trim")
+
+[node name="WestDoorHead" type="Node3D" parent="."]
+position = Vector3(-1.65, 3.05, -6.335)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="WestDoorHead" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 2.0472548, 0, 0, 0, 39.399999, -0.08, -0, 0.985)
+
+[node name="Body" type="StaticBody3D" parent="WestDoorHead"]
+
+[node name="Solid" type="CollisionShape3D" parent="WestDoorHead/Body"]
+position = Vector3(0, 1.32, 0)
+shape = SubResource("WestDoorHeadBounds")
+
+[node name="wall(Clone)" parent="WestDoorHead/Model" index="0"]
+material_override = SubResource("Mat_Trim")
+
+[node name="WestDoorFoot" type="Node3D" parent="."]
+position = Vector3(-1.65, 3.05, -3.41)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="WestDoorFoot" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 2.0472548, 0, 0, 0, 37.999999, -0.08, -0, 0.95)
+
+[node name="Body" type="StaticBody3D" parent="WestDoorFoot"]
+
+[node name="Solid" type="CollisionShape3D" parent="WestDoorFoot/Body"]
+position = Vector3(0, 1.32, 0)
+shape = SubResource("WestDoorFootBounds")
+
+[node name="wall(Clone)" parent="WestDoorFoot/Model" index="0"]
+material_override = SubResource("Mat_Trim")
 
 [node name="RaftersJoinHeader0" type="Node3D" parent="."]
-position = Vector3(-1.45, 5.4, -9.24)
+position = Vector3(-1.65, 5.23, -4.855)
+rotation = Vector3(0, 0, 0)
 
-[node name="Surface" type="MeshInstance3D" parent="RaftersJoinHeader0"]
-mesh = SubResource("Mesh_17")
+[node name="Model" parent="RaftersJoinHeader0" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 0.35671864, 0, 0, 0, 19.8, -0.08, -0, 0.495)
 
 [node name="Body" type="StaticBody3D" parent="RaftersJoinHeader0"]
 
 [node name="Solid" type="CollisionShape3D" parent="RaftersJoinHeader0/Body"]
-shape = SubResource("Shape_9")
+position = Vector3(0, 0.23, 0)
+shape = SubResource("RaftersJoinHeader0Bounds")
 
-[node name="RaftersJoin" type="Node3D" parent="."]
-position = Vector3(-1.45, 4.35, -6.2)
+[node name="wall(Clone)" parent="RaftersJoinHeader0/Model" index="0"]
+material_override = SubResource("Mat_Trim")
 
-[node name="Surface" type="MeshInstance3D" parent="RaftersJoin"]
-mesh = SubResource("Mesh_18")
+[node name="EastStairWall" type="Node3D" parent="."]
+position = Vector3(1.65, 3.05, -10.445)
+rotation = Vector3(0, 0, 0)
 
-[node name="Body" type="StaticBody3D" parent="RaftersJoin"]
+[node name="Model" parent="EastStairWall" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 2.0472548, 0, 0, 0, 125, -0.08, -0, 3.125)
 
-[node name="Solid" type="CollisionShape3D" parent="RaftersJoin/Body"]
-shape = SubResource("Shape_10")
+[node name="Body" type="StaticBody3D" parent="EastStairWall"]
 
-[node name="RaftersJoinBase" type="Node3D" parent="."]
-position = Vector3(-1.45, 3.0975, -6.2)
+[node name="Solid" type="CollisionShape3D" parent="EastStairWall/Body"]
+position = Vector3(0, 1.32, 0)
+shape = SubResource("EastStairWallBounds")
 
-[node name="Surface" type="MeshInstance3D" parent="RaftersJoinBase"]
-mesh = SubResource("Mesh_19")
+[node name="wall(Clone)" parent="EastStairWall/Model" index="0"]
+material_override = SubResource("Mat_Trim")
 
-[node name="SecretEast" type="Node3D" parent="."]
-position = Vector3(6.4, 4.35, -9.465)
+[node name="EastWingHead" type="Node3D" parent="."]
+position = Vector3(4.08, 3.05, -7.32)
+rotation = Vector3(0, 0, 0)
 
-[node name="Surface" type="MeshInstance3D" parent="SecretEast"]
-mesh = SubResource("Mesh_11")
+[node name="Model" parent="EastWingHead" instance=ExtResource("Ref_wall")]
+transform = Transform3D(4.86, 0, 0, 0, 2.0472548, 0, 0, 0, 3.2, -2.43, -0, 0.08)
 
-[node name="Body" type="StaticBody3D" parent="SecretEast"]
+[node name="Body" type="StaticBody3D" parent="EastWingHead"]
 
-[node name="Solid" type="CollisionShape3D" parent="SecretEast/Body"]
-shape = SubResource("Shape_6")
+[node name="Solid" type="CollisionShape3D" parent="EastWingHead/Body"]
+position = Vector3(0, 1.32, 0)
+shape = SubResource("EastWingHeadBounds")
 
-[node name="SecretEastBase" type="Node3D" parent="."]
-position = Vector3(6.4, 3.0975, -9.465)
+[node name="wall(Clone)" parent="EastWingHead/Model" index="0"]
+material_override = SubResource("Mat_Trim")
 
-[node name="Surface" type="MeshInstance3D" parent="SecretEastBase"]
-mesh = SubResource("Mesh_12")
+[node name="EastWingNorthWall" type="Node3D" parent="."]
+position = Vector3(6.51, 3.05, -6.355)
+rotation = Vector3(0, 0, 0)
 
-[node name="SecretSouth" type="Node3D" parent="."]
-position = Vector3(4.025, 4.35, -6.78)
+[node name="Model" parent="EastWingNorthWall" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 2.0472548, 0, 0, 0, 38.599999, -0.08, -0, 0.965)
 
-[node name="Surface" type="MeshInstance3D" parent="SecretSouth"]
-mesh = SubResource("Mesh_20")
+[node name="Body" type="StaticBody3D" parent="EastWingNorthWall"]
 
-[node name="Body" type="StaticBody3D" parent="SecretSouth"]
+[node name="Solid" type="CollisionShape3D" parent="EastWingNorthWall/Body"]
+position = Vector3(0, 1.32, 0)
+shape = SubResource("EastWingNorthWallBounds")
 
-[node name="Solid" type="CollisionShape3D" parent="SecretSouth/Body"]
-shape = SubResource("Shape_11")
+[node name="wall(Clone)" parent="EastWingNorthWall/Model" index="0"]
+material_override = SubResource("Mat_Trim")
 
-[node name="SecretSouthBase" type="Node3D" parent="."]
-position = Vector3(4.025, 3.0975, -6.78)
+[node name="EastWingWindowSill" type="Node3D" parent="."]
+position = Vector3(6.51, 3.05, -4.86)
+rotation = Vector3(0, 0, 0)
 
-[node name="Surface" type="MeshInstance3D" parent="SecretSouthBase"]
-mesh = SubResource("Mesh_21")
+[node name="Model" parent="EastWingWindowSill" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 0.80649432, 0, 0, 0, 21.2, -0.08, -0, 0.53)
 
-[node name="SecretJoinPier0" type="Node3D" parent="."]
-position = Vector3(1.65, 4.35, -10.975)
+[node name="Body" type="StaticBody3D" parent="EastWingWindowSill"]
 
-[node name="Surface" type="MeshInstance3D" parent="SecretJoinPier0"]
-mesh = SubResource("Mesh_15")
+[node name="Solid" type="CollisionShape3D" parent="EastWingWindowSill/Body"]
+position = Vector3(0, 0.52, 0)
+shape = SubResource("EastWingWindowSillBounds")
 
-[node name="Body" type="StaticBody3D" parent="SecretJoinPier0"]
+[node name="wall(Clone)" parent="EastWingWindowSill/Model" index="0"]
+material_override = SubResource("Mat_Trim")
 
-[node name="Solid" type="CollisionShape3D" parent="SecretJoinPier0/Body"]
-shape = SubResource("Shape_8")
+[node name="EastWingWindowHeader" type="Node3D" parent="."]
+position = Vector3(6.51, 4.83, -4.86)
+rotation = Vector3(0, 0, 0)
 
-[node name="SecretJoinBase0" type="Node3D" parent="."]
-position = Vector3(1.65, 3.0975, -10.975)
+[node name="Model" parent="EastWingWindowHeader" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 0.66690877, 0, 0, 0, 21.2, -0.08, -0, 0.53)
 
-[node name="Surface" type="MeshInstance3D" parent="SecretJoinBase0"]
-mesh = SubResource("Mesh_16")
+[node name="Body" type="StaticBody3D" parent="EastWingWindowHeader"]
+
+[node name="Solid" type="CollisionShape3D" parent="EastWingWindowHeader/Body"]
+position = Vector3(0, 0.43, 0)
+shape = SubResource("EastWingWindowHeaderBounds")
+
+[node name="wall(Clone)" parent="EastWingWindowHeader/Model" index="0"]
+material_override = SubResource("Mat_Trim")
+
+[node name="EastWingWindow" type="Node3D" parent="."]
+position = Vector3(6.51, 4.09, -4.86)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Model" parent="EastWingWindow" instance=ExtResource("Ref_Small_window")]
+transform = Transform3D(1.1419973, 0, 0, 0, 0.59776187, 0, 0, 0, 1.2047832, -5.7858092e-07, 1.4754499e-07, 8.9763346e-08)
+
+[node name="Body" type="StaticBody3D" parent="EastWingWindow"]
+
+[node name="Solid" type="CollisionShape3D" parent="EastWingWindow/Body"]
+position = Vector3(0, 0.37, 0)
+shape = SubResource("EastWingWindowBounds")
+
+[node name="Window_Small2" parent="EastWingWindow/Model/RootNode" index="0"]
+surface_material_override/0 = SubResource("Mat_Trim")
+surface_material_override/1 = SubResource("Mat_WindowGlass")
+
+[node name="EastWingSouthWall" type="Node3D" parent="."]
+position = Vector3(6.51, 3.05, -3.395)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="EastWingSouthWall" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 2.0472548, 0, 0, 0, 37.399999, -0.08, -0, 0.935)
+
+[node name="Body" type="StaticBody3D" parent="EastWingSouthWall"]
+
+[node name="Solid" type="CollisionShape3D" parent="EastWingSouthWall/Body"]
+position = Vector3(0, 1.32, 0)
+shape = SubResource("EastWingSouthWallBounds")
+
+[node name="wall(Clone)" parent="EastWingSouthWall/Model" index="0"]
+material_override = SubResource("Mat_Trim")
+
+[node name="EastDoorHead" type="Node3D" parent="."]
+position = Vector3(1.65, 3.05, -6.335)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="EastDoorHead" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 2.0472548, 0, 0, 0, 39.399999, -0.08, -0, 0.985)
+
+[node name="Body" type="StaticBody3D" parent="EastDoorHead"]
+
+[node name="Solid" type="CollisionShape3D" parent="EastDoorHead/Body"]
+position = Vector3(0, 1.32, 0)
+shape = SubResource("EastDoorHeadBounds")
+
+[node name="wall(Clone)" parent="EastDoorHead/Model" index="0"]
+material_override = SubResource("Mat_Trim")
+
+[node name="EastDoorFoot" type="Node3D" parent="."]
+position = Vector3(1.65, 3.05, -3.41)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="EastDoorFoot" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 2.0472548, 0, 0, 0, 37.999999, -0.08, -0, 0.95)
+
+[node name="Body" type="StaticBody3D" parent="EastDoorFoot"]
+
+[node name="Solid" type="CollisionShape3D" parent="EastDoorFoot/Body"]
+position = Vector3(0, 1.32, 0)
+shape = SubResource("EastDoorFootBounds")
+
+[node name="wall(Clone)" parent="EastDoorFoot/Model" index="0"]
+material_override = SubResource("Mat_Trim")
 
 [node name="SecretJoinHeader0" type="Node3D" parent="."]
-position = Vector3(1.65, 5.4, -9.24)
+position = Vector3(1.65, 5.23, -4.855)
+rotation = Vector3(0, 0, 0)
 
-[node name="Surface" type="MeshInstance3D" parent="SecretJoinHeader0"]
-mesh = SubResource("Mesh_17")
+[node name="Model" parent="SecretJoinHeader0" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 0.35671864, 0, 0, 0, 19.8, -0.08, -0, 0.495)
 
 [node name="Body" type="StaticBody3D" parent="SecretJoinHeader0"]
 
 [node name="Solid" type="CollisionShape3D" parent="SecretJoinHeader0/Body"]
-shape = SubResource("Shape_9")
+position = Vector3(0, 0.23, 0)
+shape = SubResource("SecretJoinHeader0Bounds")
 
-[node name="SecretJoin" type="Node3D" parent="."]
-position = Vector3(1.65, 4.35, -6.2)
+[node name="wall(Clone)" parent="SecretJoinHeader0/Model" index="0"]
+material_override = SubResource("Mat_Trim")
 
-[node name="Surface" type="MeshInstance3D" parent="SecretJoin"]
-mesh = SubResource("Mesh_18")
+[node name="WestWingFoot" type="Node3D" parent="."]
+position = Vector3(-5.945, 3.05, -2.46)
+rotation = Vector3(0, 0, 0)
 
-[node name="Body" type="StaticBody3D" parent="SecretJoin"]
+[node name="Model" parent="WestWingFoot" instance=ExtResource("Ref_wall")]
+transform = Transform3D(1.17, 0, 0, 0, 2.0472548, 0, 0, 0, 3.2, -0.585, -0, 0.08)
 
-[node name="Solid" type="CollisionShape3D" parent="SecretJoin/Body"]
-shape = SubResource("Shape_10")
+[node name="Body" type="StaticBody3D" parent="WestWingFoot"]
 
-[node name="SecretJoinBase" type="Node3D" parent="."]
-position = Vector3(1.65, 3.0975, -6.2)
+[node name="Solid" type="CollisionShape3D" parent="WestWingFoot/Body"]
+position = Vector3(0, 1.32, 0)
+shape = SubResource("WestWingFootBounds")
 
-[node name="Surface" type="MeshInstance3D" parent="SecretJoinBase"]
-mesh = SubResource("Mesh_19")
+[node name="wall(Clone)" parent="WestWingFoot/Model" index="0"]
+material_override = SubResource("Mat_Trim")
 
-[node name="StorageSouth" type="Node3D" parent="."]
-position = Vector3(0.1, 4.35, -3.72)
+[node name="WestInsetTop" type="Node3D" parent="."]
+position = Vector3(-2.37, 3.05, -2.46)
+rotation = Vector3(0, 0, 0)
 
-[node name="Surface" type="MeshInstance3D" parent="StorageSouth"]
-mesh = SubResource("Mesh_22")
+[node name="Model" parent="WestInsetTop" instance=ExtResource("Ref_wall")]
+transform = Transform3D(3.76, 0, 0, 0, 2.0472548, 0, 0, 0, 3.2, -1.88, -0, 0.08)
 
-[node name="Body" type="StaticBody3D" parent="StorageSouth"]
+[node name="Body" type="StaticBody3D" parent="WestInsetTop"]
 
-[node name="Solid" type="CollisionShape3D" parent="StorageSouth/Body"]
-shape = SubResource("Shape_12")
+[node name="Solid" type="CollisionShape3D" parent="WestInsetTop/Body"]
+position = Vector3(0, 1.32, 0)
+shape = SubResource("WestInsetTopBounds")
 
-[node name="StorageSouthBase" type="Node3D" parent="."]
-position = Vector3(0.1, 3.0975, -3.72)
+[node name="wall(Clone)" parent="WestInsetTop/Model" index="0"]
+material_override = SubResource("Mat_Trim")
 
-[node name="Surface" type="MeshInstance3D" parent="StorageSouthBase"]
-mesh = SubResource("Mesh_23")
+[node name="EastWingFoot" type="Node3D" parent="."]
+position = Vector3(3.49, 3.05, -2.46)
+rotation = Vector3(0, 0, 0)
 
-[node name="AtticNorthWest" type="Node3D" parent="."]
-position = Vector3(-3.52, 4.35, -12.15)
+[node name="Model" parent="EastWingFoot" instance=ExtResource("Ref_wall")]
+transform = Transform3D(6.04, 0, 0, 0, 2.0472548, 0, 0, 0, 3.2, -3.02, -0, 0.08)
 
-[node name="Surface" type="MeshInstance3D" parent="AtticNorthWest"]
-mesh = SubResource("Mesh_24")
+[node name="Body" type="StaticBody3D" parent="EastWingFoot"]
 
-[node name="Body" type="StaticBody3D" parent="AtticNorthWest"]
+[node name="Solid" type="CollisionShape3D" parent="EastWingFoot/Body"]
+position = Vector3(0, 1.32, 0)
+shape = SubResource("EastWingFootBounds")
 
-[node name="Solid" type="CollisionShape3D" parent="AtticNorthWest/Body"]
-shape = SubResource("Shape_13")
+[node name="wall(Clone)" parent="EastWingFoot/Model" index="0"]
+material_override = SubResource("Mat_Trim")
 
-[node name="AtticNorthWestBase" type="Node3D" parent="."]
-position = Vector3(-3.52, 3.0975, -12.15)
+[node name="EastDustWall" type="Node3D" parent="."]
+position = Vector3(3.08, 3.05, -0.22)
+rotation = Vector3(0, 0, 0)
 
-[node name="Surface" type="MeshInstance3D" parent="AtticNorthWestBase"]
-mesh = SubResource("Mesh_25")
+[node name="Model" parent="EastDustWall" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 2.0472548, 0, 0, 0, 89.599999, -0.08, -0, 2.24)
 
-[node name="AtticNorthEast" type="Node3D" parent="."]
-position = Vector3(4.025, 4.35, -12.15)
+[node name="Body" type="StaticBody3D" parent="EastDustWall"]
 
-[node name="Surface" type="MeshInstance3D" parent="AtticNorthEast"]
-mesh = SubResource("Mesh_20")
+[node name="Solid" type="CollisionShape3D" parent="EastDustWall/Body"]
+position = Vector3(0, 1.32, 0)
+shape = SubResource("EastDustWallBounds")
 
-[node name="Body" type="StaticBody3D" parent="AtticNorthEast"]
+[node name="wall(Clone)" parent="EastDustWall/Model" index="0"]
+material_override = SubResource("Mat_Trim")
 
-[node name="Solid" type="CollisionShape3D" parent="AtticNorthEast/Body"]
-shape = SubResource("Shape_11")
+[node name="WestDustUpper" type="Node3D" parent="."]
+position = Vector3(-3.13, 3.05, -1.675)
+rotation = Vector3(0, 0, 0)
 
-[node name="AtticNorthEastBase" type="Node3D" parent="."]
-position = Vector3(4.025, 3.0975, -12.15)
+[node name="Model" parent="WestDustUpper" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 2.0472548, 0, 0, 0, 31.4, -0.08, -0, 0.785)
 
-[node name="Surface" type="MeshInstance3D" parent="AtticNorthEastBase"]
-mesh = SubResource("Mesh_21")
+[node name="Body" type="StaticBody3D" parent="WestDustUpper"]
 
-[node name="AtticLandingNorth" type="Node3D" parent="."]
-position = Vector3(0.1, 4.35, -17.4)
+[node name="Solid" type="CollisionShape3D" parent="WestDustUpper/Body"]
+position = Vector3(0, 1.32, 0)
+shape = SubResource("WestDustUpperBounds")
 
-[node name="Surface" type="MeshInstance3D" parent="AtticLandingNorth"]
-mesh = SubResource("Mesh_22")
+[node name="wall(Clone)" parent="WestDustUpper/Model" index="0"]
+material_override = SubResource("Mat_Trim")
 
-[node name="Body" type="StaticBody3D" parent="AtticLandingNorth"]
+[node name="WestDustLower" type="Node3D" parent="."]
+position = Vector3(-3.13, 3.05, 1.15)
+rotation = Vector3(0, 0, 0)
 
-[node name="Solid" type="CollisionShape3D" parent="AtticLandingNorth/Body"]
-shape = SubResource("Shape_12")
+[node name="Model" parent="WestDustLower" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 2.0472548, 0, 0, 0, 34.799999, -0.08, -0, 0.87)
 
-[node name="AtticLandingNorthBase" type="Node3D" parent="."]
-position = Vector3(0.1, 3.0975, -17.4)
+[node name="Body" type="StaticBody3D" parent="WestDustLower"]
 
-[node name="Surface" type="MeshInstance3D" parent="AtticLandingNorthBase"]
-mesh = SubResource("Mesh_23")
+[node name="Solid" type="CollisionShape3D" parent="WestDustLower/Body"]
+position = Vector3(0, 1.32, 0)
+shape = SubResource("WestDustLowerBounds")
 
-[node name="StairSideUpperWest" type="Node3D" parent="."]
-position = Vector3(-1.45, 4.35, -14.775)
+[node name="wall(Clone)" parent="WestDustLower/Model" index="0"]
+material_override = SubResource("Mat_Trim")
 
-[node name="Surface" type="MeshInstance3D" parent="StairSideUpperWest"]
-mesh = SubResource("Mesh_26")
+[node name="LoopOuter" type="Node3D" parent="."]
+position = Vector3(-5.36, 3.05, -1.09)
+rotation = Vector3(0, 0, 0)
 
-[node name="Body" type="StaticBody3D" parent="StairSideUpperWest"]
+[node name="Model" parent="LoopOuter" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 2.0472548, 0, 0, 0, 54.799999, -0.08, -0, 1.37)
 
-[node name="Solid" type="CollisionShape3D" parent="StairSideUpperWest/Body"]
-shape = SubResource("Shape_14")
+[node name="Body" type="StaticBody3D" parent="LoopOuter"]
 
-[node name="StairSideUpperWestBase" type="Node3D" parent="."]
-position = Vector3(-1.45, 3.0975, -14.775)
+[node name="Solid" type="CollisionShape3D" parent="LoopOuter/Body"]
+position = Vector3(0, 1.32, 0)
+shape = SubResource("LoopOuterBounds")
 
-[node name="Surface" type="MeshInstance3D" parent="StairSideUpperWestBase"]
-mesh = SubResource("Mesh_27")
+[node name="wall(Clone)" parent="LoopOuter/Model" index="0"]
+material_override = SubResource("Mat_Trim")
 
-[node name="StairSideUpperEast" type="Node3D" parent="."]
-position = Vector3(1.65, 4.35, -14.775)
+[node name="LoopInset" type="Node3D" parent="."]
+position = Vector3(-4.25, 3.05, -1.675)
+rotation = Vector3(0, 0, 0)
 
-[node name="Surface" type="MeshInstance3D" parent="StairSideUpperEast"]
-mesh = SubResource("Mesh_26")
+[node name="Model" parent="LoopInset" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 2.0472548, 0, 0, 0, 31.4, -0.08, -0, 0.785)
 
-[node name="Body" type="StaticBody3D" parent="StairSideUpperEast"]
+[node name="Body" type="StaticBody3D" parent="LoopInset"]
 
-[node name="Solid" type="CollisionShape3D" parent="StairSideUpperEast/Body"]
-shape = SubResource("Shape_14")
+[node name="Solid" type="CollisionShape3D" parent="LoopInset/Body"]
+position = Vector3(0, 1.32, 0)
+shape = SubResource("LoopInsetBounds")
 
-[node name="StairSideUpperEastBase" type="Node3D" parent="."]
-position = Vector3(1.65, 3.0975, -14.775)
+[node name="wall(Clone)" parent="LoopInset/Model" index="0"]
+material_override = SubResource("Mat_Trim")
 
-[node name="Surface" type="MeshInstance3D" parent="StairSideUpperEastBase"]
-mesh = SubResource("Mesh_27")
+[node name="LoopInsetFoot" type="Node3D" parent="."]
+position = Vector3(-3.69, 3.05, -0.89)
+rotation = Vector3(0, 0, 0)
 
-[node name="StairRail" type="Node3D" parent="."]
-position = Vector3(0.07, 3.575, -14.19)
+[node name="Model" parent="LoopInsetFoot" instance=ExtResource("Ref_wall")]
+transform = Transform3D(1.12, 0, 0, 0, 2.0472548, 0, 0, 0, 3.2, -0.56, -0, 0.08)
 
-[node name="Surface" type="MeshInstance3D" parent="StairRail"]
-mesh = SubResource("Mesh_28")
+[node name="Body" type="StaticBody3D" parent="LoopInsetFoot"]
 
-[node name="Body" type="StaticBody3D" parent="StairRail"]
+[node name="Solid" type="CollisionShape3D" parent="LoopInsetFoot/Body"]
+position = Vector3(0, 1.32, 0)
+shape = SubResource("LoopInsetFootBounds")
 
-[node name="Solid" type="CollisionShape3D" parent="StairRail/Body"]
-shape = SubResource("Shape_15")
+[node name="wall(Clone)" parent="LoopInsetFoot/Model" index="0"]
+material_override = SubResource("Mat_Trim")
 
-[node name="StairRailBase" type="Node3D" parent="."]
-position = Vector3(0.07, 3.0975, -14.19)
+[node name="LoopOuterFoot" type="Node3D" parent="."]
+position = Vector3(-4.245, 3.05, 0.28)
+rotation = Vector3(0, 0, 0)
 
-[node name="Surface" type="MeshInstance3D" parent="StairRailBase"]
-mesh = SubResource("Mesh_29")
+[node name="Model" parent="LoopOuterFoot" instance=ExtResource("Ref_wall")]
+transform = Transform3D(2.23, 0, 0, 0, 2.0472548, 0, 0, 0, 3.2, -1.115, -0, 0.08)
+
+[node name="Body" type="StaticBody3D" parent="LoopOuterFoot"]
+
+[node name="Solid" type="CollisionShape3D" parent="LoopOuterFoot/Body"]
+position = Vector3(0, 1.32, 0)
+shape = SubResource("LoopOuterFootBounds")
+
+[node name="wall(Clone)" parent="LoopOuterFoot/Model" index="0"]
+material_override = SubResource("Mat_Trim")
+
+[node name="DustSouthLeft" type="Node3D" parent="."]
+position = Vector3(-1.825, 3.05, 2.02)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="DustSouthLeft" instance=ExtResource("Ref_wall")]
+transform = Transform3D(2.61, 0, 0, 0, 2.0472548, 0, 0, 0, 3.2, -1.305, -0, 0.08)
+
+[node name="Body" type="StaticBody3D" parent="DustSouthLeft"]
+
+[node name="Solid" type="CollisionShape3D" parent="DustSouthLeft/Body"]
+position = Vector3(0, 1.32, 0)
+shape = SubResource("DustSouthLeftBounds")
+
+[node name="wall(Clone)" parent="DustSouthLeft/Model" index="0"]
+material_override = SubResource("Mat_Trim")
+
+[node name="DustWindowSill" type="Node3D" parent="."]
+position = Vector3(0, 3.05, 2.02)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="DustWindowSill" instance=ExtResource("Ref_wall")]
+transform = Transform3D(1.04, 0, 0, 0, 0.80649432, 0, 0, 0, 3.2, -0.52, -0, 0.08)
+
+[node name="Body" type="StaticBody3D" parent="DustWindowSill"]
+
+[node name="Solid" type="CollisionShape3D" parent="DustWindowSill/Body"]
+position = Vector3(0, 0.52, 0)
+shape = SubResource("DustWindowSillBounds")
+
+[node name="wall(Clone)" parent="DustWindowSill/Model" index="0"]
+material_override = SubResource("Mat_Trim")
+
+[node name="DustWindowHeader" type="Node3D" parent="."]
+position = Vector3(0, 4.83, 2.02)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="DustWindowHeader" instance=ExtResource("Ref_wall")]
+transform = Transform3D(1.04, 0, 0, 0, 0.66690877, 0, 0, 0, 3.2, -0.52, -0, 0.08)
+
+[node name="Body" type="StaticBody3D" parent="DustWindowHeader"]
+
+[node name="Solid" type="CollisionShape3D" parent="DustWindowHeader/Body"]
+position = Vector3(0, 0.43, 0)
+shape = SubResource("DustWindowHeaderBounds")
+
+[node name="wall(Clone)" parent="DustWindowHeader/Model" index="0"]
+material_override = SubResource("Mat_Trim")
+
+[node name="DustWindow" type="Node3D" parent="."]
+position = Vector3(0, 4.09, 2.02)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="DustWindow" instance=ExtResource("Ref_Small_window")]
+transform = Transform3D(1.1204502, 0, 0, 0, 0.59776187, 0, 0, 0, 1.2047832, -5.676643e-07, 1.4754499e-07, 8.9763346e-08)
+
+[node name="Body" type="StaticBody3D" parent="DustWindow"]
+
+[node name="Solid" type="CollisionShape3D" parent="DustWindow/Body"]
+position = Vector3(0, 0.37, 0)
+shape = SubResource("DustWindowBounds")
+
+[node name="Window_Small2" parent="DustWindow/Model/RootNode" index="0"]
+surface_material_override/0 = SubResource("Mat_Trim")
+surface_material_override/1 = SubResource("Mat_WindowGlass")
+
+[node name="DustSouthRight" type="Node3D" parent="."]
+position = Vector3(1.8, 3.05, 2.02)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="DustSouthRight" instance=ExtResource("Ref_wall")]
+transform = Transform3D(2.56, 0, 0, 0, 2.0472548, 0, 0, 0, 3.2, -1.28, -0, 0.08)
+
+[node name="Body" type="StaticBody3D" parent="DustSouthRight"]
+
+[node name="Solid" type="CollisionShape3D" parent="DustSouthRight/Body"]
+position = Vector3(0, 1.32, 0)
+shape = SubResource("DustSouthRightBounds")
+
+[node name="wall(Clone)" parent="DustSouthRight/Model" index="0"]
+material_override = SubResource("Mat_Trim")
+
+[node name="DustyLintel" type="Node3D" parent="."]
+position = Vector3(-0.01, 5.23, -2.46)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="DustyLintel" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.96, 0, 0, 0, 0.35671864, 0, 0, 0, 3.2, -0.48, -0, 0.08)
+
+[node name="Body" type="StaticBody3D" parent="DustyLintel"]
+
+[node name="Solid" type="CollisionShape3D" parent="DustyLintel/Body"]
+position = Vector3(0, 0.23, 0)
+shape = SubResource("DustyLintelBounds")
+
+[node name="wall(Clone)" parent="DustyLintel/Model" index="0"]
+material_override = SubResource("Mat_Trim")
+
+[node name="StairToeGuard" type="Node3D" parent="."]
+position = Vector3(-0.905, 3.05, -9.27)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="StairToeGuard" instance=ExtResource("Ref_wall")]
+transform = Transform3D(1.49, 0, 0, 0, 0.81424907, 0, 0, 0, 3, -0.745, -0, 0.075)
+
+[node name="Body" type="StaticBody3D" parent="StairToeGuard"]
+
+[node name="Solid" type="CollisionShape3D" parent="StairToeGuard/Body"]
+position = Vector3(0, 0.525, 0)
+shape = SubResource("StairToeGuardBounds")
+
+[node name="wall(Clone)" parent="StairToeGuard/Model" index="0"]
+material_override = SubResource("Mat_Trim")
+
+[node name="LandingLight" type="Node3D" parent="."]
+position = Vector3(0.55, 5.38, -10.17)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="LandingLight" instance=ExtResource("Ref_Ceiling_light")]
+transform = Transform3D(0.44345257, 0, 0, 0, 0.30628869, 0, 0, 0, 0.44801263, -1.3215917e-08, 0.31033621, 0.0016537493)
+
+[node name="Bulb" type="OmniLight3D" parent="LandingLight" groups=["ground_house_light"]]
+position = Vector3(0,-0.12,0)
+light_color = Color(0.96,0.78,0.55,1)
+light_energy = 0.74
+omni_range = 4.2
+
+[node name="HallLight" type="Node3D" parent="."]
+position = Vector3(0.08, 5.38, -6.16)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="HallLight" instance=ExtResource("Ref_Ceiling_light")]
+transform = Transform3D(0.44345257, 0, 0, 0, 0.30628869, 0, 0, 0, 0.44801263, -1.3215917e-08, 0.31033621, 0.0016537493)
+
+[node name="Bulb" type="OmniLight3D" parent="HallLight" groups=["ground_house_light"]]
+position = Vector3(0,-0.12,0)
+light_color = Color(0.96,0.78,0.55,1)
+light_energy = 0.68
+omni_range = 4.2
+
+[node name="StorageLight" type="Node3D" parent="."]
+position = Vector3(-4.25, 5.38, -5.04)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="StorageLight" instance=ExtResource("Ref_Ceiling_light")]
+transform = Transform3D(0.44345257, 0, 0, 0, 0.30628869, 0, 0, 0, 0.44801263, -1.3215917e-08, 0.31033621, 0.0016537493)
+
+[node name="Bulb" type="OmniLight3D" parent="StorageLight" groups=["ground_house_light"]]
+position = Vector3(0,-0.12,0)
+light_color = Color(0.96,0.78,0.55,1)
+light_energy = 0.8
+omni_range = 4.8
+
+[node name="ObservatoryLight" type="Node3D" parent="."]
+position = Vector3(4.15, 5.38, -5.1)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="ObservatoryLight" instance=ExtResource("Ref_Ceiling_light")]
+transform = Transform3D(0.44345257, 0, 0, 0, 0.30628869, 0, 0, 0, 0.44801263, -1.3215917e-08, 0.31033621, 0.0016537493)
+
+[node name="Bulb" type="OmniLight3D" parent="ObservatoryLight" groups=["ground_house_light"]]
+position = Vector3(0,-0.12,0)
+light_color = Color(0.96,0.78,0.55,1)
+light_energy = 0.82
+omni_range = 4.7
+
+[node name="DustyLight" type="Node3D" parent="."]
+position = Vector3(0, 5.38, -0.04)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="DustyLight" instance=ExtResource("Ref_Ceiling_light")]
+transform = Transform3D(0.44345257, 0, 0, 0, 0.30628869, 0, 0, 0, 0.44801263, -1.3215917e-08, 0.31033621, 0.0016537493)
+
+[node name="Bulb" type="OmniLight3D" parent="DustyLight" groups=["ground_house_light"]]
+position = Vector3(0,-0.12,0)
+light_color = Color(0.96,0.78,0.55,1)
+light_energy = 0.8
+omni_range = 4.9
+
+[node name="LoopLight" type="Node3D" parent="."]
+position = Vector3(-4.81, 5.38, -1.51)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="LoopLight" instance=ExtResource("Ref_Ceiling_light")]
+transform = Transform3D(0.44345257, 0, 0, 0, 0.30628869, 0, 0, 0, 0.44801263, -1.3215917e-08, 0.31033621, 0.0016537493)
+
+[node name="Bulb" type="OmniLight3D" parent="LoopLight" groups=["ground_house_light"]]
+position = Vector3(0,-0.12,0)
+light_color = Color(0.96,0.78,0.55,1)
+light_energy = 0.35
+omni_range = 2.8
+
+[node name="RafterChest" type="Node3D" parent="Furnishings"]
+position = Vector3(-5.62, 3.05, -6.62)
+rotation = Vector3(0, -0.48869219, 0)
+
+[node name="Model" parent="Furnishings/RafterChest" instance=ExtResource("Ref_Storage_trunk___closed")]
+transform = Transform3D(0.838838, 0, 0, 0, 0.838838, 0, 0, 0, 0.838838, -8.3816754e-16, 0.017212538, 2.4999321e-08)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/RafterChest"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/RafterChest/Body"]
+position = Vector3(0, 0.369613, 0)
+shape = SubResource("RafterChestBounds")
+
+[node name="Aim" type="Marker3D" parent="Furnishings/RafterChest"]
+position = Vector3(0,0.4657,0)
+
+[node name="SmallTrunk" type="Node3D" parent="Furnishings"]
+position = Vector3(-4.22, 3.05, -6.73)
+rotation = Vector3(0, 0.20943951, 0)
+
+[node name="Model" parent="Furnishings/SmallTrunk" instance=ExtResource("Ref_Storage_trunk___closed")]
+transform = Transform3D(0.59507311, 0, 0, 0, 0.59507311, 0, 0, 0, 0.59507311, -5.9459748e-16, 0.012210604, 1.7734561e-08)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/SmallTrunk"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/SmallTrunk/Body"]
+position = Vector3(0, 0.2622041, 0)
+shape = SubResource("SmallTrunkBounds")
+
+[node name="Aim" type="Marker3D" parent="Furnishings/SmallTrunk"]
+position = Vector3(0,0.3304,0)
+
+[node name="CrateStack" type="Node3D" parent="Furnishings"]
+position = Vector3(-2.25, 3.05, -6.57)
+rotation = Vector3(0, 0.12217305, 0)
+
+[node name="Model" parent="Furnishings/CrateStack" instance=ExtResource("Ref_Wooden_Crate")]
+transform = Transform3D(0.5499998, 0, 0, 0, 0.5499998, 0, 0, 0, 0.5499998, -5.495602e-16, 0.27499993, -7.2219942e-05)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/CrateStack"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/CrateStack/Body"]
+position = Vector3(0, 0.27499993, 0)
+shape = SubResource("CrateStackBounds")
+
+[node name="Aim" type="Marker3D" parent="Furnishings/CrateStack"]
+position = Vector3(0,0.3465,0)
+
+[node name="UpperCrate" type="Node3D" parent="Furnishings"]
+position = Vector3(-2.25, 3.6, -6.57)
+rotation = Vector3(0, -0.06981317, 0)
+
+[node name="Model" parent="Furnishings/UpperCrate" instance=ExtResource("Ref_Wooden_Crate")]
+transform = Transform3D(0.46999983, 0, 0, 0, 0.46999983, 0, 0, 0, 0.46999983, -4.6962417e-16, 0.23499994, -6.1715223e-05)
+
+[node name="NorthCrate" type="Node3D" parent="Furnishings"]
+position = Vector3(-2.93, 3.05, -6.55)
+rotation = Vector3(0, 0.40142573, 0)
+
+[node name="Model" parent="Furnishings/NorthCrate" instance=ExtResource("Ref_Wooden_Crate")]
+transform = Transform3D(0.66999976, 0, 0, 0, 0.66999976, 0, 0, 0, 0.66999976, -6.6946424e-16, 0.33499992, -8.797702e-05)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/NorthCrate"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/NorthCrate/Body"]
+position = Vector3(0, 0.33499992, 0)
+shape = SubResource("NorthCrateBounds")
+
+[node name="WestFloorCrates" type="Node3D" parent="Furnishings"]
+position = Vector3(-2.91, 3.05, -3.03)
+rotation = Vector3(0, -0.13962634, 0)
+
+[node name="Model" parent="Furnishings/WestFloorCrates" instance=ExtResource("Ref_Wooden_Crate")]
+transform = Transform3D(0.75999973, 0, 0, 0, 0.75999973, 0, 0, 0, 0.75999973, -7.5939228e-16, 0.37999991, -9.9794829e-05)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/WestFloorCrates"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/WestFloorCrates/Body"]
+position = Vector3(0, 0.37999991, 0)
+shape = SubResource("WestFloorCratesBounds")
+
+[node name="EastFloorCrates" type="Node3D" parent="Furnishings"]
+position = Vector3(-2.07, 3.05, -2.98)
+rotation = Vector3(0, 0.13962634, 0)
+
+[node name="Model" parent="Furnishings/EastFloorCrates" instance=ExtResource("Ref_Wooden_Crate")]
+transform = Transform3D(0.5599998, 0, 0, 0, 0.5599998, 0, 0, 0, 0.5599998, -5.595522e-16, 0.27999993, -7.3533032e-05)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/EastFloorCrates"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/EastFloorCrates/Body"]
+position = Vector3(0, 0.27999993, 0)
+shape = SubResource("EastFloorCratesBounds")
+
+[node name="UpperEastCrate" type="Node3D" parent="Furnishings"]
+position = Vector3(-2.07, 3.61, -2.98)
+rotation = Vector3(0, -0.12217305, 0)
+
+[node name="Model" parent="Furnishings/UpperEastCrate" instance=ExtResource("Ref_Wooden_Crate")]
+transform = Transform3D(0.44999984, 0, 0, 0, 0.44999984, 0, 0, 0, 0.44999984, -4.4964016e-16, 0.22499995, -5.9089043e-05)
+
+[node name="PlaybillDesk" type="Node3D" parent="Furnishings"]
+position = Vector3(0.91, 3.05, -8.3)
+rotation = Vector3(0, -0.38397244, 0)
+
+[node name="Model" parent="Furnishings/PlaybillDesk" instance=ExtResource("Ref_psx_prop_newspapers_01")]
+transform = Transform3D(0.86022767, 0, 0, 0, 1.2676051, 0, 0, 0, 0.86340477, 2.5636782e-08, 3.0104005e-08, 4.3135733e-16)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/PlaybillDesk"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/PlaybillDesk/Body"]
+position = Vector3(0, 0.0225, 0)
+shape = SubResource("PlaybillDeskBounds")
+
+[node name="Aim" type="Marker3D" parent="Furnishings/PlaybillDesk"]
+position = Vector3(0,0.0284,0)
+
+[node name="ObservatoryDesk" type="Node3D" parent="Furnishings"]
+position = Vector3(4.04, 3.05, -6.64)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Furnishings/ObservatoryDesk" instance=ExtResource("Ref_desk")]
+transform = Transform3D(2.2056558, 0, 0, 0, 2.0551105, 0, 0, 0, 1.8863114, -0.78794344, -0, 0.34679834)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/ObservatoryDesk"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/ObservatoryDesk/Body"]
+position = Vector3(0, 0.395, 0)
+shape = SubResource("ObservatoryDeskBounds")
+
+[node name="Aim" type="Marker3D" parent="Furnishings/ObservatoryDesk"]
+position = Vector3(0,0.4977,0)
+
+[node name="SacredPainting" type="Node3D" parent="Furnishings"]
+position = Vector3(4.07, 3.84, -6.69)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Model" parent="Furnishings/SacredPainting" instance=ExtResource("Ref_Family_photo_frame___replace_insert")]
+transform = Transform3D(1.2323133, 0, 0, 0, 1.0088061, 0, 0, 0, 0.97517465, -0.0049292449, 0.27099738, -0.044382597)
+
+[node name="Node" parent="Furnishings/SacredPainting/Model" index="0"]
+surface_material_override/1 = ExtResource("SacredPortrait")
+
+[node name="ObservatoryDeskBooks" type="Node3D" parent="Furnishings"]
+position = Vector3(4.59, 3.84, -6.65)
+rotation = Vector3(0, 0.15707963, 0)
+
+[node name="Model" parent="Furnishings/ObservatoryDeskBooks" instance=ExtResource("Ref_books")]
+transform = Transform3D(1.6617082, 0, 0, 0, 1.6617082, 0, 0, 0, 1.6617082, -0.125, -0, 0.078515711)
+
+[node name="Telescope" type="Node3D" parent="Furnishings"]
+position = Vector3(2.42, 3.05, -6.47)
+rotation = Vector3(0, -0.54105207, 0)
+
+[node name="Model" parent="Furnishings/Telescope" instance=ExtResource("Ref_Brass_Telescope")]
+transform = Transform3D(0.76209703, 0, 0, 0, 0.75339442, 0, 0, 0, 0.69176276, -0.00043121499, 0.71435259, 8.3330425e-05)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/Telescope"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/Telescope/Body"]
+position = Vector3(0, 0.715, 0)
+shape = SubResource("TelescopeBounds")
+
+[node name="ObservatoryShelf" type="Node3D" parent="Furnishings"]
+position = Vector3(6.19, 3.05, -6.54)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Model" parent="Furnishings/ObservatoryShelf" instance=ExtResource("Ref_bookcaseOpen")]
+transform = Transform3D(2.375, 0, 0, 0, 1.659091, 0, 0, 0, 1.72, -0.475, -0, 0.215)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/ObservatoryShelf"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/ObservatoryShelf/Body"]
+position = Vector3(0, 0.73, 0)
+shape = SubResource("ObservatoryShelfBounds")
+
+[node name="ObservatoryChair" type="Node3D" parent="Furnishings"]
+position = Vector3(5.6, 3.05, -3.26)
+rotation = Vector3(0, -2.4783675, 0)
+
+[node name="Model" parent="Furnishings/ObservatoryChair" instance=ExtResource("Ref_chairCushion")]
+transform = Transform3D(2.25, 0, 0, 0, 2.25, 0, 0, 0, 2.25, -0.225, -0, 0.225)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/ObservatoryChair"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/ObservatoryChair/Body"]
+position = Vector3(0, 0.5175, 0)
+shape = SubResource("ObservatoryChairBounds")
+
+[node name="ObservatorySideboard" type="Node3D" parent="Furnishings"]
+position = Vector3(3.26, 3.05, -2.87)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Model" parent="Furnishings/ObservatorySideboard" instance=ExtResource("Ref_Storage_drawers")]
+transform = Transform3D(0.35154733, 0, 0, 0, 0.46919216, 0, 0, 0, 0.39656074, 1.8734205e-15, 7.0916017e-08, 3.9624378e-16)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/ObservatorySideboard"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/ObservatorySideboard/Body"]
+position = Vector3(0, 0.37, 0)
+shape = SubResource("ObservatorySideboardBounds")
+
+[node name="ObservatoryCandles" type="Node3D" parent="Furnishings"]
+position = Vector3(2.82, 3.79, -2.87)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Furnishings/ObservatoryCandles" instance=ExtResource("Ref_Candles")]
+transform = Transform3D(0.40861554, 0, 0, 0, 0.40861554, 0, 0, 0, 0.40861554, -0.02270471, 0.00112871, 0.021836014)
+
+[node name="SideboardBooks" type="Node3D" parent="Furnishings"]
+position = Vector3(3.67, 3.79, -2.87)
+rotation = Vector3(0, -0.19198622, 0)
+
+[node name="Model" parent="Furnishings/SideboardBooks" instance=ExtResource("Ref_books")]
+transform = Transform3D(1.7946449, 0, 0, 0, 1.7946449, 0, 0, 0, 1.7946449, -0.135, -0, 0.084796968)
+
+[node name="PaintingClue" type="Node3D" parent="Furnishings"]
+position = Vector3(4.58, 3.05, -2.91)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Model" parent="Furnishings/PaintingClue" instance=ExtResource("Ref_Nightstand")]
+transform = Transform3D(0.59859512, 0, 0, 0, 0.59859512, 0, 0, 0, 0.59859512, -0, -0.0022712987, 3.5679049e-08)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/PaintingClue"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/PaintingClue/Body"]
+position = Vector3(0, 0.28291142, 0)
+shape = SubResource("PaintingClueBounds")
+
+[node name="Aim" type="Marker3D" parent="Furnishings/PaintingClue"]
+position = Vector3(0,0.3565,0)
+
+[node name="CluePaper" type="Node3D" parent="Furnishings"]
+position = Vector3(4.58, 3.615, -2.91)
+rotation = Vector3(0, 0.12217305, 0)
+
+[node name="Model" parent="Furnishings/CluePaper" instance=ExtResource("Ref_psx_prop_newspapers_01")]
+transform = Transform3D(0.69708104, 0, 0, 0, 0.69708104, 0, 0, 0, 0.69708104, 2.0774634e-08, 1.6554786e-08, 3.4826194e-16)
+
+[node name="SecretArtifact" type="Node3D" parent="Furnishings"]
+position = Vector3(5.88, 3.05, -4.05)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Model" parent="Furnishings/SecretArtifact" instance=ExtResource("Ref_Storage_trunk___closed")]
+transform = Transform3D(0.54488622, 0, 0, 0, 0.54488622, 0, 0, 0, 0.54488622, -5.4445071e-16, 0.011180794, 1.6238875e-08)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/SecretArtifact"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/SecretArtifact/Body"]
+position = Vector3(0, 0.2400905, 0)
+shape = SubResource("SecretArtifactBounds")
+
+[node name="Aim" type="Marker3D" parent="Furnishings/SecretArtifact"]
+position = Vector3(0,0.3025,0)
+
+[node name="WorkshopDesk" type="Node3D" parent="Furnishings"]
+position = Vector3(-1.54, 3.05, -1.96)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Furnishings/WorkshopDesk" instance=ExtResource("Ref_desk")]
+transform = Transform3D(1.8244313, 0, 0, 0, 2.0030824, 0, 0, 0, 1.758858, -0.65175569, -0, 0.32336602)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/WorkshopDesk"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/WorkshopDesk/Body"]
+position = Vector3(0, 0.385, 0)
+shape = SubResource("WorkshopDeskBounds")
+
+[node name="Aim" type="Marker3D" parent="Furnishings/WorkshopDesk"]
+position = Vector3(0,0.4851,0)
+
+[node name="WorkshopPapers" type="Node3D" parent="Furnishings"]
+position = Vector3(-1.53, 3.82, -1.96)
+rotation = Vector3(0, -0.15707963, 0)
+
+[node name="Model" parent="Furnishings/WorkshopPapers" instance=ExtResource("Ref_psx_prop_newspapers_01")]
+transform = Transform3D(0.74157558, 0, 0, 0, 0.74157558, 0, 0, 0, 0.74157558, 2.2100674e-08, 1.7611475e-08, 3.7049143e-16)
+
+[node name="WorkshopChair" type="Node3D" parent="Furnishings"]
+position = Vector3(-1.55, 3.05, -1.15)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Model" parent="Furnishings/WorkshopChair" instance=ExtResource("Ref_chairCushion")]
+transform = Transform3D(2.1, 0, 0, 0, 2.1, 0, 0, 0, 2.1, -0.21, -0, 0.21)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/WorkshopChair"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/WorkshopChair/Body"]
+position = Vector3(0, 0.483, 0)
+shape = SubResource("WorkshopChairBounds")
+
+[node name="DustyDrawers" type="Node3D" parent="Furnishings"]
+position = Vector3(2.06, 3.05, -1.89)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Furnishings/DustyDrawers" instance=ExtResource("Ref_Storage_drawers")]
+transform = Transform3D(0.34432376, 0, 0, 0, 0.4945539, 0, 0, 0, 0.4788658, 1.8349256e-15, 7.4749315e-08, 4.7848305e-16)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/DustyDrawers"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/DustyDrawers/Body"]
+position = Vector3(0, 0.39, 0)
+shape = SubResource("DustyDrawersBounds")
+
+[node name="Aim" type="Marker3D" parent="Furnishings/DustyDrawers"]
+position = Vector3(0,0.4914,0)
+
+[node name="DustyShelf" type="Node3D" parent="Furnishings"]
+position = Vector3(2.79, 3.05, -0.16)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Model" parent="Furnishings/DustyShelf" instance=ExtResource("Ref_attic_cupboard")]
+transform = Transform3D(2.450000, 0, 0, 0, 1.761364, 0, 0, 0, 1.560000, -0.490000, 0.000000, 0.195000)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/DustyShelf"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/DustyShelf/Body"]
+position = Vector3(0, 0.775, 0)
+shape = SubResource("DustyShelfBounds")
+
+[node name="Aim" type="Marker3D" parent="Furnishings/DustyShelf"]
+position = Vector3(0,0.9765,0)
+
+[node name="DustyChair" type="Node3D" parent="Furnishings"]
+position = Vector3(1.62, 3.05, -0.94)
+rotation = Vector3(0, 0.95993109, 0)
+
+[node name="Model" parent="Furnishings/DustyChair" instance=ExtResource("Ref_chairCushion")]
+transform = Transform3D(2.1, 0, 0, 0, 2.1, 0, 0, 0, 2.1, -0.21, -0, 0.21)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/DustyChair"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/DustyChair/Body"]
+position = Vector3(0, 0.483, 0)
+shape = SubResource("DustyChairBounds")
+
+[node name="DustyWritingTable" type="Node3D" parent="Furnishings"]
+position = Vector3(2.2, 3.05, 1.29)
+rotation = Vector3(0, -0.78539816, 0)
+
+[node name="Model" parent="Furnishings/DustyWritingTable" instance=ExtResource("Ref_desk")]
+transform = Transform3D(1.6065888, 0, 0, 0, 1.8990262, 0, 0, 0, 1.6568952, -0.57393411, -0, 0.30462017)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/DustyWritingTable"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/DustyWritingTable/Body"]
+position = Vector3(0, 0.365, 0)
+shape = SubResource("DustyWritingTableBounds")
+
+[node name="WritingTablePaper" type="Node3D" parent="Furnishings"]
+position = Vector3(2.2, 3.78, 1.29)
+rotation = Vector3(0, -0.68067841, 0)
+
+[node name="Model" parent="Furnishings/WritingTablePaper" instance=ExtResource("Ref_psx_prop_newspapers_01")]
+transform = Transform3D(0.53393442, 0, 0, 0, 0.53393442, 0, 0, 0, 0.53393442, 1.5912485e-08, 1.2680262e-08, 2.6675383e-16)
+
+[node name="DustyCrates" type="Node3D" parent="Furnishings"]
+position = Vector3(-2.49, 3.05, 1.42)
+rotation = Vector3(0, 0.17453293, 0)
+
+[node name="Model" parent="Furnishings/DustyCrates" instance=ExtResource("Ref_Wooden_Crate")]
+transform = Transform3D(0.5699998, 0, 0, 0, 0.5699998, 0, 0, 0, 0.5699998, -5.6954421e-16, 0.28499993, -7.4846122e-05)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/DustyCrates"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/DustyCrates/Body"]
+position = Vector3(0, 0.28499993, 0)
+shape = SubResource("DustyCratesBounds")
+
+[node name="Aim" type="Marker3D" parent="Furnishings/DustyCrates"]
+position = Vector3(0,0.3591,0)
+
+[node name="DustyStack" type="Node3D" parent="Furnishings"]
+position = Vector3(-2.47, 3.62, 1.42)
+rotation = Vector3(0, -0.2268928, 0)
+
+[node name="Model" parent="Furnishings/DustyStack" instance=ExtResource("Ref_Wooden_Crate")]
+transform = Transform3D(0.37999986, 0, 0, 0, 0.37999986, 0, 0, 0, 0.37999986, -3.7969614e-16, 0.18999995, -4.9897414e-05)
+
+[node name="DustyChest" type="Node3D" parent="Furnishings"]
+position = Vector3(-0.84, 3.05, 1.47)
+rotation = Vector3(0, 0.2268928, 0)
+
+[node name="Model" parent="Furnishings/DustyChest" instance=ExtResource("Ref_Storage_trunk___closed")]
+transform = Transform3D(0.74563378, 0, 0, 0, 0.74563378, 0, 0, 0, 0.74563378, -7.4503781e-16, 0.015300034, 2.2221619e-08)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/DustyChest"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/DustyChest/Body"]
+position = Vector3(0, 0.32854489, 0)
+shape = SubResource("DustyChestBounds")
+
+[node name="Aim" type="Marker3D" parent="Furnishings/DustyChest"]
+position = Vector3(0,0.4140,0)
+
+[node name="AtticBattery" type="Node3D" parent="Furnishings"]
+position = Vector3(1.24, 3.05, 1.26)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Model" parent="Furnishings/AtticBattery" instance=ExtResource("Ref_Nightstand")]
+transform = Transform3D(0.51458177, 0, 0, 0, 0.51458177, 0, 0, 0, 0.51458177, -0, -0.00195252, 3.0671464e-08)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/AtticBattery"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/AtticBattery/Body"]
+position = Vector3(0, 0.24320455, 0)
+shape = SubResource("AtticBatteryBounds")
+
+[node name="Aim" type="Marker3D" parent="Furnishings/AtticBattery"]
+position = Vector3(0,0.3064,0)
+
+[node name="SpareCell" type="Node3D" parent="Furnishings"]
+position = Vector3(1.24, 3.54, 1.26)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Furnishings/SpareCell" instance=ExtResource("Ref_Battery")]
+transform = Transform3D(0.24477096, 0, 0, 0, 0.24080553, 0, 0, 0, 0.24477088, -0, -0.00056463301, 5.4710554e-09)
+
+[editable path="StairWindow/Model"]
+
+[editable path="EastWingWindow/Model"]
+
+[editable path="WestWingWindow/Model"]
+
+[editable path="DustWindow/Model"]
+
+[editable path="FloorHall/Model"]
+
+[editable path="CeilingHall/Model"]
+
+[editable path="FloorCross/Model"]
+
+[editable path="CeilingCross/Model"]
+
+[editable path="FloorDusty/Model"]
+
+[editable path="CeilingDusty/Model"]
+
+[editable path="FloorLoopNorth/Model"]
+
+[editable path="CeilingLoopNorth/Model"]
+
+[editable path="FloorLoopEast/Model"]
+
+[editable path="CeilingLoopEast/Model"]
+
+[editable path="CeilingStairs/Model"]
+
+[editable path="StairNorthLeft/Model"]
+
+[editable path="StairWindowSill/Model"]
+
+[editable path="StairWindowHeader/Model"]
+
+[editable path="StairNorthRight/Model"]
+
+[editable path="WestStairWall/Model"]
+
+[editable path="WestWingHead/Model"]
+
+[editable path="WestWingNorthWall/Model"]
+
+[editable path="WestWingWindowSill/Model"]
+
+[editable path="WestWingWindowHeader/Model"]
+
+[editable path="WestWingSouthWall/Model"]
+
+[editable path="WestDoorHead/Model"]
+
+[editable path="WestDoorFoot/Model"]
+
+[editable path="RaftersJoinHeader0/Model"]
+
+[editable path="EastStairWall/Model"]
+
+[editable path="EastWingHead/Model"]
+
+[editable path="EastWingNorthWall/Model"]
+
+[editable path="EastWingWindowSill/Model"]
+
+[editable path="EastWingWindowHeader/Model"]
+
+[editable path="EastWingSouthWall/Model"]
+
+[editable path="EastDoorHead/Model"]
+
+[editable path="EastDoorFoot/Model"]
+
+[editable path="SecretJoinHeader0/Model"]
+
+[editable path="WestWingFoot/Model"]
+
+[editable path="WestInsetTop/Model"]
+
+[editable path="EastWingFoot/Model"]
+
+[editable path="EastDustWall/Model"]
+
+[editable path="WestDustUpper/Model"]
+
+[editable path="WestDustLower/Model"]
+
+[editable path="LoopOuter/Model"]
+
+[editable path="LoopInset/Model"]
+
+[editable path="LoopInsetFoot/Model"]
+
+[editable path="LoopOuterFoot/Model"]
+
+[editable path="DustSouthLeft/Model"]
+
+[editable path="DustWindowSill/Model"]
+
+[editable path="DustWindowHeader/Model"]
+
+[editable path="DustSouthRight/Model"]
+
+[editable path="DustyLintel/Model"]
+
+[editable path="StairToeGuard/Model"]
+
+[editable path="Furnishings/SacredPainting/Model"]

@@ -1,10 +1,15 @@
 extends PanelContainer
 
 const Manager = preload("res://interaction/ContainerManager.gd")
+const ArtifactDisplay = preload("res://interaction/ArtifactDisplay.gd")
 const PAPER = preload("res://assets/environment/visual_reset/HouseVisual_paper.jpg")
+
+signal closed(id: String)
 
 var active_id := ""
 var primary := Label.new()
+var artifact_art := ArtifactDisplay.new()
+var reduced_effects := false
 var detail := Label.new()
 var mark := Label.new()
 var controls := Label.new()
@@ -33,19 +38,22 @@ func _ready() -> void:
 	for label in [primary,detail,mark,controls]:
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		rows.add_child(label)
+	rows.add_child(artifact_art)
+	rows.move_child(artifact_art,1)
 	primary.add_theme_font_size_override("font_size",20)
 	detail.add_theme_font_size_override("font_size",15)
 	mark.add_theme_font_size_override("font_size",21)
 	controls.add_theme_font_size_override("font_size",13)
 	close()
 
-func inspect(id: String, slot: Dictionary) -> void:
+func inspect(id: String, slot: Dictionary, digit := "") -> void:
 	active_id = id
 	var item: String = slot.item
-	var is_document := Manager.CLUES.has(item) or item == "note"
 	var is_artifact := Manager.ARTIFACT_ROOMS.has(item)
 	var data: Dictionary = Manager.CLUES.get(item,Manager.LOOT.get(item,{}))
+	var is_document: bool = Manager.CLUES.has(item) or item == "note" or data.get("document",false)
 	_style(is_document,is_artifact)
+	artifact_art.display(item,reduced_effects)
 	mark.hide()
 	primary.text = slot.title if data.is_empty() else data.title
 	controls.text = "E - CLOSE  /  ESC - CLOSE"
@@ -54,7 +62,7 @@ func inspect(id: String, slot: Dictionary) -> void:
 	elif is_document and slot.resolved:
 		detail.text = data.text
 		if Manager.CLUES.has(item):
-			mark.text = "%s  %s  /  %s" % [data.symbol,data.symbol_name,data.digit]
+			mark.text = "%s  %s  /  %s" % [data.symbol,data.symbol_name,digit]
 			mark.show()
 	elif slot.resolved:
 		detail.text = data.get("after","Already collected.")
@@ -70,6 +78,7 @@ func inspect(id: String, slot: Dictionary) -> void:
 func read_inscription(inscription: String, sequence: String) -> void:
 	active_id = ""
 	_style(true,false)
+	artifact_art.display("",reduced_effects)
 	primary.text = "Exit inscription"
 	detail.text = inscription + "\n\n" + sequence
 	mark.hide()
@@ -86,5 +95,9 @@ func _style(document: bool, artifact: bool) -> void:
 	controls.add_theme_color_override("font_color",Color("5e4030") if document else accent)
 
 func close() -> void:
+	var previous := active_id
 	active_id = ""
+	if !previous.is_empty():
+		closed.emit(previous)
+	artifact_art.display("",reduced_effects)
 	hide()

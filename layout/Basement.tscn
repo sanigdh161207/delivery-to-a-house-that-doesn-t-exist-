@@ -1,8 +1,38 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/environment/04 Shared/Ceiling light.glb" id="Ref_Ceiling_light"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/03 First floor - Storage/Storage drawers.glb" id="Ref_Storage_drawers"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/03 First floor - Storage/Large storage shelf.glb" id="Ref_Large_storage_shelf"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/bookcaseClosedDoors.glb" id="Ref_bookcaseClosedDoors"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/01 Basement/Barrel - recolor to rusty steel.glb" id="Ref_Barrel___recolor_to_rusty_steel"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/cardboardBoxClosed.glb" id="Ref_cardboardBoxClosed"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/bookcaseOpen.glb" id="Ref_bookcaseOpen"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/desk.glb" id="Ref_desk"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/bathroomCabinet.glb" id="Ref_bathroomCabinet"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/03 First floor - Storage/Storage trunk - closed.glb" id="Ref_Storage_trunk___closed"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/01 Basement/Electric generator - hatch not included.glb" id="Ref_Electric_generator___hatch_not_included"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/wall.glb" id="Ref_wall"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/floorFull.glb" id="Ref_floorFull"]
+
 [ext_resource type="Texture2D" path="res://assets/environment/07 Surface textures/Brushed basement concrete.png" id="Tex_Concrete"]
+[ext_resource type="Texture2D" path="res://assets/environment/07 Surface textures/Worn pine floor.png" id="Tex_Oak"]
 [ext_resource type="Texture2D" path="res://assets/environment/visual_reset/HouseVisual_plaster.jpg" id="Tex_Ceiling"]
+[ext_resource type="Texture2D" path="res://assets/environment/visual_reset/HouseVisual_vinyl.jpg" id="Tex_Vinyl"]
 [ext_resource type="Texture2D" path="res://assets/environment/07 Surface textures/Peeling wood.png" id="Tex_Trim"]
+[ext_resource type="Texture2D" path="res://assets/environment/visual_reset/HouseVisual_plaster.jpg" id="Tex_Plaster"]
+[ext_resource type="Texture2D" path="res://assets/escape/kitchen/psx_house_kitchen_tiles_01.png" id="Tex_Tile"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_Concrete"]
 albedo_color = Color(0.67, 0.7, 0.7, 1)
@@ -31,638 +61,1454 @@ uv1_triplanar = true
 uv1_world_triplanar = true
 uv1_scale = Vector3(0.6, 0.6, 0.6)
 
-[sub_resource type="BoxMesh" id="Mesh_1"]
-material = SubResource("Mat_Concrete")
-size = Vector3(5.7, 0.14, 6.85)
-
-[sub_resource type="BoxMesh" id="Mesh_2"]
-material = SubResource("Mat_Ceiling")
-size = Vector3(5.7, 0.12, 6.85)
-
-[sub_resource type="BoxMesh" id="Mesh_3"]
-material = SubResource("Mat_Concrete")
-size = Vector3(6, 0.14, 6.85)
-
-[sub_resource type="BoxMesh" id="Mesh_4"]
-material = SubResource("Mat_Ceiling")
-size = Vector3(6, 0.12, 6.85)
-
-[sub_resource type="BoxMesh" id="Mesh_5"]
-material = SubResource("Mat_Concrete")
-size = Vector3(5.6, 0.14, 1.9)
-
-[sub_resource type="BoxMesh" id="Mesh_6"]
-material = SubResource("Mat_Ceiling")
-size = Vector3(5.6, 0.12, 1.9)
-
-[sub_resource type="BoxMesh" id="Mesh_7"]
-material = SubResource("Mat_Concrete")
-size = Vector3(1.85, 0.14, 1.5)
-
-[sub_resource type="BoxMesh" id="Mesh_8"]
-material = SubResource("Mat_Ceiling")
-size = Vector3(1.85, 0.12, 1.5)
-
-[sub_resource type="BoxMesh" id="Mesh_9"]
-material = SubResource("Mat_Concrete")
-size = Vector3(2.29, 0.14, 0.22)
-
-[sub_resource type="BoxMesh" id="Mesh_10"]
-material = SubResource("Mat_Concrete")
-size = Vector3(0.16, 2.6, 6.85)
-
-[sub_resource type="BoxMesh" id="Mesh_11"]
-material = SubResource("Mat_Trim")
-size = Vector3(0.196, 0.095, 6.85)
-
-[sub_resource type="BoxMesh" id="Mesh_12"]
-material = SubResource("Mat_Concrete")
-size = Vector3(7.95, 2.6, 0.16)
-
-[sub_resource type="BoxMesh" id="Mesh_13"]
-material = SubResource("Mat_Trim")
-size = Vector3(7.95, 0.095, 0.196)
-
-[sub_resource type="BoxMesh" id="Mesh_14"]
-material = SubResource("Mat_Concrete")
-size = Vector3(4.75, 2.6, 0.16)
-
-[sub_resource type="BoxMesh" id="Mesh_15"]
-material = SubResource("Mat_Trim")
-size = Vector3(4.75, 0.095, 0.196)
-
-[sub_resource type="BoxMesh" id="Mesh_16"]
-material = SubResource("Mat_Concrete")
-size = Vector3(0.95, 0.5, 0.16)
-
-[sub_resource type="BoxMesh" id="Mesh_17"]
-material = SubResource("Mat_Concrete")
-size = Vector3(1.2, 2.6, 0.16)
-
-[sub_resource type="BoxMesh" id="Mesh_18"]
-material = SubResource("Mat_Trim")
-size = Vector3(1.2, 0.095, 0.196)
+[sub_resource type="BoxShape3D" id="FloorHallBounds"]
+size = Vector3(17.06, 0.14, 11.23)
 
-[sub_resource type="BoxMesh" id="Mesh_19"]
-material = SubResource("Mat_Concrete")
-size = Vector3(0.16, 2.6, 1.88)
+[sub_resource type="BoxShape3D" id="FloorWorkshopBounds"]
+size = Vector3(13.46, 0.14, 1.7)
 
-[sub_resource type="BoxMesh" id="Mesh_20"]
-material = SubResource("Mat_Trim")
-size = Vector3(0.196, 0.095, 1.88)
+[sub_resource type="BoxShape3D" id="FloorNorthBounds"]
+size = Vector3(9.92, 0.14, 2.26)
 
-[sub_resource type="BoxMesh" id="Mesh_21"]
-material = SubResource("Mat_Concrete")
-size = Vector3(0.16, 0.5, 1.07)
+[sub_resource type="BoxShape3D" id="FloorGeneratorBounds"]
+size = Vector3(3.64, 0.14, 2.82)
 
-[sub_resource type="BoxMesh" id="Mesh_22"]
-material = SubResource("Mat_Concrete")
-size = Vector3(0.16, 2.6, 2.8)
+[sub_resource type="BoxShape3D" id="SouthWestBounds"]
+size = Vector3(7.7, 2.82, 0.16)
 
-[sub_resource type="BoxMesh" id="Mesh_23"]
-material = SubResource("Mat_Trim")
-size = Vector3(0.196, 0.095, 2.8)
+[sub_resource type="BoxShape3D" id="SouthEastBounds"]
+size = Vector3(7.9, 2.82, 0.16)
 
-[sub_resource type="BoxMesh" id="Mesh_24"]
-material = SubResource("Mat_Concrete")
-size = Vector3(0.16, 2.6, 0.03)
+[sub_resource type="BoxShape3D" id="WestBounds"]
+size = Vector3(0.16, 2.82, 13.01)
 
-[sub_resource type="BoxMesh" id="Mesh_25"]
-material = SubResource("Mat_Trim")
-size = Vector3(0.196, 0.095, 0.03)
+[sub_resource type="BoxShape3D" id="UtilityBackBounds"]
+size = Vector3(3.54, 2.82, 0.16)
 
-[sub_resource type="BoxMesh" id="Mesh_26"]
-material = SubResource("Mat_Concrete")
-size = Vector3(3, 2.6, 0.16)
+[sub_resource type="BoxShape3D" id="UpperWestBounds"]
+size = Vector3(0.16, 2.82, 2.34)
 
-[sub_resource type="BoxMesh" id="Mesh_27"]
-material = SubResource("Mat_Trim")
-size = Vector3(3, 0.095, 0.196)
+[sub_resource type="BoxShape3D" id="NorthWestBounds"]
+size = Vector3(4.18, 2.82, 0.16)
 
-[sub_resource type="BoxMesh" id="Mesh_28"]
-material = SubResource("Mat_Concrete")
-size = Vector3(0.16, 2.6, 5.35)
+[sub_resource type="BoxShape3D" id="NorthEastBounds"]
+size = Vector3(4.14, 2.82, 0.16)
 
-[sub_resource type="BoxMesh" id="Mesh_29"]
-material = SubResource("Mat_Trim")
-size = Vector3(0.196, 0.095, 5.35)
+[sub_resource type="BoxShape3D" id="UpperEastBounds"]
+size = Vector3(0.16, 2.82, 4.04)
 
-[sub_resource type="BoxMesh" id="Mesh_30"]
-material = SubResource("Mat_Concrete")
-size = Vector3(0.72, 2.6, 0.16)
+[sub_resource type="BoxShape3D" id="BatteryBackBounds"]
+size = Vector3(3.6, 2.82, 0.16)
 
-[sub_resource type="BoxMesh" id="Mesh_31"]
-material = SubResource("Mat_Trim")
-size = Vector3(0.72, 0.095, 0.196)
+[sub_resource type="BoxShape3D" id="EastBounds"]
+size = Vector3(0.16, 2.82, 11.31)
 
-[sub_resource type="BoxMesh" id="Mesh_32"]
-material = SubResource("Mat_Concrete")
-size = Vector3(1.1, 0.5, 0.16)
+[sub_resource type="BoxShape3D" id="ServiceLeftBounds"]
+size = Vector3(0.16, 2.82, 2.82)
 
-[sub_resource type="BoxMesh" id="Mesh_33"]
-material = SubResource("Mat_Concrete")
-size = Vector3(1.93, 2.6, 0.16)
+[sub_resource type="BoxShape3D" id="ServiceRightBounds"]
+size = Vector3(0.16, 2.82, 2.82)
 
-[sub_resource type="BoxMesh" id="Mesh_34"]
-material = SubResource("Mat_Trim")
-size = Vector3(1.93, 0.095, 0.196)
+[sub_resource type="BoxShape3D" id="ServiceBackBounds"]
+size = Vector3(3.8, 2.82, 0.16)
 
-[sub_resource type="BoxMesh" id="Mesh_35"]
-material = SubResource("Mat_Concrete")
-size = Vector3(5.6, 2.6, 0.16)
+[sub_resource type="BoxShape3D" id="GeneratorLintelBounds"]
+size = Vector3(1.6, 0.58, 0.16)
 
-[sub_resource type="BoxMesh" id="Mesh_36"]
-material = SubResource("Mat_Trim")
-size = Vector3(5.6, 0.095, 0.196)
+[sub_resource type="BoxShape3D" id="CacheLeftBounds"]
+size = Vector3(0.16, 2.82, 1.33)
 
-[sub_resource type="BoxMesh" id="Mesh_37"]
-material = SubResource("Mat_Concrete")
-size = Vector3(0.16, 2.6, 1.9)
+[sub_resource type="BoxShape3D" id="CacheRightBounds"]
+size = Vector3(0.16, 2.82, 1.43)
 
-[sub_resource type="BoxMesh" id="Mesh_38"]
-material = SubResource("Mat_Trim")
-size = Vector3(0.196, 0.095, 1.9)
+[sub_resource type="BoxShape3D" id="CacheNorthBounds"]
+size = Vector3(3.38, 2.82, 0.16)
 
-[sub_resource type="BoxMesh" id="Mesh_39"]
-material = SubResource("Mat_Concrete")
-size = Vector3(0.16, 2.6, 3.4)
+[sub_resource type="BoxShape3D" id="CacheReturnBounds"]
+size = Vector3(1.46, 2.82, 0.16)
 
-[sub_resource type="BoxMesh" id="Mesh_40"]
-material = SubResource("Mat_Trim")
-size = Vector3(0.196, 0.095, 3.4)
+[sub_resource type="BoxShape3D" id="CellarPartitionHeader0Bounds"]
+size = Vector3(0.16, 0.6, 1.18)
 
-[sub_resource type="BoxMesh" id="Mesh_41"]
-material = SubResource("Mat_Concrete")
-size = Vector3(1.85, 2.6, 0.16)
+[sub_resource type="BoxShape3D" id="CacheHeaderBounds"]
+size = Vector3(1.15, 0.6, 0.16)
 
-[sub_resource type="BoxMesh" id="Mesh_42"]
-material = SubResource("Mat_Trim")
-size = Vector3(1.85, 0.095, 0.196)
+[sub_resource type="BoxShape3D" id="Pier00Bounds"]
+size = Vector3(0.44, 2.82, 0.44)
 
-[sub_resource type="BoxShape3D" id="Shape_1"]
-size = Vector3(5.7, 0.14, 6.85)
+[sub_resource type="BoxShape3D" id="Pier01Bounds"]
+size = Vector3(0.44, 2.82, 0.44)
 
-[sub_resource type="BoxShape3D" id="Shape_2"]
-size = Vector3(6, 0.14, 6.85)
+[sub_resource type="BoxShape3D" id="Pier02Bounds"]
+size = Vector3(0.44, 2.82, 0.44)
 
-[sub_resource type="BoxShape3D" id="Shape_3"]
-size = Vector3(5.6, 0.14, 1.9)
+[sub_resource type="BoxShape3D" id="Pier10Bounds"]
+size = Vector3(0.44, 2.82, 0.44)
 
-[sub_resource type="BoxShape3D" id="Shape_4"]
-size = Vector3(1.85, 0.14, 1.5)
+[sub_resource type="BoxShape3D" id="Pier11Bounds"]
+size = Vector3(0.44, 2.82, 0.44)
 
-[sub_resource type="BoxShape3D" id="Shape_5"]
-size = Vector3(2.29, 0.14, 0.22)
+[sub_resource type="BoxShape3D" id="Pier12Bounds"]
+size = Vector3(0.44, 2.82, 0.44)
 
-[sub_resource type="BoxShape3D" id="Shape_6"]
-size = Vector3(0.16, 2.6, 6.85)
+[sub_resource type="BoxShape3D" id="FloorApronBounds"]
+size = Vector3(1.06, 0.14, 1.39)
 
-[sub_resource type="BoxShape3D" id="Shape_7"]
-size = Vector3(7.95, 2.6, 0.16)
+[sub_resource type="BoxShape3D" id="FloorThresholdBounds"]
+size = Vector3(0.67, 0.14, 0.115)
 
-[sub_resource type="BoxShape3D" id="Shape_8"]
-size = Vector3(4.75, 2.6, 0.16)
+[sub_resource type="BoxShape3D" id="ApronWestBounds"]
+size = Vector3(0.16, 2.82, 1.47)
 
-[sub_resource type="BoxShape3D" id="Shape_9"]
-size = Vector3(0.95, 0.5, 0.16)
+[sub_resource type="BoxShape3D" id="ApronEndBounds"]
+size = Vector3(1.03, 2.82, 0.16)
 
-[sub_resource type="BoxShape3D" id="Shape_10"]
-size = Vector3(1.2, 2.6, 0.16)
+[sub_resource type="BoxShape3D" id="FlightEndBounds"]
+size = Vector3(0.18, 3.05, 2.93)
 
-[sub_resource type="BoxShape3D" id="Shape_11"]
-size = Vector3(0.16, 2.6, 1.88)
+[sub_resource type="BoxShape3D" id="FlightExteriorBounds"]
+size = Vector3(5.25, 3.05, 0.18)
 
-[sub_resource type="BoxShape3D" id="Shape_12"]
-size = Vector3(0.16, 0.5, 1.07)
+[sub_resource type="BoxShape3D" id="FlightHeaderBounds"]
+size = Vector3(1.59, 0.68, 0.16)
 
-[sub_resource type="BoxShape3D" id="Shape_13"]
-size = Vector3(0.16, 2.6, 2.8)
+[sub_resource type="BoxShape3D" id="GeneratorBounds"]
+size = Vector3(0.67, 0.96, 1.82)
 
-[sub_resource type="BoxShape3D" id="Shape_14"]
-size = Vector3(0.16, 2.6, 0.03)
+[sub_resource type="BoxShape3D" id="MaskChestBounds"]
+size = Vector3(1.19, 0.75186235, 0.7571276)
 
-[sub_resource type="BoxShape3D" id="Shape_15"]
-size = Vector3(3, 2.6, 0.16)
+[sub_resource type="BoxShape3D" id="FuseBoxBounds"]
+size = Vector3(0.72, 0.92, 0.36)
 
-[sub_resource type="BoxShape3D" id="Shape_16"]
-size = Vector3(0.16, 2.6, 5.35)
+[sub_resource type="BoxShape3D" id="ServiceBenchBounds"]
+size = Vector3(1.52, 0.79553304, 0.81186652)
 
-[sub_resource type="BoxShape3D" id="Shape_17"]
-size = Vector3(0.72, 2.6, 0.16)
+[sub_resource type="BoxShape3D" id="ToolShelfBounds"]
+size = Vector3(0.98, 2.1559998, 0.61249999)
 
-[sub_resource type="BoxShape3D" id="Shape_18"]
-size = Vector3(1.1, 0.5, 0.16)
+[sub_resource type="BoxShape3D" id="WorkbenchBounds"]
+size = Vector3(1.48, 0.77459796, 0.79050161)
 
-[sub_resource type="BoxShape3D" id="Shape_19"]
-size = Vector3(1.93, 2.6, 0.16)
+[sub_resource type="BoxShape3D" id="ToolBoxBounds"]
+size = Vector3(0.49, 0.64795294, 0.49)
 
-[sub_resource type="BoxShape3D" id="Shape_20"]
-size = Vector3(5.6, 2.6, 0.16)
+[sub_resource type="BoxShape3D" id="Drum0Bounds"]
+size = Vector3(0.55, 0.85, 0.55)
 
-[sub_resource type="BoxShape3D" id="Shape_21"]
-size = Vector3(0.16, 2.6, 1.9)
+[sub_resource type="BoxShape3D" id="Drum1Bounds"]
+size = Vector3(0.55, 0.85, 0.55)
 
-[sub_resource type="BoxShape3D" id="Shape_22"]
-size = Vector3(0.16, 2.6, 3.4)
+[sub_resource type="BoxShape3D" id="WestCrateBounds"]
+size = Vector3(0.74, 0.97854118, 0.74)
 
-[sub_resource type="BoxShape3D" id="Shape_23"]
-size = Vector3(1.85, 2.6, 0.16)
+[sub_resource type="BoxShape3D" id="ServiceCrateBounds"]
+size = Vector3(0.51, 0.6744, 0.51)
 
-[sub_resource type="BoxShape3D" id="Shape_BlockSouth"]
-size = Vector3(1.19, 2.1, 0.16)
+[sub_resource type="BoxShape3D" id="ArtifactCaseBounds"]
+size = Vector3(1, 0.6318171, 0.63624168)
 
-[sub_resource type="BoxMesh" id="Mesh_BlockSouth"]
-material = SubResource("Mat_Concrete")
-size = Vector3(1.19, 2.1, 0.16)
+[sub_resource type="BoxShape3D" id="BatteryLockerBounds"]
+size = Vector3(0.98, 2.0824999, 0.61249999)
+
+[sub_resource type="BoxShape3D" id="StoreShelvesBounds"]
+size = Vector3(1.48, 1.9427857, 0.33094156)
+
+[sub_resource type="BoxShape3D" id="SupplyLockerBounds"]
+size = Vector3(1.03, 2.1887499, 0.64374999)
+
+[sub_resource type="BoxShape3D" id="BatteryCrate0Bounds"]
+size = Vector3(0.82, 1.0843294, 0.82)
+
+[sub_resource type="BoxShape3D" id="BatteryCrate1Bounds"]
+size = Vector3(0.82, 1.0843294, 0.82)
+
+[sub_resource type="BoxShape3D" id="BatteryCrate2Bounds"]
+size = Vector3(0.62, 0.81985882, 0.62)
+
+[sub_resource type="BoxShape3D" id="BatteryCrate3Bounds"]
+size = Vector3(0.62, 0.81985882, 0.62)
+
+[sub_resource type="BoxShape3D" id="BatteryCrate4Bounds"]
+size = Vector3(0.82, 1.0843294, 0.82)
+
+[sub_resource type="BoxShape3D" id="SupplyChest0Bounds"]
+size = Vector3(1.18, 0.74554418, 0.75076518)
+
+[sub_resource type="BoxShape3D" id="SupplyChest1Bounds"]
+size = Vector3(1.18, 0.74554418, 0.75076518)
+
+[sub_resource type="BoxShape3D" id="SupplyChest2Bounds"]
+size = Vector3(1.18, 0.74554418, 0.75076518)
+
+[sub_resource type="BoxShape3D" id="SupplyChest3Bounds"]
+size = Vector3(1.18, 0.74554418, 0.75076518)
+
+[sub_resource type="BoxShape3D" id="SouthDrawersBounds"]
+size = Vector3(1.26, 0.47850058, 0.40547833)
+
+[sub_resource type="BoxShape3D" id="SouthBoxBounds"]
+size = Vector3(0.76, 1.0049882, 0.76)
+
+[sub_resource type="BoxShape3D" id="ServiceRamp"]
+size = Vector3(2.55, 0.1, 1.05)
 
 [node name="Basement" type="Node3D"]
 
-[node name="BoilerFloor" type="Node3D" parent="."]
-position = Vector3(-4.2, -3.12, -19.875)
+[node name="Furnishings" type="Node3D" parent="."]
 
-[node name="Surface" type="MeshInstance3D" parent="BoilerFloor"]
-mesh = SubResource("Mesh_1")
+[node name="FloorHall" type="Node3D" parent="."]
+position = Vector3(1.03, -3.19, -9.785)
+rotation = Vector3(0, 0, 0)
 
-[node name="Body" type="StaticBody3D" parent="BoilerFloor"]
+[node name="Model" parent="FloorHall" instance=ExtResource("Ref_floorFull")]
+transform = Transform3D(17.06, 0, 0, 0, 2.8, 0, 0, 0, 11.23, -8.53, -0, 5.615)
 
-[node name="Solid" type="CollisionShape3D" parent="BoilerFloor/Body"]
-shape = SubResource("Shape_1")
+[node name="Body" type="StaticBody3D" parent="FloorHall"]
+metadata/footstep_surface = "concrete"
 
-[node name="BoilerCeiling" type="Node3D" parent="."]
-position = Vector3(-4.2, -0.4, -19.875)
+[node name="Solid" type="CollisionShape3D" parent="FloorHall/Body"]
+position = Vector3(0, 0.07, 0)
+shape = SubResource("FloorHallBounds")
 
-[node name="Surface" type="MeshInstance3D" parent="BoilerCeiling"]
-mesh = SubResource("Mesh_2")
+[node name="floorFull(Clone)" parent="FloorHall/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
 
-[node name="StorageFloor" type="Node3D" parent="."]
-position = Vector3(1.65, -3.12, -19.875)
+[node name="CeilingHall" type="Node3D" parent="."]
+position = Vector3(1.03, -0.23, -9.785)
+rotation = Vector3(0, 0, 0)
 
-[node name="Surface" type="MeshInstance3D" parent="StorageFloor"]
-mesh = SubResource("Mesh_3")
+[node name="Model" parent="CeilingHall" instance=ExtResource("Ref_floorFull")]
+transform = Transform3D(17.06, 0, 0, 0, 2, 0, 0, 0, 11.23, -8.53, -0, 5.615)
 
-[node name="Body" type="StaticBody3D" parent="StorageFloor"]
+[node name="floorFull(Clone)" parent="CeilingHall/Model" index="0"]
+material_override = SubResource("Mat_Ceiling")
 
-[node name="Solid" type="CollisionShape3D" parent="StorageFloor/Body"]
-shape = SubResource("Shape_2")
+[node name="FloorWorkshop" type="Node3D" parent="."]
+position = Vector3(-0.77, -3.19, -16.25)
+rotation = Vector3(0, 0, 0)
 
-[node name="StorageCeiling" type="Node3D" parent="."]
-position = Vector3(1.65, -0.4, -19.875)
+[node name="Model" parent="FloorWorkshop" instance=ExtResource("Ref_floorFull")]
+transform = Transform3D(13.46, 0, 0, 0, 2.8, 0, 0, 0, 1.7, -6.73, -0, 0.85)
 
-[node name="Surface" type="MeshInstance3D" parent="StorageCeiling"]
-mesh = SubResource("Mesh_4")
+[node name="Body" type="StaticBody3D" parent="FloorWorkshop"]
+metadata/footstep_surface = "concrete"
 
-[node name="GeneratorFloor" type="Node3D" parent="."]
-position = Vector3(3.7, -3.12, -24.25)
+[node name="Solid" type="CollisionShape3D" parent="FloorWorkshop/Body"]
+position = Vector3(0, 0.07, 0)
+shape = SubResource("FloorWorkshopBounds")
 
-[node name="Surface" type="MeshInstance3D" parent="GeneratorFloor"]
-mesh = SubResource("Mesh_5")
+[node name="floorFull(Clone)" parent="FloorWorkshop/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
 
-[node name="Body" type="StaticBody3D" parent="GeneratorFloor"]
+[node name="CeilingWorkshop" type="Node3D" parent="."]
+position = Vector3(-0.77, -0.23, -16.25)
+rotation = Vector3(0, 0, 0)
 
-[node name="Solid" type="CollisionShape3D" parent="GeneratorFloor/Body"]
-shape = SubResource("Shape_3")
+[node name="Model" parent="CeilingWorkshop" instance=ExtResource("Ref_floorFull")]
+transform = Transform3D(13.46, 0, 0, 0, 2, 0, 0, 0, 1.7, -6.73, -0, 0.85)
 
-[node name="GeneratorCeiling" type="Node3D" parent="."]
-position = Vector3(3.7, -0.4, -24.25)
+[node name="floorFull(Clone)" parent="CeilingWorkshop/Model" index="0"]
+material_override = SubResource("Mat_Ceiling")
 
-[node name="Surface" type="MeshInstance3D" parent="GeneratorCeiling"]
-mesh = SubResource("Mesh_6")
+[node name="FloorNorth" type="Node3D" parent="."]
+position = Vector3(1, -3.19, -18.23)
+rotation = Vector3(0, 0, 0)
 
-[node name="GeneratorSideFloor" type="Node3D" parent="."]
-position = Vector3(5.575, -3.12, -22.55)
+[node name="Model" parent="FloorNorth" instance=ExtResource("Ref_floorFull")]
+transform = Transform3D(9.92, 0, 0, 0, 2.8, 0, 0, 0, 2.26, -4.96, -0, 1.13)
 
-[node name="Surface" type="MeshInstance3D" parent="GeneratorSideFloor"]
-mesh = SubResource("Mesh_7")
+[node name="Body" type="StaticBody3D" parent="FloorNorth"]
+metadata/footstep_surface = "concrete"
 
-[node name="Body" type="StaticBody3D" parent="GeneratorSideFloor"]
+[node name="Solid" type="CollisionShape3D" parent="FloorNorth/Body"]
+position = Vector3(0, 0.07, 0)
+shape = SubResource("FloorNorthBounds")
 
-[node name="Solid" type="CollisionShape3D" parent="GeneratorSideFloor/Body"]
-shape = SubResource("Shape_4")
+[node name="floorFull(Clone)" parent="FloorNorth/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
 
-[node name="GeneratorSideCeiling" type="Node3D" parent="."]
-position = Vector3(5.575, -0.4, -22.55)
+[node name="CeilingNorth" type="Node3D" parent="."]
+position = Vector3(1, -0.23, -18.23)
+rotation = Vector3(0, 0, 0)
 
-[node name="Surface" type="MeshInstance3D" parent="GeneratorSideCeiling"]
-mesh = SubResource("Mesh_8")
+[node name="Model" parent="CeilingNorth" instance=ExtResource("Ref_floorFull")]
+transform = Transform3D(9.92, 0, 0, 0, 2, 0, 0, 0, 2.26, -4.96, -0, 1.13)
 
-[node name="LowStairLandingFloor" type="Node3D" parent="."]
-position = Vector3(0.505, -3.12, -16.37)
+[node name="floorFull(Clone)" parent="CeilingNorth/Model" index="0"]
+material_override = SubResource("Mat_Ceiling")
 
-[node name="Surface" type="MeshInstance3D" parent="LowStairLandingFloor"]
-mesh = SubResource("Mesh_9")
+[node name="FloorGenerator" type="Node3D" parent="."]
+position = Vector3(1.02, -3.01, -20.77)
+rotation = Vector3(0, 0, 0)
 
-[node name="Body" type="StaticBody3D" parent="LowStairLandingFloor"]
+[node name="Model" parent="FloorGenerator" instance=ExtResource("Ref_floorFull")]
+transform = Transform3D(3.64, 0, 0, 0, 2.8, 0, 0, 0, 2.82, -1.82, -0, 1.41)
 
-[node name="Solid" type="CollisionShape3D" parent="LowStairLandingFloor/Body"]
-shape = SubResource("Shape_5")
+[node name="Body" type="StaticBody3D" parent="FloorGenerator"]
+metadata/footstep_surface = "concrete"
 
-[node name="UtilityWest" type="Node3D" parent="."]
-position = Vector3(-7.05, -1.75, -19.875)
+[node name="Solid" type="CollisionShape3D" parent="FloorGenerator/Body"]
+position = Vector3(0, 0.07, 0)
+shape = SubResource("FloorGeneratorBounds")
 
-[node name="Surface" type="MeshInstance3D" parent="UtilityWest"]
-mesh = SubResource("Mesh_10")
+[node name="floorFull(Clone)" parent="FloorGenerator/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
 
-[node name="Body" type="StaticBody3D" parent="UtilityWest"]
+[node name="CeilingGenerator" type="Node3D" parent="."]
+position = Vector3(1.02, -0.23, -20.77)
+rotation = Vector3(0, 0, 0)
 
-[node name="Solid" type="CollisionShape3D" parent="UtilityWest/Body"]
-shape = SubResource("Shape_6")
+[node name="Model" parent="CeilingGenerator" instance=ExtResource("Ref_floorFull")]
+transform = Transform3D(3.64, 0, 0, 0, 2, 0, 0, 0, 2.82, -1.82, -0, 1.41)
 
-[node name="UtilityWestBase" type="Node3D" parent="."]
-position = Vector3(-7.05, -3.0025, -19.875)
+[node name="floorFull(Clone)" parent="CeilingGenerator/Model" index="0"]
+material_override = SubResource("Mat_Ceiling")
 
-[node name="Surface" type="MeshInstance3D" parent="UtilityWestBase"]
-mesh = SubResource("Mesh_11")
+[node name="SouthWest" type="Node3D" parent="."]
+position = Vector3(-3.73, -3.05, -4.17)
+rotation = Vector3(0, 0, 0)
 
-[node name="UtilityNorth" type="Node3D" parent="."]
-position = Vector3(-3.075, -1.75, -23.3)
+[node name="Model" parent="SouthWest" instance=ExtResource("Ref_wall")]
+transform = Transform3D(7.7, 0, 0, 0, 2.1868404, 0, 0, 0, 3.2, -3.85, -0, 0.08)
 
-[node name="Surface" type="MeshInstance3D" parent="UtilityNorth"]
-mesh = SubResource("Mesh_12")
+[node name="Body" type="StaticBody3D" parent="SouthWest"]
 
-[node name="Body" type="StaticBody3D" parent="UtilityNorth"]
+[node name="Solid" type="CollisionShape3D" parent="SouthWest/Body"]
+position = Vector3(0, 1.41, 0)
+shape = SubResource("SouthWestBounds")
 
-[node name="Solid" type="CollisionShape3D" parent="UtilityNorth/Body"]
-shape = SubResource("Shape_7")
+[node name="wall(Clone)" parent="SouthWest/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
 
-[node name="UtilityNorthBase" type="Node3D" parent="."]
-position = Vector3(-3.075, -3.0025, -23.3)
+[node name="SouthEast" type="Node3D" parent="."]
+position = Vector3(5.69, -3.05, -4.17)
+rotation = Vector3(0, 0, 0)
 
-[node name="Surface" type="MeshInstance3D" parent="UtilityNorthBase"]
-mesh = SubResource("Mesh_13")
+[node name="Model" parent="SouthEast" instance=ExtResource("Ref_wall")]
+transform = Transform3D(7.9, 0, 0, 0, 2.1868404, 0, 0, 0, 3.2, -3.95, -0, 0.08)
 
-[node name="UtilitySouthPier0" type="Node3D" parent="."]
-position = Vector3(-4.675, -1.75, -16.45)
+[node name="Body" type="StaticBody3D" parent="SouthEast"]
 
-[node name="Surface" type="MeshInstance3D" parent="UtilitySouthPier0"]
-mesh = SubResource("Mesh_14")
+[node name="Solid" type="CollisionShape3D" parent="SouthEast/Body"]
+position = Vector3(0, 1.41, 0)
+shape = SubResource("SouthEastBounds")
 
-[node name="Body" type="StaticBody3D" parent="UtilitySouthPier0"]
+[node name="wall(Clone)" parent="SouthEast/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
 
-[node name="Solid" type="CollisionShape3D" parent="UtilitySouthPier0/Body"]
-shape = SubResource("Shape_8")
+[node name="West" type="Node3D" parent="."]
+position = Vector3(-7.5, -3.05, -10.675)
+rotation = Vector3(0, 0, 0)
 
-[node name="UtilitySouthBase0" type="Node3D" parent="."]
-position = Vector3(-4.675, -3.0025, -16.45)
+[node name="Model" parent="West" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 2.1868404, 0, 0, 0, 260.2, -0.08, -0, 6.505)
 
-[node name="Surface" type="MeshInstance3D" parent="UtilitySouthBase0"]
-mesh = SubResource("Mesh_15")
+[node name="Body" type="StaticBody3D" parent="West"]
 
-[node name="UtilitySouthHeader0" type="Node3D" parent="."]
-position = Vector3(-1.825, -0.7, -16.45)
+[node name="Solid" type="CollisionShape3D" parent="West/Body"]
+position = Vector3(0, 1.41, 0)
+shape = SubResource("WestBounds")
 
-[node name="Surface" type="MeshInstance3D" parent="UtilitySouthHeader0"]
-mesh = SubResource("Mesh_16")
+[node name="wall(Clone)" parent="West/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
 
-[node name="Body" type="StaticBody3D" parent="UtilitySouthHeader0"]
+[node name="UtilityBack" type="Node3D" parent="."]
+position = Vector3(-5.73, -3.05, -17.1)
+rotation = Vector3(0, 0, 0)
 
-[node name="Solid" type="CollisionShape3D" parent="UtilitySouthHeader0/Body"]
-shape = SubResource("Shape_9")
+[node name="Model" parent="UtilityBack" instance=ExtResource("Ref_wall")]
+transform = Transform3D(3.54, 0, 0, 0, 2.1868404, 0, 0, 0, 3.2, -1.77, -0, 0.08)
 
-[node name="UtilitySouth" type="Node3D" parent="."]
-position = Vector3(-0.75, -1.75, -16.45)
+[node name="Body" type="StaticBody3D" parent="UtilityBack"]
 
-[node name="Surface" type="MeshInstance3D" parent="UtilitySouth"]
-mesh = SubResource("Mesh_17")
+[node name="Solid" type="CollisionShape3D" parent="UtilityBack/Body"]
+position = Vector3(0, 1.41, 0)
+shape = SubResource("UtilityBackBounds")
 
-[node name="Body" type="StaticBody3D" parent="UtilitySouth"]
+[node name="wall(Clone)" parent="UtilityBack/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
 
-[node name="Solid" type="CollisionShape3D" parent="UtilitySouth/Body"]
-shape = SubResource("Shape_10")
+[node name="UpperWest" type="Node3D" parent="."]
+position = Vector3(-3.96, -3.05, -18.27)
+rotation = Vector3(0, 0, 0)
 
-[node name="UtilitySouthBase" type="Node3D" parent="."]
-position = Vector3(-0.75, -3.0025, -16.45)
+[node name="Model" parent="UpperWest" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 2.1868404, 0, 0, 0, 46.799999, -0.08, -0, 1.17)
 
-[node name="Surface" type="MeshInstance3D" parent="UtilitySouthBase"]
-mesh = SubResource("Mesh_18")
+[node name="Body" type="StaticBody3D" parent="UpperWest"]
 
-[node name="CellarPartitionPier0" type="Node3D" parent="."]
-position = Vector3(-1.35, -1.75, -22.36)
+[node name="Solid" type="CollisionShape3D" parent="UpperWest/Body"]
+position = Vector3(0, 1.41, 0)
+shape = SubResource("UpperWestBounds")
 
-[node name="Surface" type="MeshInstance3D" parent="CellarPartitionPier0"]
-mesh = SubResource("Mesh_19")
+[node name="wall(Clone)" parent="UpperWest/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
 
-[node name="Body" type="StaticBody3D" parent="CellarPartitionPier0"]
+[node name="NorthWest" type="Node3D" parent="."]
+position = Vector3(-1.87, -3.05, -19.36)
+rotation = Vector3(0, 0, 0)
 
-[node name="Solid" type="CollisionShape3D" parent="CellarPartitionPier0/Body"]
-shape = SubResource("Shape_11")
+[node name="Model" parent="NorthWest" instance=ExtResource("Ref_wall")]
+transform = Transform3D(4.18, 0, 0, 0, 2.1868404, 0, 0, 0, 3.2, -2.09, -0, 0.08)
 
-[node name="CellarPartitionBase0" type="Node3D" parent="."]
-position = Vector3(-1.35, -3.0025, -22.36)
+[node name="Body" type="StaticBody3D" parent="NorthWest"]
 
-[node name="Surface" type="MeshInstance3D" parent="CellarPartitionBase0"]
-mesh = SubResource("Mesh_20")
+[node name="Solid" type="CollisionShape3D" parent="NorthWest/Body"]
+position = Vector3(0, 1.41, 0)
+shape = SubResource("NorthWestBounds")
+
+[node name="wall(Clone)" parent="NorthWest/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
+
+[node name="NorthEast" type="Node3D" parent="."]
+position = Vector3(3.89, -3.05, -19.36)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="NorthEast" instance=ExtResource("Ref_wall")]
+transform = Transform3D(4.14, 0, 0, 0, 2.1868404, 0, 0, 0, 3.2, -2.07, -0, 0.08)
+
+[node name="Body" type="StaticBody3D" parent="NorthEast"]
+
+[node name="Solid" type="CollisionShape3D" parent="NorthEast/Body"]
+position = Vector3(0, 1.41, 0)
+shape = SubResource("NorthEastBounds")
+
+[node name="wall(Clone)" parent="NorthEast/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
+
+[node name="UpperEast" type="Node3D" parent="."]
+position = Vector3(5.96, -3.05, -17.42)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="UpperEast" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 2.1868404, 0, 0, 0, 80.799999, -0.08, -0, 2.02)
+
+[node name="Body" type="StaticBody3D" parent="UpperEast"]
+
+[node name="Solid" type="CollisionShape3D" parent="UpperEast/Body"]
+position = Vector3(0, 1.41, 0)
+shape = SubResource("UpperEastBounds")
+
+[node name="wall(Clone)" parent="UpperEast/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
+
+[node name="BatteryBack" type="Node3D" parent="."]
+position = Vector3(7.76, -3.05, -15.4)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="BatteryBack" instance=ExtResource("Ref_wall")]
+transform = Transform3D(3.6, 0, 0, 0, 2.1868404, 0, 0, 0, 3.2, -1.8, -0, 0.08)
+
+[node name="Body" type="StaticBody3D" parent="BatteryBack"]
+
+[node name="Solid" type="CollisionShape3D" parent="BatteryBack/Body"]
+position = Vector3(0, 1.41, 0)
+shape = SubResource("BatteryBackBounds")
+
+[node name="wall(Clone)" parent="BatteryBack/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
+
+[node name="East" type="Node3D" parent="."]
+position = Vector3(9.56, -3.05, -9.825)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="East" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 2.1868404, 0, 0, 0, 226.2, -0.08, -0, 5.655)
+
+[node name="Body" type="StaticBody3D" parent="East"]
+
+[node name="Solid" type="CollisionShape3D" parent="East/Body"]
+position = Vector3(0, 1.41, 0)
+shape = SubResource("EastBounds")
+
+[node name="wall(Clone)" parent="East/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
+
+[node name="ServiceLeft" type="Node3D" parent="."]
+position = Vector3(-0.8, -3.05, -20.77)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="ServiceLeft" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 2.1868404, 0, 0, 0, 56.399999, -0.08, -0, 1.41)
+
+[node name="Body" type="StaticBody3D" parent="ServiceLeft"]
+
+[node name="Solid" type="CollisionShape3D" parent="ServiceLeft/Body"]
+position = Vector3(0, 1.41, 0)
+shape = SubResource("ServiceLeftBounds")
+
+[node name="wall(Clone)" parent="ServiceLeft/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
+
+[node name="ServiceRight" type="Node3D" parent="."]
+position = Vector3(2.84, -3.05, -20.77)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="ServiceRight" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 2.1868404, 0, 0, 0, 56.399999, -0.08, -0, 1.41)
+
+[node name="Body" type="StaticBody3D" parent="ServiceRight"]
+
+[node name="Solid" type="CollisionShape3D" parent="ServiceRight/Body"]
+position = Vector3(0, 1.41, 0)
+shape = SubResource("ServiceRightBounds")
+
+[node name="wall(Clone)" parent="ServiceRight/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
+
+[node name="ServiceBack" type="Node3D" parent="."]
+position = Vector3(1.02, -3.05, -22.18)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="ServiceBack" instance=ExtResource("Ref_wall")]
+transform = Transform3D(3.8, 0, 0, 0, 2.1868404, 0, 0, 0, 3.2, -1.9, -0, 0.08)
+
+[node name="Body" type="StaticBody3D" parent="ServiceBack"]
+
+[node name="Solid" type="CollisionShape3D" parent="ServiceBack/Body"]
+position = Vector3(0, 1.41, 0)
+shape = SubResource("ServiceBackBounds")
+
+[node name="wall(Clone)" parent="ServiceBack/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
+
+[node name="GeneratorLintel" type="Node3D" parent="."]
+position = Vector3(1.02, -0.81, -19.36)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="GeneratorLintel" instance=ExtResource("Ref_wall")]
+transform = Transform3D(1.6, 0, 0, 0, 0.44977568, 0, 0, 0, 3.2, -0.8, -0, 0.08)
+
+[node name="Body" type="StaticBody3D" parent="GeneratorLintel"]
+
+[node name="Solid" type="CollisionShape3D" parent="GeneratorLintel/Body"]
+position = Vector3(0, 0.29, 0)
+shape = SubResource("GeneratorLintelBounds")
+
+[node name="wall(Clone)" parent="GeneratorLintel/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
+
+[node name="CacheLeft" type="Node3D" parent="."]
+position = Vector3(3.65, -3.05, -7.445)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="CacheLeft" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 2.1868404, 0, 0, 0, 26.6, -0.08, -0, 0.665)
+
+[node name="Body" type="StaticBody3D" parent="CacheLeft"]
+
+[node name="Solid" type="CollisionShape3D" parent="CacheLeft/Body"]
+position = Vector3(0, 1.41, 0)
+shape = SubResource("CacheLeftBounds")
+
+[node name="wall(Clone)" parent="CacheLeft/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
+
+[node name="CacheRight" type="Node3D" parent="."]
+position = Vector3(3.65, -3.05, -4.885)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="CacheRight" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 2.1868404, 0, 0, 0, 28.6, -0.08, -0, 0.715)
+
+[node name="Body" type="StaticBody3D" parent="CacheRight"]
+
+[node name="Solid" type="CollisionShape3D" parent="CacheRight/Body"]
+position = Vector3(0, 1.41, 0)
+shape = SubResource("CacheRightBounds")
+
+[node name="wall(Clone)" parent="CacheRight/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
+
+[node name="CacheNorth" type="Node3D" parent="."]
+position = Vector3(5.26, -3.05, -8.11)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="CacheNorth" instance=ExtResource("Ref_wall")]
+transform = Transform3D(3.38, 0, 0, 0, 2.1868404, 0, 0, 0, 3.2, -1.69, -0, 0.08)
+
+[node name="Body" type="StaticBody3D" parent="CacheNorth"]
+
+[node name="Solid" type="CollisionShape3D" parent="CacheNorth/Body"]
+position = Vector3(0, 1.41, 0)
+shape = SubResource("CacheNorthBounds")
+
+[node name="wall(Clone)" parent="CacheNorth/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
+
+[node name="CacheReturn" type="Node3D" parent="."]
+position = Vector3(8.83, -3.05, -8.11)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="CacheReturn" instance=ExtResource("Ref_wall")]
+transform = Transform3D(1.46, 0, 0, 0, 2.1868404, 0, 0, 0, 3.2, -0.73, -0, 0.08)
+
+[node name="Body" type="StaticBody3D" parent="CacheReturn"]
+
+[node name="Solid" type="CollisionShape3D" parent="CacheReturn/Body"]
+position = Vector3(0, 1.41, 0)
+shape = SubResource("CacheReturnBounds")
+
+[node name="wall(Clone)" parent="CacheReturn/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
 
 [node name="CellarPartitionHeader0" type="Node3D" parent="."]
-position = Vector3(-1.35, -0.7, -20.885)
+position = Vector3(3.65, -0.83, -6.19)
+rotation = Vector3(0, 0, 0)
 
-[node name="Surface" type="MeshInstance3D" parent="CellarPartitionHeader0"]
-mesh = SubResource("Mesh_21")
+[node name="Model" parent="CellarPartitionHeader0" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 0.46528519, 0, 0, 0, 23.6, -0.08, -0, 0.59)
 
 [node name="Body" type="StaticBody3D" parent="CellarPartitionHeader0"]
 
 [node name="Solid" type="CollisionShape3D" parent="CellarPartitionHeader0/Body"]
-shape = SubResource("Shape_12")
+position = Vector3(0, 0.3, 0)
+shape = SubResource("CellarPartitionHeader0Bounds")
 
-[node name="CellarPartitionPier1" type="Node3D" parent="."]
-position = Vector3(-1.35, -1.75, -18.95)
+[node name="wall(Clone)" parent="CellarPartitionHeader0/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
 
-[node name="Surface" type="MeshInstance3D" parent="CellarPartitionPier1"]
-mesh = SubResource("Mesh_22")
+[node name="CacheHeader" type="Node3D" parent="."]
+position = Vector3(7.525, -0.83, -8.11)
+rotation = Vector3(0, 0, 0)
 
-[node name="Body" type="StaticBody3D" parent="CellarPartitionPier1"]
+[node name="Model" parent="CacheHeader" instance=ExtResource("Ref_wall")]
+transform = Transform3D(1.15, 0, 0, 0, 0.46528519, 0, 0, 0, 3.2, -0.575, -0, 0.08)
 
-[node name="Solid" type="CollisionShape3D" parent="CellarPartitionPier1/Body"]
-shape = SubResource("Shape_13")
+[node name="Body" type="StaticBody3D" parent="CacheHeader"]
 
-[node name="CellarPartitionBase1" type="Node3D" parent="."]
-position = Vector3(-1.35, -3.0025, -18.95)
+[node name="Solid" type="CollisionShape3D" parent="CacheHeader/Body"]
+position = Vector3(0, 0.3, 0)
+shape = SubResource("CacheHeaderBounds")
 
-[node name="Surface" type="MeshInstance3D" parent="CellarPartitionBase1"]
-mesh = SubResource("Mesh_23")
+[node name="wall(Clone)" parent="CacheHeader/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
 
-[node name="CellarPartitionHeader1" type="Node3D" parent="."]
-position = Vector3(-1.35, -0.7, -17.015)
+[node name="Pier00" type="Node3D" parent="."]
+position = Vector3(-1.61, -3.05, -15.42)
+rotation = Vector3(0, 0, 0)
 
-[node name="Surface" type="MeshInstance3D" parent="CellarPartitionHeader1"]
-mesh = SubResource("Mesh_21")
+[node name="Model" parent="Pier00" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.44, 0, 0, 0, 2.1868404, 0, 0, 0, 8.7999999, -0.22, -0, 0.22)
 
-[node name="Body" type="StaticBody3D" parent="CellarPartitionHeader1"]
+[node name="Body" type="StaticBody3D" parent="Pier00"]
 
-[node name="Solid" type="CollisionShape3D" parent="CellarPartitionHeader1/Body"]
-shape = SubResource("Shape_12")
+[node name="Solid" type="CollisionShape3D" parent="Pier00/Body"]
+position = Vector3(0, 1.41, 0)
+shape = SubResource("Pier00Bounds")
 
-[node name="CellarPartition" type="Node3D" parent="."]
-position = Vector3(-1.35, -1.75, -16.465)
+[node name="wall(Clone)" parent="Pier00/Model" index="0"]
+material_override = SubResource("Mat_Trim")
 
-[node name="Surface" type="MeshInstance3D" parent="CellarPartition"]
-mesh = SubResource("Mesh_24")
+[node name="Pier01" type="Node3D" parent="."]
+position = Vector3(-1.61, -3.05, -11.76)
+rotation = Vector3(0, 0, 0)
 
-[node name="Body" type="StaticBody3D" parent="CellarPartition"]
+[node name="Model" parent="Pier01" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.44, 0, 0, 0, 2.1868404, 0, 0, 0, 8.7999999, -0.22, -0, 0.22)
 
-[node name="Solid" type="CollisionShape3D" parent="CellarPartition/Body"]
-shape = SubResource("Shape_14")
+[node name="Body" type="StaticBody3D" parent="Pier01"]
 
-[node name="CellarPartitionBase" type="Node3D" parent="."]
-position = Vector3(-1.35, -3.0025, -16.465)
+[node name="Solid" type="CollisionShape3D" parent="Pier01/Body"]
+position = Vector3(0, 1.41, 0)
+shape = SubResource("Pier01Bounds")
 
-[node name="Surface" type="MeshInstance3D" parent="CellarPartitionBase"]
-mesh = SubResource("Mesh_25")
+[node name="wall(Clone)" parent="Pier01/Model" index="0"]
+material_override = SubResource("Mat_Trim")
 
-[node name="StorageSouth" type="Node3D" parent="."]
-position = Vector3(3.15, -1.75, -16.45)
+[node name="Pier02" type="Node3D" parent="."]
+position = Vector3(-1.61, -3.05, -8.13)
+rotation = Vector3(0, 0, 0)
 
-[node name="Surface" type="MeshInstance3D" parent="StorageSouth"]
-mesh = SubResource("Mesh_26")
+[node name="Model" parent="Pier02" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.44, 0, 0, 0, 2.1868404, 0, 0, 0, 8.7999999, -0.22, -0, 0.22)
 
-[node name="Body" type="StaticBody3D" parent="StorageSouth"]
+[node name="Body" type="StaticBody3D" parent="Pier02"]
 
-[node name="Solid" type="CollisionShape3D" parent="StorageSouth/Body"]
-shape = SubResource("Shape_15")
+[node name="Solid" type="CollisionShape3D" parent="Pier02/Body"]
+position = Vector3(0, 1.41, 0)
+shape = SubResource("Pier02Bounds")
 
-[node name="StorageSouthBase" type="Node3D" parent="."]
-position = Vector3(3.15, -3.0025, -16.45)
+[node name="wall(Clone)" parent="Pier02/Model" index="0"]
+material_override = SubResource("Mat_Trim")
 
-[node name="Surface" type="MeshInstance3D" parent="StorageSouthBase"]
-mesh = SubResource("Mesh_27")
+[node name="Pier10" type="Node3D" parent="."]
+position = Vector3(3.65, -3.05, -15.42)
+rotation = Vector3(0, 0, 0)
 
-[node name="StorageEast" type="Node3D" parent="."]
-position = Vector3(4.65, -1.75, -19.125)
+[node name="Model" parent="Pier10" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.44, 0, 0, 0, 2.1868404, 0, 0, 0, 8.7999999, -0.22, -0, 0.22)
 
-[node name="Surface" type="MeshInstance3D" parent="StorageEast"]
-mesh = SubResource("Mesh_28")
+[node name="Body" type="StaticBody3D" parent="Pier10"]
 
-[node name="Body" type="StaticBody3D" parent="StorageEast"]
+[node name="Solid" type="CollisionShape3D" parent="Pier10/Body"]
+position = Vector3(0, 1.41, 0)
+shape = SubResource("Pier10Bounds")
 
-[node name="Solid" type="CollisionShape3D" parent="StorageEast/Body"]
-shape = SubResource("Shape_16")
+[node name="wall(Clone)" parent="Pier10/Model" index="0"]
+material_override = SubResource("Mat_Trim")
 
-[node name="StorageEastBase" type="Node3D" parent="."]
-position = Vector3(4.65, -3.0025, -19.125)
+[node name="Pier11" type="Node3D" parent="."]
+position = Vector3(3.65, -3.05, -11.76)
+rotation = Vector3(0, 0, 0)
 
-[node name="Surface" type="MeshInstance3D" parent="StorageEastBase"]
-mesh = SubResource("Mesh_29")
+[node name="Model" parent="Pier11" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.44, 0, 0, 0, 2.1868404, 0, 0, 0, 8.7999999, -0.22, -0, 0.22)
 
-[node name="GeneratorDoorPier0" type="Node3D" parent="."]
-position = Vector3(1.26, -1.75, -23.3)
+[node name="Body" type="StaticBody3D" parent="Pier11"]
 
-[node name="Surface" type="MeshInstance3D" parent="GeneratorDoorPier0"]
-mesh = SubResource("Mesh_30")
+[node name="Solid" type="CollisionShape3D" parent="Pier11/Body"]
+position = Vector3(0, 1.41, 0)
+shape = SubResource("Pier11Bounds")
 
-[node name="Body" type="StaticBody3D" parent="GeneratorDoorPier0"]
+[node name="wall(Clone)" parent="Pier11/Model" index="0"]
+material_override = SubResource("Mat_Trim")
 
-[node name="Solid" type="CollisionShape3D" parent="GeneratorDoorPier0/Body"]
-shape = SubResource("Shape_17")
+[node name="Pier12" type="Node3D" parent="."]
+position = Vector3(3.65, -3.05, -8.13)
+rotation = Vector3(0, 0, 0)
 
-[node name="GeneratorDoorBase0" type="Node3D" parent="."]
-position = Vector3(1.26, -3.0025, -23.3)
+[node name="Model" parent="Pier12" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.44, 0, 0, 0, 2.1868404, 0, 0, 0, 8.7999999, -0.22, -0, 0.22)
 
-[node name="Surface" type="MeshInstance3D" parent="GeneratorDoorBase0"]
-mesh = SubResource("Mesh_31")
+[node name="Body" type="StaticBody3D" parent="Pier12"]
 
-[node name="GeneratorDoorHeader0" type="Node3D" parent="."]
-position = Vector3(2.17, -0.7, -23.3)
+[node name="Solid" type="CollisionShape3D" parent="Pier12/Body"]
+position = Vector3(0, 1.41, 0)
+shape = SubResource("Pier12Bounds")
 
-[node name="Surface" type="MeshInstance3D" parent="GeneratorDoorHeader0"]
-mesh = SubResource("Mesh_32")
+[node name="wall(Clone)" parent="Pier12/Model" index="0"]
+material_override = SubResource("Mat_Trim")
 
-[node name="Body" type="StaticBody3D" parent="GeneratorDoorHeader0"]
+[node name="FloorApron" type="Node3D" parent="."]
+position = Vector3(0.65, -3.19, -3.475)
+rotation = Vector3(0, 0, 0)
 
-[node name="Solid" type="CollisionShape3D" parent="GeneratorDoorHeader0/Body"]
-shape = SubResource("Shape_18")
+[node name="Model" parent="FloorApron" instance=ExtResource("Ref_floorFull")]
+transform = Transform3D(1.06, 0, 0, 0, 2.8, 0, 0, 0, 1.39, -0.53, -0, 0.695)
 
-[node name="GeneratorDoor" type="Node3D" parent="."]
-position = Vector3(3.685, -1.75, -23.3)
+[node name="Body" type="StaticBody3D" parent="FloorApron"]
+metadata/footstep_surface = "concrete"
 
-[node name="Surface" type="MeshInstance3D" parent="GeneratorDoor"]
-mesh = SubResource("Mesh_33")
+[node name="Solid" type="CollisionShape3D" parent="FloorApron/Body"]
+position = Vector3(0, 0.07, 0)
+shape = SubResource("FloorApronBounds")
 
-[node name="Body" type="StaticBody3D" parent="GeneratorDoor"]
+[node name="floorFull(Clone)" parent="FloorApron/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
 
-[node name="Solid" type="CollisionShape3D" parent="GeneratorDoor/Body"]
-shape = SubResource("Shape_19")
+[node name="CeilingApron" type="Node3D" parent="."]
+position = Vector3(0.65, -0.23, -3.475)
+rotation = Vector3(0, 0, 0)
 
-[node name="GeneratorDoorBase" type="Node3D" parent="."]
-position = Vector3(3.685, -3.0025, -23.3)
+[node name="Model" parent="CeilingApron" instance=ExtResource("Ref_floorFull")]
+transform = Transform3D(1.06, 0, 0, 0, 2, 0, 0, 0, 1.39, -0.53, -0, 0.695)
 
-[node name="Surface" type="MeshInstance3D" parent="GeneratorDoorBase"]
-mesh = SubResource("Mesh_34")
+[node name="floorFull(Clone)" parent="CeilingApron/Model" index="0"]
+material_override = SubResource("Mat_Ceiling")
 
-[node name="GeneratorNorth" type="Node3D" parent="."]
-position = Vector3(3.7, -1.75, -25.2)
+[node name="FloorThreshold" type="Node3D" parent="."]
+position = Vector3(1.515, -3.19, -4.1125)
+rotation = Vector3(0, 0, 0)
 
-[node name="Surface" type="MeshInstance3D" parent="GeneratorNorth"]
-mesh = SubResource("Mesh_35")
+[node name="Model" parent="FloorThreshold" instance=ExtResource("Ref_floorFull")]
+transform = Transform3D(0.67, 0, 0, 0, 2.8, 0, 0, 0, 0.115, -0.335, -0, 0.0575)
 
-[node name="Body" type="StaticBody3D" parent="GeneratorNorth"]
+[node name="Body" type="StaticBody3D" parent="FloorThreshold"]
+metadata/footstep_surface = "concrete"
 
-[node name="Solid" type="CollisionShape3D" parent="GeneratorNorth/Body"]
-shape = SubResource("Shape_20")
+[node name="Solid" type="CollisionShape3D" parent="FloorThreshold/Body"]
+position = Vector3(0, 0.07, 0)
+shape = SubResource("FloorThresholdBounds")
 
-[node name="GeneratorNorthBase" type="Node3D" parent="."]
-position = Vector3(3.7, -3.0025, -25.2)
+[node name="floorFull(Clone)" parent="FloorThreshold/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
 
-[node name="Surface" type="MeshInstance3D" parent="GeneratorNorthBase"]
-mesh = SubResource("Mesh_36")
+[node name="CeilingThreshold" type="Node3D" parent="."]
+position = Vector3(1.515, -0.23, -4.1125)
+rotation = Vector3(0, 0, 0)
 
-[node name="GeneratorWest" type="Node3D" parent="."]
-position = Vector3(0.9, -1.75, -24.25)
+[node name="Model" parent="CeilingThreshold" instance=ExtResource("Ref_floorFull")]
+transform = Transform3D(0.67, 0, 0, 0, 2, 0, 0, 0, 0.115, -0.335, -0, 0.0575)
 
-[node name="Surface" type="MeshInstance3D" parent="GeneratorWest"]
-mesh = SubResource("Mesh_37")
+[node name="floorFull(Clone)" parent="CeilingThreshold/Model" index="0"]
+material_override = SubResource("Mat_Ceiling")
 
-[node name="Body" type="StaticBody3D" parent="GeneratorWest"]
+[node name="ApronWest" type="Node3D" parent="."]
+position = Vector3(0.12, -3.05, -3.435)
+rotation = Vector3(0, 0, 0)
 
-[node name="Solid" type="CollisionShape3D" parent="GeneratorWest/Body"]
-shape = SubResource("Shape_21")
+[node name="Model" parent="ApronWest" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.16, 0, 0, 0, 2.1868404, 0, 0, 0, 29.4, -0.08, -0, 0.735)
 
-[node name="GeneratorWestBase" type="Node3D" parent="."]
-position = Vector3(0.9, -3.0025, -24.25)
+[node name="Body" type="StaticBody3D" parent="ApronWest"]
 
-[node name="Surface" type="MeshInstance3D" parent="GeneratorWestBase"]
-mesh = SubResource("Mesh_38")
+[node name="Solid" type="CollisionShape3D" parent="ApronWest/Body"]
+position = Vector3(0, 1.41, 0)
+shape = SubResource("ApronWestBounds")
 
-[node name="GeneratorEast" type="Node3D" parent="."]
-position = Vector3(6.5, -1.75, -23.5)
+[node name="wall(Clone)" parent="ApronWest/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
 
-[node name="Surface" type="MeshInstance3D" parent="GeneratorEast"]
-mesh = SubResource("Mesh_39")
+[node name="ApronEnd" type="Node3D" parent="."]
+position = Vector3(0.635, -3.05, -2.78)
+rotation = Vector3(0, 0, 0)
 
-[node name="Body" type="StaticBody3D" parent="GeneratorEast"]
+[node name="Model" parent="ApronEnd" instance=ExtResource("Ref_wall")]
+transform = Transform3D(1.03, 0, 0, 0, 2.1868404, 0, 0, 0, 3.2, -0.515, -0, 0.08)
 
-[node name="Solid" type="CollisionShape3D" parent="GeneratorEast/Body"]
-shape = SubResource("Shape_22")
+[node name="Body" type="StaticBody3D" parent="ApronEnd"]
 
-[node name="GeneratorEastBase" type="Node3D" parent="."]
-position = Vector3(6.5, -3.0025, -23.5)
+[node name="Solid" type="CollisionShape3D" parent="ApronEnd/Body"]
+position = Vector3(0, 1.41, 0)
+shape = SubResource("ApronEndBounds")
 
-[node name="Surface" type="MeshInstance3D" parent="GeneratorEastBase"]
-mesh = SubResource("Mesh_40")
+[node name="wall(Clone)" parent="ApronEnd/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
 
-[node name="GeneratorReturn" type="Node3D" parent="."]
-position = Vector3(5.575, -1.75, -21.8)
+[node name="FlightEnd" type="Node3D" parent="."]
+position = Vector3(6.3, -3.05, -2.72)
+rotation = Vector3(0, 0, 0)
 
-[node name="Surface" type="MeshInstance3D" parent="GeneratorReturn"]
-mesh = SubResource("Mesh_41")
+[node name="Model" parent="FlightEnd" instance=ExtResource("Ref_wall")]
+transform = Transform3D(0.18, 0, 0, 0, 2.3651997, 0, 0, 0, 58.599999, -0.09, -0, 1.465)
 
-[node name="Body" type="StaticBody3D" parent="GeneratorReturn"]
+[node name="Body" type="StaticBody3D" parent="FlightEnd"]
 
-[node name="Solid" type="CollisionShape3D" parent="GeneratorReturn/Body"]
-shape = SubResource("Shape_23")
+[node name="Solid" type="CollisionShape3D" parent="FlightEnd/Body"]
+position = Vector3(0, 1.525, 0)
+shape = SubResource("FlightEndBounds")
 
-[node name="GeneratorReturnBase" type="Node3D" parent="."]
-position = Vector3(5.575, -3.0025, -21.8)
+[node name="wall(Clone)" parent="FlightEnd/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
 
-[node name="Surface" type="MeshInstance3D" parent="GeneratorReturnBase"]
-mesh = SubResource("Mesh_42")
+[node name="FlightExterior" type="Node3D" parent="."]
+position = Vector3(3.67, -3.05, -1.25)
+rotation = Vector3(0, 0, 0)
 
+[node name="Model" parent="FlightExterior" instance=ExtResource("Ref_wall")]
+transform = Transform3D(5.25, 0, 0, 0, 2.3651997, 0, 0, 0, 3.5999999, -2.625, -0, 0.09)
 
-[node name="UtilitySouthInfill" type="Node3D" parent="."]
-position = Vector3(-1.79, -2, -16.45)
+[node name="Body" type="StaticBody3D" parent="FlightExterior"]
 
-[node name="Surface" type="MeshInstance3D" parent="UtilitySouthInfill"]
-mesh = SubResource("Mesh_BlockSouth")
+[node name="Solid" type="CollisionShape3D" parent="FlightExterior/Body"]
+position = Vector3(0, 1.525, 0)
+shape = SubResource("FlightExteriorBounds")
 
-[node name="Body" type="StaticBody3D" parent="UtilitySouthInfill"]
+[node name="wall(Clone)" parent="FlightExterior/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
 
-[node name="Solid" type="CollisionShape3D" parent="UtilitySouthInfill/Body"]
-shape = SubResource("Shape_BlockSouth")
+[node name="FlightHeader" type="Node3D" parent="."]
+position = Vector3(0.96, -0.91, -4.13)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="FlightHeader" instance=ExtResource("Ref_wall")]
+transform = Transform3D(1.59, 0, 0, 0, 0.52732321, 0, 0, 0, 3.2, -0.795, -0, 0.08)
+
+[node name="Body" type="StaticBody3D" parent="FlightHeader"]
+
+[node name="Solid" type="CollisionShape3D" parent="FlightHeader/Body"]
+position = Vector3(0, 0.34, 0)
+shape = SubResource("FlightHeaderBounds")
+
+[node name="wall(Clone)" parent="FlightHeader/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
+
+[node name="Generator" type="Node3D" parent="Furnishings"]
+position = Vector3(1.02, -2.87, -20.9)
+rotation = Vector3(0, 0, 0)
+metadata/model = "Electric generator - hatch not included"
+
+[node name="Model" parent="Furnishings/Generator" instance=ExtResource("Ref_Electric_generator___hatch_not_included")]
+transform = Transform3D(0.12855484, 0, 0, 0, 0.1281963, 0, 0, 0, 0.1278622, 0.0017486053, 0.17897409, 0.52983549)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/Generator"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/Generator/Body"]
+position = Vector3(0, 0.48, 0)
+shape = SubResource("GeneratorBounds")
+
+[node name="Aim" type="Marker3D" parent="Furnishings/Generator"]
+position = Vector3(0,0.6048,0)
+
+[node name="MaskChest" type="Node3D" parent="Furnishings"]
+position = Vector3(-2.95, -3.05, -18.34)
+rotation = Vector3(0, 0.64577182, 0)
+
+[node name="Model" parent="Furnishings/MaskChest" instance=ExtResource("Ref_Storage_trunk___closed")]
+transform = Transform3D(0.85317711, 0, 0, 0, 0.85317711, 0, 0, 0, 0.85317711, -8.5249519e-16, 0.01750677, 2.542666e-08)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/MaskChest"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/MaskChest/Body"]
+position = Vector3(0, 0.37593118, 0)
+shape = SubResource("MaskChestBounds")
+
+[node name="Aim" type="Marker3D" parent="Furnishings/MaskChest"]
+position = Vector3(0,0.4737,0)
+
+[node name="FuseBox" type="Node3D" parent="Furnishings"]
+position = Vector3(-7.18, -2.21, -13.89)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Model" parent="Furnishings/FuseBox" instance=ExtResource("Ref_bathroomCabinet")]
+transform = Transform3D(3.1304347, 0, 0, 0, 2.3589743, 0, 0, 0, 2.7690179, -0.98608695, -0, 0.40149374)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/FuseBox"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/FuseBox/Body"]
+position = Vector3(0, 0.46, 0)
+shape = SubResource("FuseBoxBounds")
+
+[node name="Aim" type="Marker3D" parent="Furnishings/FuseBox"]
+position = Vector3(0,0.5796,0)
+
+[node name="ServiceBench" type="Node3D" parent="Furnishings"]
+position = Vector3(-5.7, -3.05, -16.59)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Furnishings/ServiceBench" instance=ExtResource("Ref_desk")]
+transform = Transform3D(2.0695042, 0, 0, 0, 2.0695042, 0, 0, 0, 2.0695042, -0.73930496, -0, 0.38047833)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/ServiceBench"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/ServiceBench/Body"]
+position = Vector3(0, 0.39776652, 0)
+shape = SubResource("ServiceBenchBounds")
+
+[node name="Aim" type="Marker3D" parent="Furnishings/ServiceBench"]
+position = Vector3(0,0.5012,0)
+
+[node name="ToolShelf" type="Node3D" parent="Furnishings"]
+position = Vector3(-7.1, -3.05, -15.8)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Model" parent="Furnishings/ToolShelf" instance=ExtResource("Ref_bookcaseOpen")]
+transform = Transform3D(2.45, 0, 0, 0, 2.45, 0, 0, 0, 2.45, -0.49, -0, 0.30625)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/ToolShelf"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/ToolShelf/Body"]
+position = Vector3(0, 1.0779999, 0)
+shape = SubResource("ToolShelfBounds")
+
+[node name="Workbench" type="Node3D" parent="Furnishings"]
+position = Vector3(-3.26, -3.05, -13.15)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Model" parent="Furnishings/Workbench" instance=ExtResource("Ref_desk")]
+transform = Transform3D(2.0150436, 0, 0, 0, 2.0150436, 0, 0, 0, 2.0150436, -0.71984956, -0, 0.37046574)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/Workbench"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/Workbench/Body"]
+position = Vector3(0, 0.38729898, 0)
+shape = SubResource("WorkbenchBounds")
+
+[node name="ToolBox" type="Node3D" parent="Furnishings"]
+position = Vector3(-2.18, -3.05, -13.24)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Furnishings/ToolBox" instance=ExtResource("Ref_cardboardBoxClosed")]
+transform = Transform3D(2.3058824, 0, 0, 0, 2.3058824, 0, 0, 0, 2.3058824, -0.245, -0, 0.245)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/ToolBox"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/ToolBox/Body"]
+position = Vector3(0, 0.32397647, 0)
+shape = SubResource("ToolBoxBounds")
+
+[node name="Drum0" type="Node3D" parent="Furnishings"]
+position = Vector3(-2.2, -3.05, -16.25)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Furnishings/Drum0" instance=ExtResource("Ref_Barrel___recolor_to_rusty_steel")]
+transform = Transform3D(0.72368422, 0, 0, 0, 1.2520139, 0, 0, 0, 0.81012664, -3.615529e-16, -0, -0)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/Drum0"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/Drum0/Body"]
+position = Vector3(0, 0.425, 0)
+shape = SubResource("Drum0Bounds")
+
+[node name="Drum1" type="Node3D" parent="Furnishings"]
+position = Vector3(-2.2, -3.05, -15.58)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Furnishings/Drum1" instance=ExtResource("Ref_Barrel___recolor_to_rusty_steel")]
+transform = Transform3D(0.72368422, 0, 0, 0, 1.2520139, 0, 0, 0, 0.81012664, -3.615529e-16, -0, -0)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/Drum1"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/Drum1/Body"]
+position = Vector3(0, 0.425, 0)
+shape = SubResource("Drum1Bounds")
+
+[node name="WestCrate" type="Node3D" parent="Furnishings"]
+position = Vector3(-6.67, -3.05, -11.99)
+rotation = Vector3(0, 0.29670597, 0)
+
+[node name="Model" parent="Furnishings/WestCrate" instance=ExtResource("Ref_cardboardBoxClosed")]
+transform = Transform3D(3.4823531, 0, 0, 0, 3.4823531, 0, 0, 0, 3.4823531, -0.37, -0, 0.37)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/WestCrate"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/WestCrate/Body"]
+position = Vector3(0, 0.48927059, 0)
+shape = SubResource("WestCrateBounds")
+
+[node name="ServiceCrate" type="Node3D" parent="Furnishings"]
+position = Vector3(-0.75, -3.05, -18.62)
+rotation = Vector3(0, -0.2268928, 0)
+
+[node name="Model" parent="Furnishings/ServiceCrate" instance=ExtResource("Ref_cardboardBoxClosed")]
+transform = Transform3D(2.4000001, 0, 0, 0, 2.4000001, 0, 0, 0, 2.4000001, -0.255, -0, 0.255)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/ServiceCrate"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/ServiceCrate/Body"]
+position = Vector3(0, 0.3372, 0)
+shape = SubResource("ServiceCrateBounds")
+
+[node name="ArtifactCase" type="Node3D" parent="Furnishings"]
+position = Vector3(2.2, -3.05, -10.97)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Furnishings/ArtifactCase" instance=ExtResource("Ref_Storage_trunk___closed")]
+transform = Transform3D(0.71695556, 0, 0, 0, 0.71695556, 0, 0, 0, 0.71695556, -7.1638251e-16, 0.014711571, 2.1366941e-08)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/ArtifactCase"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/ArtifactCase/Body"]
+position = Vector3(0, 0.31590855, 0)
+shape = SubResource("ArtifactCaseBounds")
+
+[node name="Aim" type="Marker3D" parent="Furnishings/ArtifactCase"]
+position = Vector3(0,0.3980,0)
+
+[node name="BatteryLocker" type="Node3D" parent="Furnishings"]
+position = Vector3(8.95, -3.05, -13.67)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Model" parent="Furnishings/BatteryLocker" instance=ExtResource("Ref_bookcaseClosedDoors")]
+transform = Transform3D(2.45, 0, 0, 0, 2.45, 0, 0, 0, 2.45, -0.49, -0, 0.30625)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/BatteryLocker"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/BatteryLocker/Body"]
+position = Vector3(0, 1.0412499, 0)
+shape = SubResource("BatteryLockerBounds")
+
+[node name="Aim" type="Marker3D" parent="Furnishings/BatteryLocker"]
+position = Vector3(0,1.3120,0)
+
+[node name="StoreShelves" type="Node3D" parent="Furnishings"]
+position = Vector3(9.18, -3.05, -12.16)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Model" parent="Furnishings/StoreShelves" instance=ExtResource("Ref_Large_storage_shelf")]
+transform = Transform3D(0.43775371, 0, 0, 0, 0.43775371, 0, 0, 0, 0.43775371, 0.23257242, 0.010294477, 1.1741469e-07)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/StoreShelves"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/StoreShelves/Body"]
+position = Vector3(0, 0.97139284, 0)
+shape = SubResource("StoreShelvesBounds")
+
+[node name="Aim" type="Marker3D" parent="Furnishings/StoreShelves"]
+position = Vector3(0,1.2240,0)
+
+[node name="SupplyLocker" type="Node3D" parent="Furnishings"]
+position = Vector3(8.91, -3.05, -6.09)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Model" parent="Furnishings/SupplyLocker" instance=ExtResource("Ref_bookcaseClosedDoors")]
+transform = Transform3D(2.575, 0, 0, 0, 2.575, 0, 0, 0, 2.575, -0.515, -0, 0.321875)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/SupplyLocker"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/SupplyLocker/Body"]
+position = Vector3(0, 1.0943749, 0)
+shape = SubResource("SupplyLockerBounds")
+
+[node name="Aim" type="Marker3D" parent="Furnishings/SupplyLocker"]
+position = Vector3(0,1.3789,0)
+
+[node name="BatteryCrate0" type="Node3D" parent="Furnishings"]
+position = Vector3(7.62, -3.05, -14.78)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Furnishings/BatteryCrate0" instance=ExtResource("Ref_cardboardBoxClosed")]
+transform = Transform3D(3.8588237, 0, 0, 0, 3.8588237, 0, 0, 0, 3.8588237, -0.41, -0, 0.41)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/BatteryCrate0"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/BatteryCrate0/Body"]
+position = Vector3(0, 0.54216471, 0)
+shape = SubResource("BatteryCrate0Bounds")
+
+[node name="Aim" type="Marker3D" parent="Furnishings/BatteryCrate0"]
+position = Vector3(0,0.6831,0)
+
+[node name="BatteryCrate1" type="Node3D" parent="Furnishings"]
+position = Vector3(8.75, -3.05, -14.78)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Furnishings/BatteryCrate1" instance=ExtResource("Ref_cardboardBoxClosed")]
+transform = Transform3D(3.8588237, 0, 0, 0, 3.8588237, 0, 0, 0, 3.8588237, -0.41, -0, 0.41)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/BatteryCrate1"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/BatteryCrate1/Body"]
+position = Vector3(0, 0.54216471, 0)
+shape = SubResource("BatteryCrate1Bounds")
+
+[node name="BatteryCrate2" type="Node3D" parent="Furnishings"]
+position = Vector3(6.48, -3.05, -12.33)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Furnishings/BatteryCrate2" instance=ExtResource("Ref_cardboardBoxClosed")]
+transform = Transform3D(2.9176472, 0, 0, 0, 2.9176472, 0, 0, 0, 2.9176472, -0.31, -0, 0.31)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/BatteryCrate2"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/BatteryCrate2/Body"]
+position = Vector3(0, 0.40992941, 0)
+shape = SubResource("BatteryCrate2Bounds")
+
+[node name="BatteryCrate3" type="Node3D" parent="Furnishings"]
+position = Vector3(6.48, -3.05, -11.64)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Furnishings/BatteryCrate3" instance=ExtResource("Ref_cardboardBoxClosed")]
+transform = Transform3D(2.9176472, 0, 0, 0, 2.9176472, 0, 0, 0, 2.9176472, -0.31, -0, 0.31)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/BatteryCrate3"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/BatteryCrate3/Body"]
+position = Vector3(0, 0.40992941, 0)
+shape = SubResource("BatteryCrate3Bounds")
+
+[node name="BatteryCrate4" type="Node3D" parent="Furnishings"]
+position = Vector3(8.91, -3.05, -9.52)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Furnishings/BatteryCrate4" instance=ExtResource("Ref_cardboardBoxClosed")]
+transform = Transform3D(3.8588237, 0, 0, 0, 3.8588237, 0, 0, 0, 3.8588237, -0.41, -0, 0.41)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/BatteryCrate4"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/BatteryCrate4/Body"]
+position = Vector3(0, 0.54216471, 0)
+shape = SubResource("BatteryCrate4Bounds")
+
+[node name="SupplyChest0" type="Node3D" parent="Furnishings"]
+position = Vector3(4.6, -3.05, -7.43)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Furnishings/SupplyChest0" instance=ExtResource("Ref_Storage_trunk___closed")]
+transform = Transform3D(0.84600756, 0, 0, 0, 0.84600756, 0, 0, 0, 0.84600756, -8.4533136e-16, 0.017359654, 2.521299e-08)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/SupplyChest0"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/SupplyChest0/Body"]
+position = Vector3(0, 0.37277209, 0)
+shape = SubResource("SupplyChest0Bounds")
+
+[node name="Aim" type="Marker3D" parent="Furnishings/SupplyChest0"]
+position = Vector3(0,0.4697,0)
+
+[node name="SupplyChest1" type="Node3D" parent="Furnishings"]
+position = Vector3(6, -3.05, -7.43)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Furnishings/SupplyChest1" instance=ExtResource("Ref_Storage_trunk___closed")]
+transform = Transform3D(0.84600756, 0, 0, 0, 0.84600756, 0, 0, 0, 0.84600756, -8.4533136e-16, 0.017359654, 2.521299e-08)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/SupplyChest1"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/SupplyChest1/Body"]
+position = Vector3(0, 0.37277209, 0)
+shape = SubResource("SupplyChest1Bounds")
+
+[node name="Aim" type="Marker3D" parent="Furnishings/SupplyChest1"]
+position = Vector3(0,0.4697,0)
+
+[node name="SupplyChest2" type="Node3D" parent="Furnishings"]
+position = Vector3(4.6, -3.05, -4.8)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Model" parent="Furnishings/SupplyChest2" instance=ExtResource("Ref_Storage_trunk___closed")]
+transform = Transform3D(0.84600756, 0, 0, 0, 0.84600756, 0, 0, 0, 0.84600756, -8.4533136e-16, 0.017359654, 2.521299e-08)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/SupplyChest2"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/SupplyChest2/Body"]
+position = Vector3(0, 0.37277209, 0)
+shape = SubResource("SupplyChest2Bounds")
+
+[node name="Aim" type="Marker3D" parent="Furnishings/SupplyChest2"]
+position = Vector3(0,0.4697,0)
+
+[node name="SupplyChest3" type="Node3D" parent="Furnishings"]
+position = Vector3(6, -3.05, -4.8)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Model" parent="Furnishings/SupplyChest3" instance=ExtResource("Ref_Storage_trunk___closed")]
+transform = Transform3D(0.84600756, 0, 0, 0, 0.84600756, 0, 0, 0, 0.84600756, -8.4533136e-16, 0.017359654, 2.521299e-08)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/SupplyChest3"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/SupplyChest3/Body"]
+position = Vector3(0, 0.37277209, 0)
+shape = SubResource("SupplyChest3Bounds")
+
+[node name="Aim" type="Marker3D" parent="Furnishings/SupplyChest3"]
+position = Vector3(0,0.4697,0)
+
+[node name="SouthDrawers" type="Node3D" parent="Furnishings"]
+position = Vector3(-4.05, -3.05, -4.61)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Model" parent="Furnishings/SouthDrawers" instance=ExtResource("Ref_Storage_drawers")]
+transform = Transform3D(0.30339016, 0, 0, 0, 0.30339016, 0, 0, 0, 0.30339016, 1.6167876e-15, 4.5855885e-08, 3.0314767e-16)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/SouthDrawers"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/SouthDrawers/Body"]
+position = Vector3(0, 0.23925029, 0)
+shape = SubResource("SouthDrawersBounds")
+
+[node name="SouthBox" type="Node3D" parent="Furnishings"]
+position = Vector3(-5.65, -3.05, -5.82)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Furnishings/SouthBox" instance=ExtResource("Ref_cardboardBoxClosed")]
+transform = Transform3D(3.5764707, 0, 0, 0, 3.5764707, 0, 0, 0, 3.5764707, -0.38, -0, 0.38)
+
+[node name="Body" type="StaticBody3D" parent="Furnishings/SouthBox"]
+
+[node name="Solid" type="CollisionShape3D" parent="Furnishings/SouthBox/Body"]
+position = Vector3(0, 0.50249412, 0)
+shape = SubResource("SouthBoxBounds")
+
+[node name="WorkLight0" type="Node3D" parent="."]
+position = Vector3(1, -0.54, -20.6)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="WorkLight0" instance=ExtResource("Ref_Ceiling_light")]
+transform = Transform3D(0.44345257, 0, 0, 0, 0.30628869, 0, 0, 0, 0.44801263, -1.3215917e-08, 0.31033621, 0.0016537493)
+
+[node name="Bulb" type="OmniLight3D" parent="WorkLight0" groups=["ground_house_light"]]
+position = Vector3(0,-0.12,0)
+light_color = Color(0.96,0.78,0.55,1)
+light_energy = 1.06
+omni_range = 6.8
+
+[node name="WorkLight1" type="Node3D" parent="."]
+position = Vector3(-4.8, -0.54, -14.5)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="WorkLight1" instance=ExtResource("Ref_Ceiling_light")]
+transform = Transform3D(0.44345257, 0, 0, 0, 0.30628869, 0, 0, 0, 0.44801263, -1.3215917e-08, 0.31033621, 0.0016537493)
+
+[node name="Bulb" type="OmniLight3D" parent="WorkLight1" groups=["ground_house_light"]]
+position = Vector3(0,-0.12,0)
+light_color = Color(0.96,0.78,0.55,1)
+light_energy = 1.06
+omni_range = 6.8
+
+[node name="WorkLight2" type="Node3D" parent="."]
+position = Vector3(1, -0.54, -12.2)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="WorkLight2" instance=ExtResource("Ref_Ceiling_light")]
+transform = Transform3D(0.44345257, 0, 0, 0, 0.30628869, 0, 0, 0, 0.44801263, -1.3215917e-08, 0.31033621, 0.0016537493)
+
+[node name="Bulb" type="OmniLight3D" parent="WorkLight2" groups=["ground_house_light"]]
+position = Vector3(0,-0.12,0)
+light_color = Color(0.96,0.78,0.55,1)
+light_energy = 1.06
+omni_range = 6.8
+
+[node name="WorkLight3" type="Node3D" parent="."]
+position = Vector3(7.7, -0.54, -11.5)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="WorkLight3" instance=ExtResource("Ref_Ceiling_light")]
+transform = Transform3D(0.44345257, 0, 0, 0, 0.30628869, 0, 0, 0, 0.44801263, -1.3215917e-08, 0.31033621, 0.0016537493)
+
+[node name="Bulb" type="OmniLight3D" parent="WorkLight3" groups=["ground_house_light"]]
+position = Vector3(0,-0.12,0)
+light_color = Color(0.96,0.78,0.55,1)
+light_energy = 1.06
+omni_range = 6.8
+
+[node name="WorkLight4" type="Node3D" parent="."]
+position = Vector3(0.6, -0.54, -6.2)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="WorkLight4" instance=ExtResource("Ref_Ceiling_light")]
+transform = Transform3D(0.44345257, 0, 0, 0, 0.30628869, 0, 0, 0, 0.44801263, -1.3215917e-08, 0.31033621, 0.0016537493)
+
+[node name="Bulb" type="OmniLight3D" parent="WorkLight4" groups=["ground_house_light"]]
+position = Vector3(0,-0.12,0)
+light_color = Color(0.96,0.78,0.55,1)
+light_energy = 1.06
+omni_range = 6.8
+
+[node name="WorkLight5" type="Node3D" parent="."]
+position = Vector3(6.3, -0.54, -6.3)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="WorkLight5" instance=ExtResource("Ref_Ceiling_light")]
+transform = Transform3D(0.44345257, 0, 0, 0, 0.30628869, 0, 0, 0, 0.44801263, -1.3215917e-08, 0.31033621, 0.0016537493)
+
+[node name="Bulb" type="OmniLight3D" parent="WorkLight5" groups=["ground_house_light"]]
+position = Vector3(0,-0.12,0)
+light_color = Color(0.96,0.78,0.55,1)
+light_energy = 1.06
+omni_range = 6.8
+
+[node name="PlatformEdge" type="Node3D" parent="."]
+position = Vector3(1.02, -3.05, -19.395)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="PlatformEdge" instance=ExtResource("Ref_wall")]
+transform = Transform3D(3.55, 0, 0, 0, 0.13958556, 0, 0, 0, 1.4, -1.775, -0, 0.035)
+
+[node name="wall(Clone)" parent="PlatformEdge/Model" index="0"]
+material_override = SubResource("Mat_Concrete")
+
+[node name="ServiceStep0" type="Node3D" parent="."]
+position = Vector3(1.02, -3.05, -18.52)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="ServiceStep0" instance=ExtResource("Ref_floorFull")]
+transform = Transform3D(2.55, 0, 0, 0, 1.2, 0, 0, 0, 0.32, -1.275, -0, 0.16)
+
+[node name="floorFull(Clone)" parent="ServiceStep0/Model" index="0"]
+material_override = SubResource("Mat_Trim")
+
+[node name="ServiceStep1" type="Node3D" parent="."]
+position = Vector3(1.02, -3.05, -18.84)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="ServiceStep1" instance=ExtResource("Ref_floorFull")]
+transform = Transform3D(2.55, 0, 0, 0, 2.4, 0, 0, 0, 0.32, -1.275, -0, 0.16)
+
+[node name="floorFull(Clone)" parent="ServiceStep1/Model" index="0"]
+material_override = SubResource("Mat_Trim")
+
+[node name="ServiceStep2" type="Node3D" parent="."]
+position = Vector3(1.02, -3.05, -19.16)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="ServiceStep2" instance=ExtResource("Ref_floorFull")]
+transform = Transform3D(2.55, 0, 0, 0, 3.5999999, 0, 0, 0, 0.32, -1.275, -0, 0.16)
+
+[node name="floorFull(Clone)" parent="ServiceStep2/Model" index="0"]
+material_override = SubResource("Mat_Trim")
+
+[node name="ServiceRamp" type="StaticBody3D" parent="."]
+metadata/footstep_surface = "concrete"
+position = Vector3(1.02, -3.010, -18.86)
+rotation = Vector3(0.176, 0, 0)
+
+[node name="Slope" type="CollisionShape3D" parent="ServiceRamp"]
+shape = SubResource("ServiceRamp")
+
+[editable path="FloorHall/Model"]
+
+[editable path="CeilingHall/Model"]
+
+[editable path="FloorWorkshop/Model"]
+
+[editable path="CeilingWorkshop/Model"]
+
+[editable path="FloorNorth/Model"]
+
+[editable path="CeilingNorth/Model"]
+
+[editable path="FloorGenerator/Model"]
+
+[editable path="CeilingGenerator/Model"]
+
+[editable path="SouthWest/Model"]
+
+[editable path="SouthEast/Model"]
+
+[editable path="West/Model"]
+
+[editable path="UtilityBack/Model"]
+
+[editable path="UpperWest/Model"]
+
+[editable path="NorthWest/Model"]
+
+[editable path="NorthEast/Model"]
+
+[editable path="UpperEast/Model"]
+
+[editable path="BatteryBack/Model"]
+
+[editable path="East/Model"]
+
+[editable path="ServiceLeft/Model"]
+
+[editable path="ServiceRight/Model"]
+
+[editable path="ServiceBack/Model"]
+
+[editable path="GeneratorLintel/Model"]
+
+[editable path="CacheLeft/Model"]
+
+[editable path="CacheRight/Model"]
+
+[editable path="CacheNorth/Model"]
+
+[editable path="CacheReturn/Model"]
+
+[editable path="CellarPartitionHeader0/Model"]
+
+[editable path="CacheHeader/Model"]
+
+[editable path="Pier00/Model"]
+
+[editable path="Pier01/Model"]
+
+[editable path="Pier02/Model"]
+
+[editable path="Pier10/Model"]
+
+[editable path="Pier11/Model"]
+
+[editable path="Pier12/Model"]
+
+[editable path="FloorApron/Model"]
+
+[editable path="CeilingApron/Model"]
+
+[editable path="FloorThreshold/Model"]
+
+[editable path="CeilingThreshold/Model"]
+
+[editable path="ApronWest/Model"]
+
+[editable path="ApronEnd/Model"]
+
+[editable path="FlightEnd/Model"]
+
+[editable path="FlightExterior/Model"]
+
+[editable path="FlightHeader/Model"]
+
+[editable path="PlatformEdge/Model"]
+
+[editable path="ServiceStep0/Model"]
+
+[editable path="ServiceStep1/Model"]
+
+[editable path="ServiceStep2/Model"]

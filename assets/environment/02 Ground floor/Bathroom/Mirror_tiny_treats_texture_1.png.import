@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://crg56tarmxrqt"
-path="res://.godot/imported/Mirror_tiny_treats_texture_1.png-55965eb5e273e2b450cf2bd3c16ff1cd.ctex"
+path.s3tc="res://.godot/imported/Mirror_tiny_treats_texture_1.png-55965eb5e273e2b450cf2bd3c16ff1cd.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ceec4f0b431de13e4a7c04db5201ca7a"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/environment/02 Ground floor/Bathroom/Mirror_tiny_treats_texture_1.png"
-dest_files=["res://.godot/imported/Mirror_tiny_treats_texture_1.png-55965eb5e273e2b450cf2bd3c16ff1cd.ctex"]
+dest_files=["res://.godot/imported/Mirror_tiny_treats_texture_1.png-55965eb5e273e2b450cf2bd3c16ff1cd.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

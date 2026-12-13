@@ -1,6 +1,14 @@
-# LightsOut | Origin Theory | 0.2 environment pass
-Unzip, import project.godot in Godot 4 (tested headless in 4.7.2), F5. The editor scene starts empty. house.gd builds the house on play.
-WASD, mouse look, E nearby, R restart, Esc release mouse, click to capture. F3 toggles unshaded diagnostics. LOCAL_HANDOFF.md is the original prototype brief. Use the current test list below.
+# Delivery to a House That Doesn't Exist
+
+Open `project.godot` in Godot 4.7.2 and press **F5**. The main scene is `layout/BlueprintHouse.tscn`. Use WASD and mouse look, Shift to sprint, E to interact, and R to restart after a run.
+
+The team-supplied blueprint defines the ground floor. The attic and basement are original layouts within the same footprint, connected at the entrances shown on the drawing. The architectural scenes are `layout/Ground.tscn`, `layout/Attic.tscn`, `layout/Basement.tscn`, and `layout/StairCore.tscn`. Open them individually for an overhead edit. Furnishings and interaction anchors are placed by `layout/BlueprintHouse.gd`.
+
+Run the current layout check with `godot --headless --fixed-fps 60 --script res://layout/HousePlaythroughCheck.gd`. See [asset credits](assets/environment/provenance/CREDITS.md) and [local asset setup](PUBLIC_BUILD.md).
+
+## Original LightsOut prototype
+
+The following notes apply to `House.tscn` and its older tests. LOCAL_HANDOFF.md is the original prototype brief.
 
 Face NOTE, press E and enter. Couch on left, torch on right, cell farther back. You start the chase cycle when you install the cell. Get through dining to the kitchen EXIT and press E in the light. No minimap. Memorize doorways. Each red object you brush against adds one store room before the kitchen. No interaction key needed. The ghost freezes during light. The torch stutters before darkness. Both cells drain continuously and switch automatically.
 

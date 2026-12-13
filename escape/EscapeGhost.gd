@@ -16,7 +16,18 @@ func make_rig(parent: Node3D) -> Node3D:
 	return model
 
 static func animation_player(model: Node3D) -> AnimationPlayer:
-	return model.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+	var wrapper := model.get_node_or_null("AnimationPlayer") as AnimationPlayer
+	for node in model.find_children("*","AnimationPlayer",true,false):
+		var candidate := node as AnimationPlayer
+		if candidate == wrapper: continue
+		var complete := true
+		for clip in [&"Idle",&"Walk",&"Chase",&"Lunge",&"Peek",&"Approach_Peek",&"Crawl"]:
+			if !candidate.has_animation(clip):
+				complete = false
+				break
+		if complete:
+			return candidate
+	return wrapper
 
 func _ready() -> void:
 	rig = make_rig(self)

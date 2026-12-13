@@ -4,16 +4,17 @@ extends Node3D
 @export_range(1.0, 20.0) var torch_off_seconds := 4.0
 @export_range(0.25, 5.0) var seconds_per_chain := 2.15
 @export_range(0.0, 1.0) var blackout_opacity := 0.82
+@export var quit_on_standalone_capture := true
 @export var footstep_sample: AudioStream
 @export var chain_snap_sample: AudioStream
 @export var chain_drop_sample: AudioStream
 
-const DOOR = preload("res://assets/escape/doors/Door.glb")
-const FRAME = preload("res://assets/escape/doors/DoorFrame.glb")
-const CHAIN = preload("res://assets/escape/doors/Chain.glb")
-const EXIT_SIGN = preload("res://assets/escape/doors/ExitSign.glb")
+@onready var DOOR: PackedScene = optional_prop("res://assets/escape/doors/Door.glb")
+@onready var FRAME: PackedScene = optional_prop("res://assets/escape/doors/DoorFrame.glb")
+@onready var CHAIN: PackedScene = optional_prop("res://assets/escape/doors/Chain.glb")
+@onready var EXIT_SIGN: PackedScene = optional_prop("res://assets/escape/doors/ExitSign.glb")
 const CUTTERS = preload("res://assets/escape/Cutters.tscn")
-const HANDS = preload("res://assets/escape/hands/SurvivorHands.glb")
+@onready var HANDS: PackedScene = optional_prop("res://assets/escape/hands/SurvivorHands.glb")
 const WALL = preload("res://assets/escape/kitchen/psx_house_wall_solid_01.fbx")
 const FLOOR = preload("res://assets/escape/kitchen/psx_house_floor_tiles_01.fbx")
 const CEILING = preload("res://assets/escape/kitchen/psx_house_ceiling_01.fbx")
@@ -309,6 +310,8 @@ func _setup_hands() -> void:
 			hidden.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 			hidden.albedo_color.a = 0.0
 			mesh.set_surface_override_material(index,hidden)
+	if hands.find_children("*","AnimationPlayer",true,false).is_empty():
+		return
 	hands_anim = hands.find_children("*","AnimationPlayer",true,false)[0] as AnimationPlayer
 	hands_anim.play(&"R_hidden")
 	hands_anim.advance(0.0)
@@ -433,12 +436,12 @@ func _interact(target: String) -> void:
 		cut_time = 0.0
 	elif target == "door" and broken == chain_meshes.size() and !door_open:
 		door_open = true
-		hands_anim.play(&"door_push",0.12)
+		if hands_anim: hands_anim.play(&"door_push",0.12)
 		var tween := create_tween()
 		tween.tween_property(door,"rotation:y",-PI*0.55,0.38).set_trans(Tween.TRANS_CUBIC)
 		tween.finished.connect(func():
 			door_body.collision_layer = 0
-			hands_anim.play(&"flashlight_idle",0.2)
+			if hands_anim: hands_anim.play(&"flashlight_idle",0.2)
 		)
 
 func _update_cut(dt: float, target: String) -> void:
@@ -619,7 +622,7 @@ func _capture() -> void:
 	scare_view.queue_free()
 	await get_tree().create_timer(0.32).timeout
 	ended = true
-	if OS.has_feature("standalone") and !OS.has_feature("web") and !EngineDebugger.is_active():
+	if quit_on_standalone_capture and OS.has_feature("standalone") and !OS.has_feature("web") and !EngineDebugger.is_active():
 		get_tree().quit()
 	else:
 		hud.move_child(hint,-1)
@@ -675,3 +678,32 @@ func _frame_scare(view: Camera3D) -> void:
 	view.fov = 37
 	view.position = Vector3(0.026,1.69,0.70)
 	view.look_at(Vector3(0,1.67,0.045))
+
+# Public builds omit the licensed prop packs. Keep their original pivots.
+func optional_prop(path: String) -> PackedScene:
+	if ResourceLoader.exists(path):
+		return load(path)
+	var root := Node3D.new()
+	var parts := []
+	match path.get_file():
+		"Door.glb":
+			parts = [[Vector3(.48,1.04,0),Vector3(.96,2.08,.07)],[Vector3(.84,1,.06),Vector3(.15,.04,.06)]]
+		"DoorFrame.glb":
+			parts = [[Vector3(-.53,1.05,0),Vector3(.09,2.1,.16)],[Vector3(.53,1.05,0),Vector3(.09,2.1,.16)],[Vector3(0,2.14,0),Vector3(1.15,.1,.16)]]
+		"Chain.glb": parts = [[Vector3(0,.96,0),Vector3(1.25,.045,.04)]]
+		"ExitSign.glb","Keypad.glb": parts = [[Vector3.ZERO,Vector3(.17,.27,.09)]]
+	for part in parts:
+		var mesh := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = part[1]
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = Color("45332b") if part[1].y > .5 else Color("857661")
+		box.material = mat
+		mesh.mesh = box
+		mesh.position = part[0]
+		root.add_child(mesh)
+		mesh.owner = root
+	var packed := PackedScene.new()
+	packed.pack(root)
+	root.free()
+	return packed

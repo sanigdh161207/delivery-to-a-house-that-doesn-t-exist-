@@ -4,18 +4,15 @@ const AMBER := Color("edc16f")
 
 var caption := Label.new()
 var gauge := ProgressBar.new()
-var _last_dark := false
-var _last_spares := -1
+var mask := Label.new()
+
 
 func _ready() -> void:
-	position = Vector2(493,12)
-	custom_minimum_size.x = 129
+	position = Vector2(254,191)
+	custom_minimum_size.x = 132
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_theme_constant_override("separation",3)
-	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	caption.add_theme_font_size_override("font_size",11)
-	caption.add_theme_color_override("font_color",AMBER)
-	caption.add_theme_constant_override("outline_size",4)
+	_style_caption(caption,AMBER)
 	add_child(caption)
 	gauge.max_value = 1.0
 	gauge.step = 0.0
@@ -29,15 +26,31 @@ func _ready() -> void:
 	gauge.add_theme_stylebox_override("fill",fill)
 	gauge.add_theme_stylebox_override("background",track)
 	add_child(gauge)
+	_style_caption(mask,Color("c1c9e2"))
+	add_child(mask)
 	hide()
 
-func refresh(available: bool, dark: bool, charge: float, spares: int) -> void:
-	visible = available
-	if !available:
+
+func _style_caption(label: Label, ink: Color) -> void:
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size",11)
+	label.add_theme_color_override("font_color",ink)
+	label.add_theme_constant_override("outline_size",4)
+
+
+func refresh(available: bool, dark: bool, charge: float, spares: int, mask_hint := "", fading := false) -> void:
+	visible = available or !mask_hint.is_empty()
+	if !visible:
 		return
-	modulate.a = .45 if dark else .93
-	if dark != _last_dark or spares != _last_spares:
-		caption.text = "%s  ·  %d %s" % ["Torch off" if dark else "Torch",spares,"cell" if spares == 1 else "cells"]
-		_last_dark = dark
-		_last_spares = spares
+	caption.visible = available
+	gauge.visible = available
+	var state := "Torch"
+	if dark:
+		state = "Torch off"
+	elif fading:
+		state = "Torch fading"
+	caption.text = "%s  ·  %d %s" % [state,spares,"cell" if spares == 1 else "cells"]
+	caption.modulate.a = .72 if dark else 1.0
 	gauge.value = 0.0 if dark else clampf(charge,0.0,1.0)
+	mask.visible = !mask_hint.is_empty()
+	mask.text = mask_hint

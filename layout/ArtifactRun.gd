@@ -41,11 +41,14 @@ func ghost_speed_bonus() -> float:
 	return 0.5 if is_unsealed(Seal.WINE) else 0.0
 
 func activate_mask(blackout_left: float, cycle: int) -> bool:
-	if !is_unsealed(Seal.MASK) or blackout_left < MASK_SECONDS or cycle == _last_mask_cycle:
+	if !mask_ready(cycle) or blackout_left <= .05:
 		return false
-	mask_seconds_left = MASK_SECONDS
+	mask_seconds_left = minf(MASK_SECONDS,blackout_left)
 	_last_mask_cycle = cycle
 	return true
+
+func mask_ready(cycle: int) -> bool:
+	return is_unsealed(Seal.MASK) and cycle != _last_mask_cycle
 
 func tick_mask(delta: float, blackout: bool) -> void:
 	mask_seconds_left = maxf(0.0,mask_seconds_left-delta) if blackout else 0.0

@@ -1,10 +1,77 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=34 format=3]
 
 [ext_resource type="Script" path="res://layout/BlueprintHouse.gd" id="1"]
 [ext_resource type="Script" path="res://layout/HouseAudio.gd" id="2"]
+[ext_resource type="AudioStream" path="res://layout/scares/fracture_2.wav" id="Fracture"]
+[ext_resource type="AudioStream" path="res://layout/scares/landing_2.wav" id="Latch"]
+[ext_resource type="AudioStream" path="res://layout/scares/breath_3.wav" id="OtherBreath"]
+[ext_resource type="AudioStream" path="res://layout/scares/claw_2.wav" id="Claw"]
+[ext_resource type="AudioStream" path="res://layout/scares/boot_3.wav" id="Footstep"]
+[ext_resource type="AudioStream" path="res://layout/Impact.wav" id="Impact"]
+[ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/house_power_failure.wav" id="Sound_house_power_failure"]
+[ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/entity_scream_distant.wav" id="Sound_entity_scream_distant"]
+[ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/torch_click_off.wav" id="Sound_torch_click_off"]
+[ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/generator_start.wav" id="Sound_generator_start"]
+[ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/door_slow_hinge.wav" id="Sound_door_slow_hinge"]
+[ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/generator_running_loop.wav" id="Sound_generator_running_loop"]
+[ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/house_room_tone_loop.wav" id="Sound_house_room_tone_loop"]
+[ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/pizza_box_set_down.wav" id="Sound_pizza_box_set_down"]
+[ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/door_disappears.mp3" id="Sound_door_disappears"]
+[ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/note_paper_rustle.wav" id="Sound_note_paper_rustle"]
+[ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/battery_insert.wav" id="Sound_battery_insert"]
+[ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/item_pallid_mask_lift.wav" id="Sound_item_pallid_mask_lift"]
+[ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/item_sealed_wine_touch.wav" id="Sound_item_sealed_wine_touch"]
+[ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/item_yellow_seal_touch.wav" id="Sound_item_yellow_seal_touch"]
+[ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/item_generator_panel.wav" id="Sound_item_generator_panel"]
+[ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/torch_thumb_tap_warning.wav" id="Sound_torch_thumb_tap_warning"]
+[ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/entity_scream_near.wav" id="Sound_entity_scream_near"]
+[ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/basement_water_drip.wav" id="Sound_basement_water_drip"]
+[ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/torch_flicker_01.wav" id="Sound_torch_flicker_01"]
+[ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/torch_click_on.wav" id="Sound_torch_click_on"]
+[ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/door_latch_01.wav" id="Sound_door_latch_01"]
+[ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/item_torn_painting_shift.wav" id="Sound_item_torn_painting_shift"]
+[ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/keypad_press.wav" id="Sound_keypad_press"]
+[ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/courier_breath_exertion_01.wav" id="Sound_courier_breath_exertion_01"]
+[ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/courier_breath_exertion_02.wav" id="Sound_courier_breath_exertion_02"]
 
 [node name="BlueprintHouse" type="Node3D"]
 script = ExtResource("1")
+torch_on_seconds = 9.5
+torch_off_seconds = 4.5
+blackout_opacity = 0.39
+quit_on_standalone_capture = false
+house_power_cut_sample = ExtResource("Sound_house_power_failure")
+distant_entity_sample = ExtResource("Sound_entity_scream_distant")
+torch_failure_sample = ExtResource("Sound_torch_click_off")
+generator_start_sample = ExtResource("Sound_generator_start")
+painting_noise_samples = Array[AudioStream]([ExtResource("Claw"), ExtResource("OtherBreath")])
 
 [node name="AudioCues" type="Node3D" parent="."]
 script = ExtResource("2")
+door_creak = ExtResource("Sound_door_slow_hinge")
+electrical_hum = ExtResource("Sound_generator_running_loop")
+torch_flicker = ExtResource("Sound_torch_flicker_01")
+torch_cut = ExtResource("Sound_torch_click_off")
+torch_return = ExtResource("Sound_torch_click_on")
+distant_whisper = ExtResource("OtherBreath")
+container_open = ExtResource("Sound_door_latch_01")
+artifact_activation = ExtResource("Fracture")
+painting_placement = ExtResource("Sound_item_torn_painting_shift")
+keypad_click = ExtResource("Sound_keypad_press")
+keypad_rejected = ExtResource("Impact")
+keypad_unlocked = ExtResource("Latch")
+ending_cancelled = ExtResource("Footstep")
+ending_completed = ExtResource("OtherBreath")
+house_tone = ExtResource("Sound_house_room_tone_loop")
+pizza_set_down = ExtResource("Sound_pizza_box_set_down")
+disappearing_door = ExtResource("Sound_door_disappears")
+paper_rustle = ExtResource("Sound_note_paper_rustle")
+battery_insert = ExtResource("Sound_battery_insert")
+mask_lift = ExtResource("Sound_item_pallid_mask_lift")
+wine_lift = ExtResource("Sound_item_sealed_wine_touch")
+seal_touch = ExtResource("Sound_item_yellow_seal_touch")
+generator_panel = ExtResource("Sound_item_generator_panel")
+torch_warning = ExtResource("Sound_torch_thumb_tap_warning")
+capture_scream = ExtResource("Sound_entity_scream_near")
+basement_drip = ExtResource("Sound_basement_water_drip")
+courier_breath = Array[AudioStream]([ExtResource("Sound_courier_breath_exertion_01"), ExtResource("Sound_courier_breath_exertion_02")])

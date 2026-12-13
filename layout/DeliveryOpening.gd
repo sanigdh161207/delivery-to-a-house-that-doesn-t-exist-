@@ -33,6 +33,10 @@ func advance(delta: float, encounter_seconds: float) -> void:
 			phase = Phase.FIRST_ENCOUNTER
 			failure_started.emit()
 	if phase == Phase.FIRST_ENCOUNTER and elapsed + TIME_EPSILON >= FAILURE_AT + encounter_seconds:
+		end_encounter()
+
+func end_encounter() -> void:
+	if phase == Phase.FIRST_ENCOUNTER:
 		phase = Phase.COMPLETE
 		torch_restored.emit()
 

@@ -1,0 +1,1122 @@
+[gd_scene format=3]
+
+[ext_resource type="ShaderMaterial" path="res://assets/environment/01 Basement/Sacred Portrait.tres" id="SacredPortrait"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/05 Gameplay/Exit key.glb" id="Ref_Exit_key"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/04 Shared/Boots.glb" id="Ref_Boots"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/pottedPlant.glb" id="Ref_pottedPlant"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/rugRectangle.glb" id="Ref_rugRectangle"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/pillow.glb" id="Ref_pillow"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/02 Ground floor/Bedroom/Table lamp.glb" id="Ref_Table_lamp"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/02 Ground floor/Bedroom/Nightstand.glb" id="Ref_Nightstand"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/televisionVintage.glb" id="Ref_televisionVintage"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/shower.glb" id="Ref_shower"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/rugDoormat.glb" id="Ref_rugDoormat"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/chair.glb" id="Ref_chair"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/table.glb" id="Ref_table"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/03 First floor - Storage/Storage drawers.glb" id="Ref_Storage_drawers"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/tableCoffee.glb" id="Ref_tableCoffee"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/books.glb" id="Ref_books"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/bookcaseClosedDoors.glb" id="Ref_bookcaseClosedDoors"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/cardboardBoxClosed.glb" id="Ref_cardboardBoxClosed"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/bookcaseOpen.glb" id="Ref_bookcaseOpen"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/chairCushion.glb" id="Ref_chairCushion"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/loungeDesignSofa.glb" id="Ref_loungeDesignSofa"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/loungeChairRelax.glb" id="Ref_loungeChairRelax"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/02 Ground floor/Hall/Worn couch - pizza drop.glb" id="Art0"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/05 Gameplay/Pizza box.glb" id="Art1"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/02 Ground floor/Bedroom/Nightstand.glb" id="Art37"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/05 Gameplay/Flashlight - retro.glb" id="Art3"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/03 First floor - Storage/Storage drawers.glb" id="Art39"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/02 Ground floor/Bedroom/Dresser.glb" id="Art36"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/02 Ground floor/Kitchen and dining/Kitchen sink.glb" id="Art18"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/02 Ground floor/Kitchen and dining/Oven.glb" id="Art19"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/02 Ground floor/Kitchen and dining/Rusty fridge.glb" id="Art20"]
+
+[ext_resource type="PackedScene" path="res://assets/escape/kitchen/psx_prop_base_cabinet_01.fbx" id="Art53"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/02 Ground floor/Kitchen and dining/Plate.glb" id="Art50"]
+
+[ext_resource type="PackedScene" path="res://assets/escape/kitchen/psx_prop_bottles_01.fbx" id="Art27"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/02 Ground floor/Bathroom/Bathtub.glb" id="Art28"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/02 Ground floor/Bathroom/Washbasin.glb" id="Art29"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/02 Ground floor/Bathroom/Toilet.glb" id="Art30"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/02 Ground floor/Bathroom/Towel rack.glb" id="Art31"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/02 Ground floor/Bathroom/Mirror.glb" id="Art32"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/02 Ground floor/Bedroom/Double bed.glb" id="Art33"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/02 Ground floor/Bedroom/Table lamp.glb" id="Art38"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/02 Ground floor/Bedroom/Curtains.glb" id="Art40"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/01 Basement/Family photo frame - replace insert.glb" id="Art44"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/04 Shared/Ceiling light.glb" id="Art54"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/cabinetBedDrawer.glb" id="Ref_anim_drawers"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/kitchenCabinetUpper.glb" id="Ref_medicine_cabinet"]
+
+[ext_resource type="AudioStream" path="res://assets/audio/Experience/TV Static.mp3" id="TVAudio"]
+
+[sub_resource type="BoxShape3D" id="Box0"]
+size = Vector3(1.0981351, 1.0294092, 1.9368)
+
+[sub_resource type="BoxShape3D" id="Box2"]
+size = Vector3(0.65761929, 0.65279995, 0.6576194)
+
+[sub_resource type="BoxShape3D" id="Box5"]
+size = Vector3(1.37, 0.425, 0.66)
+
+[sub_resource type="BoxShape3D" id="Box6"]
+size = Vector3(2.0384, 0.72800001, 0.74620005)
+
+[sub_resource type="BoxShape3D" id="Box7"]
+size = Vector3(0.69579997, 0.89459999, 0.95806362)
+
+[sub_resource type="BoxShape3D" id="Box8"]
+size = Vector3(0.69579997, 0.89459999, 0.95806362)
+
+[sub_resource type="BoxShape3D" id="Box10"]
+size = Vector3(0.56413418, 0.56, 0.56413424)
+
+[sub_resource type="BoxShape3D" id="Box12"]
+size = Vector3(1.6274999, 0.61806327, 0.52374279)
+
+[sub_resource type="BoxShape3D" id="Box13"]
+size = Vector3(1.27, 0.59, 0.46)
+
+[sub_resource type="BoxShape3D" id="Box14"]
+size = Vector3(0.38400001, 0.88320002, 0.38400001)
+
+[sub_resource type="BoxShape3D" id="Box17"]
+size = Vector3(0.46223044, 0.87999994, 0.51235604)
+
+[sub_resource type="BoxShape3D" id="Box18"]
+size = Vector3(0.46223044, 0.87999994, 0.51235604)
+
+[sub_resource type="BoxShape3D" id="Box19"]
+size = Vector3(0.64716089, 0.87999994, 0.59143269)
+
+[sub_resource type="BoxShape3D" id="Box20"]
+size = Vector3(0.78783159, 1.7820001, 0.91913675)
+
+[sub_resource type="BoxShape3D" id="Box21"]
+size = Vector3(1.05, 0.85999995, 0.62)
+
+[sub_resource type="BoxShape3D" id="Box22"]
+size = Vector3(1.94, 0.76, 1.14)
+
+[sub_resource type="BoxShape3D" id="Box23"]
+size = Vector3(0.38800001, 0.9118, 0.38800001)
+
+[sub_resource type="BoxShape3D" id="Box24"]
+size = Vector3(0.38800001, 0.9118, 0.38800001)
+
+[sub_resource type="BoxShape3D" id="Box25"]
+size = Vector3(0.38800001, 0.9118, 0.38800001)
+
+[sub_resource type="BoxShape3D" id="Box28"]
+size = Vector3(0.75846621, 0.59459991, 1.8399998)
+
+[sub_resource type="BoxShape3D" id="Box29"]
+size = Vector3(0.80671471, 0.83999991, 0.47332543)
+
+[sub_resource type="BoxShape3D" id="Box30"]
+size = Vector3(0.44072178, 0.69999999, 0.62292755)
+
+[sub_resource type="BoxShape3D" id="Box33"]
+size = Vector3(1.6500001, 0.65403974, 2.1285644)
+
+[sub_resource type="BoxShape3D" id="Box34"]
+size = Vector3(0.84800001, 1.8019999, 0.53)
+
+[sub_resource type="BoxShape3D" id="Box35"]
+size = Vector3(0.54, 0.56, 0.51)
+
+[sub_resource type="BoxShape3D" id="Box36"]
+size = Vector3(0.98, 0.7, 0.41)
+
+[sub_resource type="BoxShape3D" id="Box37"]
+size = Vector3(0.56413418, 0.56, 0.56413424)
+
+[sub_resource type="BoxShape3D" id="Box39"]
+size = Vector3(1.3206, 0.50151416, 0.42497989)
+
+[sub_resource type="BoxShape3D" id="Box41"]
+size = Vector3(0.46324998, 0.61257997, 0.46324998)
+
+[sub_resource type="BoxShape3D" id="Box42"]
+size = Vector3(0.84800001, 1.5708351, 0.53)
+
+[sub_resource type="BoxShape3D" id="Box43"]
+size = Vector3(0.54, 1.5664, 0.33)
+
+[sub_resource type="BoxShape3D" id="Box51"]
+size = Vector3(1.05, 0.85999995, 0.62)
+
+[sub_resource type="BoxShape3D" id="Box52"]
+size = Vector3(1.05, 0.85999995, 0.62)
+
+[sub_resource type="BoxShape3D" id="Box53"]
+size = Vector3(1.05, 0.85999995, 0.62)
+
+[sub_resource type="BoxShape3D" id="BathroomDoorBounds"]
+size = Vector3(1.04, 2.16, 0.145)
+
+[sub_resource type="BoxShape3D" id="BedroomDoorBounds"]
+size = Vector3(1.04, 2.16, 0.145)
+
+[sub_resource type="BoxShape3D" id="StoreDoorBounds"]
+size = Vector3(1.02, 2.16, 0.145)
+
+[sub_resource type="BoxShape3D" id="CellarDoorBounds"]
+size = Vector3(1.18, 2.135, 0.145)
+
+[sub_resource type="BoxShape3D" id="WindowSeatBounds"]
+size = Vector3(0.388, 0.91179998, 0.388)
+
+[sub_resource type="BoxShape3D" id="PantrySeatBounds"]
+size = Vector3(0.388, 0.91179998, 0.388)
+
+[sub_resource type="BoxShape3D" id="ShowerBounds"]
+size = Vector3(1.87, 2.18, 1.28)
+
+[sub_resource type="BoxShape3D" id="WestTableBounds"]
+size = Vector3(0.55, 0.54596941, 0.55000007)
+
+[node name="Furnishings" type="Node3D"]
+
+[node name="Living" type="Node3D" parent="."]
+
+[node name="Foyer" type="Node3D" parent="."]
+
+[node name="Kitchen" type="Node3D" parent="."]
+
+[node name="Bathroom" type="Node3D" parent="."]
+
+[node name="Bedroom" type="Node3D" parent="."]
+
+[node name="Store" type="Node3D" parent="."]
+
+[node name="Hall" type="Node3D" parent="."]
+
+[node name="Porch" type="Node3D" parent="."]
+
+[node name="DeliverySofa" type="Node3D" parent="Living"]
+position = Vector3(-4.65, 0, -2.08)
+rotation = Vector3(0, 1.5707964, 0)
+
+[node name="Model" parent="Living/DeliverySofa" instance=ExtResource("Art0")]
+transform = Transform3D(1.2105, 0, 0, 0, 1.2105, 0, 0, 0, 1.2105, -0.098994091, 0.00048420817, 1.4430284e-07)
+
+[node name="Body" type="StaticBody3D" parent="Living/DeliverySofa"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Living/DeliverySofa/Body"]
+position = Vector3(-4.2915342e-08, 0.51470458, 8.5830689e-08)
+shape = SubResource("Box0")
+
+[node name="DeliveredPizza" type="Node3D" parent="Living/DeliverySofa"]
+position = Vector3(0.12000001, 0.489, -0.22999999)
+rotation = Vector3(0, -1.1519173, 0)
+visible = false
+
+[node name="Model" parent="Living/DeliverySofa/DeliveredPizza" instance=ExtResource("Art1")]
+transform = Transform3D(0.37162879, 0, 0, 0, 0.37162879, 0, 0, 0, 0.37162879, 0, 0, 0)
+
+[node name="TorchTable" type="Node3D" parent="Foyer"]
+position = Vector3(-1.23, 0, -1.02)
+rotation = Vector3(0, 1.5707964, 0)
+
+[node name="Model" parent="Foyer/TorchTable" instance=ExtResource("Art37")]
+transform = Transform3D(0.69060997, 0, 0, 0, 0.69060997, 0, 0, 0, 0.69060997, 0, -0.0026204382, 4.1163562e-08)
+
+[node name="Body" type="StaticBody3D" parent="Foyer/TorchTable"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Foyer/TorchTable/Body"]
+position = Vector3(-4.9960036e-16, 0.32639998, 4.4408921e-16)
+shape = SubResource("Box2")
+
+[node name="YellowTorch" type="Node3D" parent="Foyer/TorchTable"]
+position = Vector3(-0, 0.655, 0)
+rotation = Vector3(0, -1.1344641, 0)
+
+[node name="Model" parent="Foyer/TorchTable/YellowTorch" instance=ExtResource("Art3")]
+transform = Transform3D(0.077676699, 0, 0, 0, 0.077676699, 0, 0, 0, 0.077676699, 0.0074689973, 0.03789776, 0)
+
+[node name="Rug" type="Node3D" parent="Living"]
+position = Vector3(-4.62, 0.001, -4.05)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Living/Rug" instance=ExtResource("Ref_rugRectangle")]
+transform = Transform3D(2.3503186, 0, 0, 0, 0.79920085, 0, 0, 0, 3.5652173, -1.845, -0, 1.64)
+
+[node name="CoffeeTable" type="Node3D" parent="Living"]
+position = Vector3(-4.65, 0.01, -3.56)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Living/CoffeeTable" instance=ExtResource("Ref_tableCoffee")]
+transform = Transform3D(2.0726295, 0, 0, 0, 1.8478261, 0, 0, 0, 1.65, 0.27047412, 6.6698336e-16, 0.16500001)
+
+[node name="Body" type="StaticBody3D" parent="Living/CoffeeTable"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Living/CoffeeTable/Body"]
+position = Vector3(0, 0.2125, 0)
+shape = SubResource("Box5")
+
+[node name="SideSofa" type="Node3D" parent="Living"]
+position = Vector3(-2.53, 0, -4.08)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Model" parent="Living/SideSofa" instance=ExtResource("Ref_loungeDesignSofa")]
+transform = Transform3D(1.82, 0, 0, 0, 1.82, 0, 0, 0, 1.82, -1.0192, -0, 0.37310002)
+
+[node name="Body" type="StaticBody3D" parent="Living/SideSofa"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Living/SideSofa/Body"]
+position = Vector3(0, 0.36400001, 0)
+shape = SubResource("Box6")
+
+[node name="WestArmchair" type="Node3D" parent="Living"]
+position = Vector3(-5.49, 0, -5.63)
+rotation = Vector3(0, 0.41887902, 0)
+
+[node name="Model" parent="Living/WestArmchair" instance=ExtResource("Ref_loungeChairRelax")]
+transform = Transform3D(1.42, 0, 0, 0, 1.42, 0, 0, 0, 1.42, -0.34789999, -0, 0.47903181)
+
+[node name="Body" type="StaticBody3D" parent="Living/WestArmchair"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Living/WestArmchair/Body"]
+position = Vector3(0, 0.4473, 0)
+shape = SubResource("Box7")
+
+[node name="EastArmchair" type="Node3D" parent="Living"]
+position = Vector3(-3.93, 0, -5.63)
+rotation = Vector3(0, -0.40142573, 0)
+
+[node name="Model" parent="Living/EastArmchair" instance=ExtResource("Ref_loungeChairRelax")]
+transform = Transform3D(1.42, 0, 0, 0, 1.42, 0, 0, 0, 1.42, -0.34789999, -0, 0.47903181)
+
+[node name="Body" type="StaticBody3D" parent="Living/EastArmchair"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Living/EastArmchair/Body"]
+position = Vector3(0, 0.4473, 0)
+shape = SubResource("Box8")
+
+[node name="EndTable" type="Node3D" parent="Living"]
+position = Vector3(-2.85, 0, -2.06)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Living/EndTable" instance=ExtResource("Art37")]
+transform = Transform3D(0.592435, 0, 0, 0, 0.592435, 0, 0, 0, 0.592435, 0, -0.0022479249, 3.5311878e-08)
+
+[node name="Body" type="StaticBody3D" parent="Living/EndTable"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Living/EndTable/Body"]
+position = Vector3(4.9960036e-16, 0.28, 0)
+shape = SubResource("Box10")
+
+[node name="Plant" type="Node3D" parent="Living"]
+position = Vector3(-6.73, 0, -6.8099999)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Living/Plant" instance=ExtResource("Ref_pottedPlant")]
+transform = Transform3D(3.536747, 0, 0, 0, 2.0030067, 0, 0, 0, 3.3131514, -0, -0, -0)
+
+[node name="MediaCabinet" type="Node3D" parent="Living"]
+position = Vector3(-6.91, 0, -4.21)
+rotation = Vector3(0, 1.5707964, 0)
+
+[node name="Model" parent="Living/MediaCabinet" instance=ExtResource("Art39")]
+transform = Transform3D(0.39187895, 0, 0, 0, 0.39187895, 0, 0, 0, 0.39187895, 0, 5.923052e-08, 0)
+
+[node name="Body" type="StaticBody3D" parent="Living/MediaCabinet"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Living/MediaCabinet/Body"]
+position = Vector3(0, 0.30903163, -2.7716159e-08)
+shape = SubResource("Box12")
+
+[node name="ConsoleTable" type="Node3D" parent="Living"]
+position = Vector3(-2.55, 0, -7.07)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Living/ConsoleTable" instance=ExtResource("Ref_Storage_drawers")]
+transform = Transform3D(0.30579802, 0, 0, 0, 0.37408564, 0, 0, 0, 0.34418479, 1.6296192e-15, 5.6541148e-08, 3.439097e-16)
+
+[node name="Body" type="StaticBody3D" parent="Living/ConsoleTable"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Living/ConsoleTable/Body"]
+position = Vector3(0, 0.295, 0)
+shape = SubResource("Box13")
+
+[node name="Chair" type="Node3D" parent="Foyer"]
+position = Vector3(-0.99, 0, -3.52)
+rotation = Vector3(0, 0.52359878, 0)
+
+[node name="Model" parent="Foyer/Chair" instance=ExtResource("Ref_chairCushion")]
+transform = Transform3D(1.92, 0, 0, 0, 1.92, 0, 0, 0, 1.92, -0.192, -0, 0.192)
+
+[node name="Body" type="StaticBody3D" parent="Foyer/Chair"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Foyer/Chair/Body"]
+position = Vector3(0, 0.44160001, 0)
+shape = SubResource("Box14")
+
+[node name="NorthSink" type="Node3D" parent="Kitchen"]
+position = Vector3(-5.51, 0, -13.21)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Kitchen/NorthSink" instance=ExtResource("Art18")]
+transform = Transform3D(0.45728639, 0, 0, 0, 0.45728639, 0, 0, 0, 0.45728639, -1.3628197e-07, 2.7317638e-08, -0.025062636)
+
+[node name="Body" type="StaticBody3D" parent="Kitchen/NorthSink"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Kitchen/NorthSink/Body"]
+position = Vector3(0, 0.43999997, 2.9802322e-08)
+shape = SubResource("Box17")
+
+[node name="WestSink" type="Node3D" parent="Kitchen"]
+position = Vector3(-6.87, 0, -10.38)
+rotation = Vector3(0, 1.5707964, 0)
+
+[node name="Model" parent="Kitchen/WestSink" instance=ExtResource("Art18")]
+transform = Transform3D(0.45728639, 0, 0, 0, 0.45728639, 0, 0, 0, 0.45728639, -1.3628197e-07, 2.7317638e-08, -0.025062636)
+
+[node name="Body" type="StaticBody3D" parent="Kitchen/WestSink"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Kitchen/WestSink/Body"]
+position = Vector3(0, 0.43999997, 2.9802322e-08)
+shape = SubResource("Box18")
+
+[node name="Oven" type="Node3D" parent="Kitchen"]
+position = Vector3(-2.19, 0, -11.32)
+rotation = Vector3(0, -1.5707964, 0)
+
+[node name="Model" parent="Kitchen/Oven" instance=ExtResource("Art19")]
+transform = Transform3D(0.55255312, 0, 0, 0, 0.55255312, 0, 0, 0, 0.55255312, 0, 3.3792929e-08, -0.012240655)
+
+[node name="Body" type="StaticBody3D" parent="Kitchen/Oven"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Kitchen/Oven/Body"]
+position = Vector3(4.9960036e-16, 0.43999997, 0)
+shape = SubResource("Box19")
+
+[node name="Refrigerator" type="Node3D" parent="Kitchen"]
+position = Vector3(-2.28, 0, -9.75)
+rotation = Vector3(0, -1.5707964, 0)
+
+[node name="Model" parent="Kitchen/Refrigerator" instance=ExtResource("Art20")]
+transform = Transform3D(0.9378947, 0, 0, 0, 0.9378947, 0, 0, 0, 0.9378947, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="Kitchen/Refrigerator"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Kitchen/Refrigerator/Body"]
+position = Vector3(4.9960036e-16, 0.89100004, 0)
+shape = SubResource("Box20")
+
+[node name="SearchCupboard" type="Node3D" parent="Kitchen"]
+position = Vector3(-6.87, 0.43, -12.37)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Model" parent="Kitchen/SearchCupboard" instance=ExtResource("Art53")]
+transform = Transform3D(1.1170213, 0, 0, 0, 0.99883848, 0, 0, 0, 0.94801237, 0, -0.42999998, 8.4758907e-08)
+
+[node name="Body" type="StaticBody3D" parent="Kitchen/SearchCupboard"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Kitchen/SearchCupboard/Body"]
+position = Vector3(0, -2.9802322e-08, -5.5511151e-16)
+shape = SubResource("Box21")
+
+[node name="DiningTable" type="Node3D" parent="Kitchen"]
+position = Vector3(-4.59, 0, -10.1)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Model" parent="Kitchen/DiningTable" instance=ExtResource("Ref_table")]
+transform = Transform3D(2.30544, 0, 0, 0, 2.3260513, 0, 0, 0, 2.5482073, -0.97, -0, 0.57)
+
+[node name="Body" type="StaticBody3D" parent="Kitchen/DiningTable"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Kitchen/DiningTable/Body"]
+position = Vector3(0, 0.38, 0)
+shape = SubResource("Box22")
+
+[node name="NorthChair" type="Node3D" parent="Kitchen"]
+position = Vector3(-3.74, 0, -10.49)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Model" parent="Kitchen/NorthChair" instance=ExtResource("Ref_chair")]
+transform = Transform3D(1.94, 0, 0, 0, 1.94, 0, 0, 0, 1.94, -0.194, -0, 0.194)
+
+[node name="Body" type="StaticBody3D" parent="Kitchen/NorthChair"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Kitchen/NorthChair/Body"]
+position = Vector3(0, 0.4559, 0)
+shape = SubResource("Box23")
+
+[node name="SouthChair" type="Node3D" parent="Kitchen"]
+position = Vector3(-3.74, 0, -9.71)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Model" parent="Kitchen/SouthChair" instance=ExtResource("Ref_chair")]
+transform = Transform3D(1.94, 0, 0, 0, 1.94, 0, 0, 0, 1.94, -0.194, -0, 0.194)
+
+[node name="Body" type="StaticBody3D" parent="Kitchen/SouthChair"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Kitchen/SouthChair/Body"]
+position = Vector3(0, 0.4559, 0)
+shape = SubResource("Box24")
+
+[node name="EndChair" type="Node3D" parent="Kitchen"]
+position = Vector3(-4.59, 0, -8.85)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Model" parent="Kitchen/EndChair" instance=ExtResource("Ref_chair")]
+transform = Transform3D(1.94, 0, 0, 0, 1.94, 0, 0, 0, 1.94, -0.194, -0, 0.194)
+
+[node name="Body" type="StaticBody3D" parent="Kitchen/EndChair"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Kitchen/EndChair/Body"]
+position = Vector3(0, 0.4559, 0)
+shape = SubResource("Box25")
+
+[node name="Plate" type="Node3D" parent="Kitchen/DiningTable"]
+position = Vector3(-0.050000014, 0.767, 0.31)
+rotation = Vector3(0, -1.5707964, 0)
+
+[node name="Model" parent="Kitchen/DiningTable/Plate" instance=ExtResource("Art50")]
+transform = Transform3D(0.68174988, 0, 0, 0, 0.68174988, 0, 0, 0, 0.68174988, 0, 8.9127354e-08, -5.5873755e-07)
+
+[node name="Bottles" type="Node3D" parent="Kitchen/DiningTable"]
+position = Vector3(0.5, 0.877, 0.080000022)
+rotation = Vector3(0, -1.5707964, 0)
+
+[node name="Model" parent="Kitchen/DiningTable/Bottles" instance=ExtResource("Art27")]
+transform = Transform3D(0.89552242, 0, 0, 0, 0.83333343, 0, 0, 0, 1.0648609, 0, -0.11499999, 1.5867665e-08)
+
+[node name="Bath" type="Node3D" parent="Bathroom"]
+position = Vector3(2.97, 0, -13.03)
+rotation = Vector3(0, 1.5707964, 0)
+
+[node name="Model" parent="Bathroom/Bath" instance=ExtResource("Art28")]
+transform = Transform3D(0.47182676, 0, 0, 0, 0.47182676, 0, 0, 0, 0.47182676, 0, 0.0035413336, 0.082137238)
+
+[node name="Body" type="StaticBody3D" parent="Bathroom/Bath"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Bathroom/Bath/Body"]
+position = Vector3(-4.9960036e-16, 0.29729995, 0)
+shape = SubResource("Box28")
+
+[node name="Basin" type="Node3D" parent="Bathroom"]
+position = Vector3(3.84, 0, -10.13)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Model" parent="Bathroom/Basin" instance=ExtResource("Art29")]
+transform = Transform3D(0.58057946, 0, 0, 0, 0.58057946, 0, 0, 0, 0.58057946, 0, -0.087382995, -0.060379971)
+
+[node name="Body" type="StaticBody3D" parent="Bathroom/Basin"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Bathroom/Basin/Body"]
+position = Vector3(0, 0.41999996, -4.9960036e-16)
+shape = SubResource("Box29")
+
+[node name="Toilet" type="Node3D" parent="Bathroom"]
+position = Vector3(5.6700001, 0, -10.38)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Model" parent="Bathroom/Toilet" instance=ExtResource("Art30")]
+transform = Transform3D(0.3682906, 0, 0, 0, 0.3682906, 0, 0, 0, 0.3682906, 0, 0.0048280968, 0.019822327)
+
+[node name="Body" type="StaticBody3D" parent="Bathroom/Toilet"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Bathroom/Toilet/Body"]
+position = Vector3(0, 0.34999999, 0)
+shape = SubResource("Box30")
+
+[node name="TowelRail" type="Node3D" parent="Bathroom"]
+position = Vector3(6.145, 1.13, -10.57)
+rotation = Vector3(0, -1.5707964, 0)
+
+[node name="Model" parent="Bathroom/TowelRail" instance=ExtResource("Art31")]
+transform = Transform3D(0.65767276, 0, 0, 0, 0.65767276, 0, 0, 0, 0.65767276, -0.020645807, 0.40867588, 0.030290518)
+
+[node name="VanityMirror" type="Node3D" parent="Bathroom"]
+position = Vector3(3.84, 1.17, -9.874)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Model" parent="Bathroom/VanityMirror" instance=ExtResource("Art32")]
+transform = Transform3D(0.32666671, 0, 0, 0, 0.32666671, 0, 0, 0, 0.32666671, 0, 0.24500003, -0.01633325)
+
+[node name="MedicineCabinet" type="Node3D" parent="Bathroom"]
+position = Vector3(4.59, 1.31, -9.962)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Model" parent="Bathroom/MedicineCabinet" instance=ExtResource("Ref_medicine_cabinet")]
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 0.72, -0.22575, 0, 0.0756)
+
+[node name="Bed" type="Node3D" parent="Bedroom"]
+position = Vector3(4.87, 0, -6.45)
+rotation = Vector3(0, -1.5707964, 0)
+
+[node name="Model" parent="Bedroom/Bed" instance=ExtResource("Art33")]
+transform = Transform3D(0.53848928, 0, 0, 0, 0.53848928, 0, 0, 0, 0.53848928, 0, 1.2787535e-07, 1.2838585e-07)
+
+[node name="Body" type="StaticBody3D" parent="Bedroom/Bed"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Bedroom/Bed/Body"]
+position = Vector3(-9.9920072e-16, 0.32701987, 5.1070259e-15)
+shape = SubResource("Box33")
+
+[node name="Wardrobe" type="Node3D" parent="Bedroom"]
+position = Vector3(4.66, 0, -9.26)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Bedroom/Wardrobe" instance=ExtResource("Ref_bookcaseClosedDoors")]
+transform = Transform3D(2.12, 0, 0, 0, 2.12, 0, 0, 0, 2.12, -0.42400001, -0, 0.265)
+
+[node name="Body" type="StaticBody3D" parent="Bedroom/Wardrobe"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Bedroom/Wardrobe/Body"]
+position = Vector3(0, 0.90099996, 0)
+shape = SubResource("Box34")
+
+[node name="BedsideTable" type="Node3D" parent="Bedroom"]
+position = Vector3(5.8299999, 0, -7.8400002)
+rotation = Vector3(0, -1.5707964, 0)
+
+[node name="Model" parent="Bedroom/BedsideTable" instance=ExtResource("Ref_anim_drawers")]
+transform = Transform3D(2.030075, 0, 0, 0, 2.127660, 0, 0, 0, 2.372093, -0.249699, 0.000000, 0.231279)
+
+[node name="Body" type="StaticBody3D" parent="Bedroom/BedsideTable"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Bedroom/BedsideTable/Body"]
+position = Vector3(0, 0.28, 0)
+shape = SubResource("Box35")
+
+[node name="Drawers" type="Node3D" parent="Bedroom"]
+position = Vector3(3.99, 0, -4.63)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Model" parent="Bedroom/Drawers" instance=ExtResource("Ref_anim_drawers")]
+transform = Transform3D(3.684211, 0, 0, 0, 2.659574, 0, 0, 0, 1.906977, -0.453158, 0.000000, 0.185930)
+
+[node name="Body" type="StaticBody3D" parent="Bedroom/Drawers"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Bedroom/Drawers/Body"]
+position = Vector3(0, 0.35, 0)
+shape = SubResource("Box36")
+
+[node name="LampTable" type="Node3D" parent="Bedroom"]
+position = Vector3(5.8299999, 0, -5.0500002)
+rotation = Vector3(0, -1.5707964, 0)
+
+[node name="Model" parent="Bedroom/LampTable" instance=ExtResource("Art37")]
+transform = Transform3D(0.592435, 0, 0, 0, 0.592435, 0, 0, 0, 0.592435, 0, -0.0022479249, 3.5311878e-08)
+
+[node name="Body" type="StaticBody3D" parent="Bedroom/LampTable"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Bedroom/LampTable/Body"]
+position = Vector3(4.9960036e-16, 0.28, 0)
+shape = SubResource("Box37")
+
+[node name="BedsideLamp" type="Node3D" parent="Bedroom/LampTable"]
+position = Vector3(1.9073486e-07, 0.561, -7.6293958e-08)
+rotation = Vector3(0, 1.5707964, 0)
+
+[node name="Model" parent="Bedroom/LampTable/BedsideLamp" instance=ExtResource("Art38")]
+transform = Transform3D(0.49793613, 0, 0, 0, 0.49793613, 0, 0, 0, 0.49793613, -1.1797524e-06, 2.8762212e-08, 2.225948e-08)
+
+[node name="LowCabinet" type="Node3D" parent="Bedroom"]
+position = Vector3(2.05, 0, -6.39)
+rotation = Vector3(0, 1.5707964, 0)
+
+[node name="Model" parent="Bedroom/LowCabinet" instance=ExtResource("Art39")]
+transform = Transform3D(0.31798179, 0, 0, 0, 0.31798179, 0, 0, 0, 0.31798179, 0, 4.8061337e-08, 0)
+
+[node name="Body" type="StaticBody3D" parent="Bedroom/LowCabinet"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Bedroom/LowCabinet/Body"]
+position = Vector3(1.8873791e-15, 0.25075708, -1.385808e-08)
+shape = SubResource("Box39")
+
+[node name="WindowCurtains" type="Node3D" parent="Bedroom"]
+position = Vector3(6.1799998, 0.79000002, -6.8000002)
+rotation = Vector3(0, -1.5707964, 0)
+
+[node name="Model" parent="Bedroom/WindowCurtains" instance=ExtResource("Art40")]
+transform = Transform3D(0.33605868, 0, 0, 0, 0.33605868, 0, 0, 0, 0.33605868, -0.013589239, 0.0019683517, 0.041601107)
+
+[node name="Boxes" type="Node3D" parent="Store"]
+position = Vector3(0.38, 0, -13.11)
+rotation = Vector3(0, 0.12217305, 0)
+
+[node name="Model" parent="Store/Boxes" instance=ExtResource("Ref_cardboardBoxClosed")]
+transform = Transform3D(2.18, 0, 0, 0, 2.18, 0, 0, 0, 2.18, -0.23162499, -0, 0.23162499)
+
+[node name="Body" type="StaticBody3D" parent="Store/Boxes"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Store/Boxes/Body"]
+position = Vector3(0, 0.30628999, 0)
+shape = SubResource("Box41")
+
+[node name="Shelves" type="Node3D" parent="Store"]
+position = Vector3(1.22, 0, -12.48)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Model" parent="Store/Shelves" instance=ExtResource("Ref_bookcaseOpen")]
+transform = Transform3D(2.12, 0, 0, 0, 1.78504, 0, 0, 0, 2.12, -0.42400001, -0, 0.265)
+
+[node name="Body" type="StaticBody3D" parent="Store/Shelves"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Store/Shelves/Body"]
+position = Vector3(0, 0.78541756, 0)
+shape = SubResource("Box42")
+
+[node name="LinenShelf" type="Node3D" parent="Hall"]
+position = Vector3(2.125, 0, -9.305)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Model" parent="Hall/LinenShelf" instance=ExtResource("Ref_bookcaseClosedDoors")]
+transform = Transform3D(1.35, 0, 0, 0, 1.78, 0, 0, 0, 1.32, -0.27, 0, 0.165)
+
+[node name="Body" type="StaticBody3D" parent="Hall/LinenShelf"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Hall/LinenShelf/Body"]
+position = Vector3(0, 0.78319994, 0)
+shape = SubResource("Box43")
+
+[node name="PaintingFrame" type="Node3D" parent="Hall"]
+position = Vector3(1.535, 1.21, -5.96)
+rotation = Vector3(0, -1.5707964, 0)
+visible = false
+
+[node name="Model" parent="Hall/PaintingFrame" instance=ExtResource("Art44")]
+transform = Transform3D(0.97460926, 0, 0, 0, 0.97460926, 0, 0, 0, 0.97460926, -0.0038984304, 0.26181102, -0.044356864)
+
+[node name="Node" parent="Hall/PaintingFrame/Model" index="0"]
+surface_material_override/1 = ExtResource("SacredPortrait")
+
+[node name="Pendant" type="Node3D" parent="Foyer"]
+position = Vector3(-0.28, 2.45, -2.1199999)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Foyer/Pendant" instance=ExtResource("Art54")]
+transform = Transform3D(0.21736617, 0, 0, 0, 0.21736617, 0, 0, 0, 0.21736617, -6.4780168e-09, 0.22023861, 0.00080236391)
+
+[node name="Pendant" type="Node3D" parent="Hall"]
+position = Vector3(0.31, 2.45, -6.0500002)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Hall/Pendant" instance=ExtResource("Art54")]
+transform = Transform3D(0.21736617, 0, 0, 0, 0.21736617, 0, 0, 0, 0.21736617, -6.4780168e-09, 0.22023861, 0.00080236391)
+
+[node name="Pendant" type="Node3D" parent="Living"]
+position = Vector3(-4.6999998, 2.45, -4.02)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Living/Pendant" instance=ExtResource("Art54")]
+transform = Transform3D(0.21736617, 0, 0, 0, 0.21736617, 0, 0, 0, 0.21736617, -6.4780168e-09, 0.22023861, 0.00080236391)
+
+[node name="Pendant" type="Node3D" parent="Kitchen"]
+position = Vector3(-4.8400002, 2.45, -10.71)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Kitchen/Pendant" instance=ExtResource("Art54")]
+transform = Transform3D(0.21736617, 0, 0, 0, 0.21736617, 0, 0, 0, 0.21736617, -6.4780168e-09, 0.22023861, 0.00080236391)
+
+[node name="Pendant" type="Node3D" parent="Porch"]
+position = Vector3(-0.56999999, 2.0899999, 0.25)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Porch/Pendant" instance=ExtResource("Art54")]
+transform = Transform3D(0.21736617, 0, 0, 0, 0.21736617, 0, 0, 0, 0.21736617, -6.4780168e-09, 0.22023861, 0.00080236391)
+
+[node name="SecondPlate" type="Node3D" parent="Kitchen/DiningTable"]
+position = Vector3(0.63999999, 0.767, 0.29000003)
+rotation = Vector3(0, -1.2042772, 0)
+
+[node name="Model" parent="Kitchen/DiningTable/SecondPlate" instance=ExtResource("Art50")]
+transform = Transform3D(0.65447989, 0, 0, 0, 0.65447989, 0, 0, 0, 0.65447989, 0, 8.556226e-08, -5.3638805e-07)
+
+[node name="WindowCounter" type="Node3D" parent="Kitchen"]
+position = Vector3(-6.87, 0.43, -11.24)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Model" parent="Kitchen/WindowCounter" instance=ExtResource("Art53")]
+transform = Transform3D(1.1170213, 0, 0, 0, 0.99883848, 0, 0, 0, 0.94801237, 0, -0.42999998, 8.4758907e-08)
+
+[node name="Body" type="StaticBody3D" parent="Kitchen/WindowCounter"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Kitchen/WindowCounter/Body"]
+position = Vector3(0, -2.9802322e-08, -5.5511151e-16)
+shape = SubResource("Box51")
+
+[node name="PantryCounter" type="Node3D" parent="Kitchen"]
+position = Vector3(-6.87, 0.43, -9.49)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Model" parent="Kitchen/PantryCounter" instance=ExtResource("Art53")]
+transform = Transform3D(1.1170213, 0, 0, 0, 0.99883848, 0, 0, 0, 0.94801237, 0, -0.42999998, 8.4758907e-08)
+
+[node name="Body" type="StaticBody3D" parent="Kitchen/PantryCounter"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Kitchen/PantryCounter/Body"]
+position = Vector3(0, -2.9802322e-08, -5.5511151e-16)
+shape = SubResource("Box52")
+
+[node name="NorthCounter" type="Node3D" parent="Kitchen"]
+position = Vector3(-6.28, 0.43, -13.24)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Kitchen/NorthCounter" instance=ExtResource("Art53")]
+transform = Transform3D(1.1170213, 0, 0, 0, 0.99883848, 0, 0, 0, 0.94801237, 0, -0.42999998, 8.4758907e-08)
+
+[node name="Body" type="StaticBody3D" parent="Kitchen/NorthCounter"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Kitchen/NorthCounter/Body"]
+position = Vector3(0, -2.9802322e-08, -5.5511151e-16)
+shape = SubResource("Box53")
+
+[node name="Pendant" type="Node3D" parent="Bathroom"]
+position = Vector3(4.63, 2.45, -11.62)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Bathroom/Pendant" instance=ExtResource("Art54")]
+transform = Transform3D(0.21736617, 0, 0, 0, 0.21736617, 0, 0, 0, 0.21736617, -6.4780168e-09, 0.22023861, 0.00080236391)
+
+[node name="Aim" type="Marker3D" parent="Living/DeliverySofa"]
+position = Vector3(-0.3, 0.49, 0)
+
+[node name="Aim" type="Marker3D" parent="Kitchen/SearchCupboard"]
+position = Vector3(0, 0.11, 0)
+
+[node name="Aim" type="Marker3D" parent="Bedroom/Wardrobe"]
+position = Vector3(0, 1, 0)
+
+[node name="Aim" type="Marker3D" parent="Bedroom/BedsideTable"]
+position = Vector3(0, 0.38, 0)
+
+[node name="Aim" type="Marker3D" parent="Bedroom/Drawers"]
+position = Vector3(0, 0.63, 0)
+
+[node name="Bulb" type="OmniLight3D" parent="Foyer/Pendant" groups=["ground_house_light"]]
+position = Vector3(0, -0.12, 0)
+light_color = Color(1,0.8784,0.6745,1)
+light_energy = 0.76
+omni_range = 3.6
+shadow_enabled = true
+shadow_bias = 0.065
+shadow_normal_bias = 2.0
+
+[node name="Bulb" type="OmniLight3D" parent="Hall/Pendant" groups=["ground_house_light"]]
+position = Vector3(0, -0.12, 0)
+light_color = Color(1,0.8784,0.6745,1)
+light_energy = 0.56
+omni_range = 4.0
+shadow_enabled = true
+shadow_bias = 0.065
+shadow_normal_bias = 2.0
+
+[node name="Bulb" type="OmniLight3D" parent="Living/Pendant" groups=["ground_house_light"]]
+position = Vector3(0, -0.12, 0)
+light_color = Color(1,0.8784,0.6745,1)
+light_energy = 0.75
+omni_range = 4.7
+shadow_enabled = true
+shadow_bias = 0.065
+shadow_normal_bias = 2.0
+
+[node name="Bulb" type="OmniLight3D" parent="Kitchen/Pendant" groups=["ground_house_light"]]
+position = Vector3(0, -0.12, 0)
+light_color = Color(1,0.8784,0.6745,1)
+light_energy = 0.65
+omni_range = 4.3
+shadow_enabled = true
+shadow_bias = 0.065
+shadow_normal_bias = 2.0
+
+[node name="Bulb" type="OmniLight3D" parent="Porch/Pendant" groups=["ground_house_light"]]
+position = Vector3(0, -0.12, 0)
+light_color = Color(1,0.8784,0.6745,1)
+light_energy = 0.62
+omni_range = 3.5
+shadow_enabled = true
+shadow_bias = 0.065
+shadow_normal_bias = 2.0
+
+[node name="Bulb" type="OmniLight3D" parent="Bathroom/Pendant" groups=["ground_house_light"]]
+position = Vector3(0, -0.12, 0)
+light_color = Color(1,0.8784,0.6745,1)
+light_energy = 0.55
+omni_range = 3.7
+shadow_enabled = true
+shadow_bias = 0.065
+shadow_normal_bias = 2.0
+
+[node name="Bulb" type="OmniLight3D" parent="Bedroom/LampTable/BedsideLamp" groups=["ground_house_light"]]
+position = Vector3(0, 0.4, 0)
+light_color = Color(1,0.8784,0.6745,1)
+light_energy = 0.62
+omni_range = 3.5
+shadow_enabled = true
+shadow_bias = 0.065
+shadow_normal_bias = 2.0
+
+[node name="Carton" type="Node3D" parent="Store/Shelves"]
+position = Vector3(-0.1, 0.6613, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Store/Shelves/Carton" instance=ExtResource("Ref_cardboardBoxClosed")]
+transform = Transform3D(1.34, 0, 0, 0, 1.34, 0, 0, 0, 1.34, -0.14237499, -0, 0.14237499)
+
+[node name="Records" type="Node3D" parent="Store/Shelves"]
+position = Vector3(0.1, 1.0897, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Store/Shelves/Records" instance=ExtResource("Ref_books")]
+transform = Transform3D(1.43, 0, 0, 0, 1.43, 0, 0, 0, 1.43, -0.10757003, -0, 0.067567498)
+
+[node name="UpperBox" type="Node3D" parent="Store/Boxes"]
+position = Vector3(0.02, 0.61257997, 0)
+rotation = Vector3(0, -0.10471976, 0)
+
+[node name="Model" parent="Store/Boxes/UpperBox" instance=ExtResource("Ref_cardboardBoxClosed")]
+transform = Transform3D(1.61, 0, 0, 0, 1.61, 0, 0, 0, 1.61, -0.17106249, -0, 0.17106249)
+
+[node name="BathroomDoor" type="Node3D" parent="Hall"]
+position = Vector3(2.19, 0.008, -9.98)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Model" type="Node3D" parent="Hall/BathroomDoor"]
+transform = Transform3D(1.0662377, 0, 0, 0, 1.0384616, 0, 0, 0, 0.93548386, -0.50358815, -0.010384606, -9.0877126e-17)
+
+[node name="Body" type="StaticBody3D" parent="Hall/BathroomDoor"]
+
+[node name="Solid" type="CollisionShape3D" parent="Hall/BathroomDoor/Body"]
+position = Vector3(0, 1.08, 0)
+shape = SubResource("BathroomDoorBounds")
+
+[node name="BedroomDoor" type="Node3D" parent="Hall"]
+position = Vector3(2.245, 0.008, -8.38)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" type="Node3D" parent="Hall/BedroomDoor"]
+transform = Transform3D(1.0662377, 0, 0, 0, 1.0384616, 0, 0, 0, 0.93548386, -0.50358815, -0.010384606, -9.0877126e-17)
+
+[node name="Body" type="StaticBody3D" parent="Hall/BedroomDoor"]
+
+[node name="Solid" type="CollisionShape3D" parent="Hall/BedroomDoor/Body"]
+position = Vector3(0, 1.08, 0)
+shape = SubResource("BedroomDoorBounds")
+
+[node name="StoreDoor" type="Node3D" parent="Hall"]
+position = Vector3(0.19, 0.008, -11.79)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Model" type="Node3D" parent="Hall/StoreDoor"]
+transform = Transform3D(1.0457331, 0, 0, 0, 1.0384616, 0, 0, 0, 0.93548386, -0.49390376, -0.010384606, 0)
+
+[node name="Body" type="StaticBody3D" parent="Hall/StoreDoor"]
+
+[node name="Solid" type="CollisionShape3D" parent="Hall/StoreDoor/Body"]
+position = Vector3(0, 1.08, 0)
+shape = SubResource("StoreDoorBounds")
+
+[node name="CellarDoor" type="Node3D" parent="Hall"]
+position = Vector3(2.26, 0.008, -1.477)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Model" type="Node3D" parent="Hall/CellarDoor"]
+transform = Transform3D(1.2097697, 0, 0, 0, 1.0264423, 0, 0, 0, 0.93548386, -0.57137886, -0.010264414, -9.0877126e-17)
+
+[node name="Body" type="StaticBody3D" parent="Hall/CellarDoor"]
+
+[node name="Solid" type="CollisionShape3D" parent="Hall/CellarDoor/Body"]
+position = Vector3(0, 1.0675, 0)
+shape = SubResource("CellarDoorBounds")
+
+[node name="WindowSeat" type="Node3D" parent="Kitchen"]
+position = Vector3(-5.44, 0, -10.49)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Model" parent="Kitchen/WindowSeat" instance=ExtResource("Ref_chair")]
+transform = Transform3D(1.94, 0, 0, 0, 1.94, 0, 0, 0, 1.94, -0.194, -0, 0.194)
+
+[node name="Body" type="StaticBody3D" parent="Kitchen/WindowSeat"]
+
+[node name="Solid" type="CollisionShape3D" parent="Kitchen/WindowSeat/Body"]
+position = Vector3(0, 0.45589999, 0)
+shape = SubResource("WindowSeatBounds")
+
+[node name="PantrySeat" type="Node3D" parent="Kitchen"]
+position = Vector3(-5.44, 0, -9.71)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Model" parent="Kitchen/PantrySeat" instance=ExtResource("Ref_chair")]
+transform = Transform3D(1.94, 0, 0, 0, 1.94, 0, 0, 0, 1.94, -0.194, -0, 0.194)
+
+[node name="Body" type="StaticBody3D" parent="Kitchen/PantrySeat"]
+
+[node name="Solid" type="CollisionShape3D" parent="Kitchen/PantrySeat/Body"]
+position = Vector3(0, 0.45589999, 0)
+shape = SubResource("PantrySeatBounds")
+
+[node name="Doormat" type="Node3D" parent="Kitchen"]
+position = Vector3(-3.38, 0.002, -13.06)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Kitchen/Doormat" instance=ExtResource("Ref_rugDoormat")]
+transform = Transform3D(2.2594921, 0, 0, 0, 1, 0, 0, 0, 2.3205867, -0.485, -0, 0.275)
+
+[node name="Shower" type="Node3D" parent="Bathroom"]
+position = Vector3(5.2, 0, -12.89)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Bathroom/Shower" instance=ExtResource("Ref_shower")]
+transform = Transform3D(3.328634, 0, 0, 0, 1.9926268, 0, 0, 0, 2.200099, 0.9349998, -0, 0.59599806)
+
+[node name="Body" type="StaticBody3D" parent="Bathroom/Shower"]
+
+[node name="Solid" type="CollisionShape3D" parent="Bathroom/Shower/Body"]
+position = Vector3(0, 1.09, 0)
+shape = SubResource("ShowerBounds")
+
+[node name="Television" type="Node3D" parent="Living/MediaCabinet"]
+position = Vector3(0, 0.62, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Living/MediaCabinet/Television" instance=ExtResource("Ref_televisionVintage")]
+transform = Transform3D(1.6585365, 0, 0, 0, 1.6585365, 0, 0, 0, 1.6585365, -0.34, -0, 0.22390241)
+
+[node name="StaticAudio" type="AudioStreamPlayer3D" parent="Living/MediaCabinet/Television"]
+position = Vector3(0, 0.18, 0.22)
+stream = ExtResource("TVAudio")
+volume_db = -15.0
+unit_size = 1.6
+max_distance = 6.5
+
+[node name="WestTable" type="Node3D" parent="Living"]
+position = Vector3(-6.49, 0, -2.07)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Living/WestTable" instance=ExtResource("Ref_Nightstand")]
+transform = Transform3D(0.57759178, 0, 0, 0, 0.57759178, 0, 0, 0, 0.57759178, -0, -0.002191604, 3.4427153e-08)
+
+[node name="Body" type="StaticBody3D" parent="Living/WestTable"]
+
+[node name="Solid" type="CollisionShape3D" parent="Living/WestTable/Body"]
+position = Vector3(0, 0.2729847, 0)
+shape = SubResource("WestTableBounds")
+
+[node name="WestLamp" type="Node3D" parent="Living"]
+position = Vector3(-6.49, 0.56, -2.07)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Living/WestLamp" instance=ExtResource("Ref_Table_lamp")]
+transform = Transform3D(0.56168056, 0, 0, 0, 0.56168056, 0, 0, 0, 0.56168056, -1.3307811e-06, 3.2444272e-08, 2.5109078e-08)
+
+[node name="EastLamp" type="Node3D" parent="Living"]
+position = Vector3(-2.85, 0.56, -2.06)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Living/EastLamp" instance=ExtResource("Ref_Table_lamp")]
+transform = Transform3D(0.56168056, 0, 0, 0, 0.56168056, 0, 0, 0, 0.56168056, -1.3307811e-06, 3.2444272e-08, 2.5109078e-08)
+
+[node name="NorthLamp" type="Node3D" parent="Bedroom"]
+position = Vector3(5.83, 0.563, -7.84)
+rotation = Vector3(0, 0, 0)
+
+[node name="Model" parent="Bedroom/NorthLamp" instance=ExtResource("Ref_Table_lamp")]
+transform = Transform3D(0.49895482, 0, 0, 0, 0.49895482, 0, 0, 0, 0.49895482, -1.182166e-06, 2.8821054e-08, 2.2305019e-08)
+
+[node name="Cushion0" type="Node3D" parent="Living/DeliverySofa"]
+position = Vector3(-0.11, 0.49, -0.62)
+rotation = Vector3(0, 1.3264502, 0)
+
+[node name="Model" parent="Living/DeliverySofa/Cushion0" instance=ExtResource("Ref_pillow")]
+transform = Transform3D(1.5434782, 0, 0, 0, 1.5434782, 0, 0, 0, 1.5434782, -0.1775, -0, 0.068286245)
+
+[node name="Cushion0" type="Node3D" parent="Living/SideSofa"]
+position = Vector3(-0.62, 0.421, -0.045)
+rotation = Vector3(0, 0.2443461, 0)
+
+[node name="Model" parent="Living/SideSofa/Cushion0" instance=ExtResource("Ref_pillow")]
+transform = Transform3D(1.4434782, 0, 0, 0, 1.4434782, 0, 0, 0, 1.4434782, -0.166, -0, 0.063862066)
+
+[node name="Cushion1" type="Node3D" parent="Living/DeliverySofa"]
+position = Vector3(-0.11, 0.49, 0.62)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Model" parent="Living/DeliverySofa/Cushion1" instance=ExtResource("Ref_pillow")]
+transform = Transform3D(1.5434782, 0, 0, 0, 1.5434782, 0, 0, 0, 1.5434782, -0.1775, -0, 0.068286245)
+
+[node name="Cushion1" type="Node3D" parent="Living/SideSofa"]
+position = Vector3(0.62, 0.421, -0.045)
+rotation = Vector3(0, -0.20943951, 0)
+
+[node name="Model" parent="Living/SideSofa/Cushion1" instance=ExtResource("Ref_pillow")]
+transform = Transform3D(1.4434782, 0, 0, 0, 1.4434782, 0, 0, 0, 1.4434782, -0.166, -0, 0.063862066)
+
+[node name="Boots0" type="Node3D" parent="Foyer"]
+position = Vector3(1.31, 0.002, -0.405)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Model" parent="Foyer/Boots0" instance=ExtResource("Ref_Boots")]
+transform = Transform3D(0.32194529, 0, 0, 0, 0.41895865, 0, 0, 0, 0.44417911, -0, 4.7009571e-08, -0.022008451)
+
+[node name="Boots1" type="Node3D" parent="Foyer"]
+position = Vector3(1.31, 0.002, -0.77)
+rotation = Vector3(0, -1.5009832, 0)
+
+[node name="Model" parent="Foyer/Boots1" instance=ExtResource("Ref_Boots")]
+transform = Transform3D(0.32194529, 0, 0, 0, 0.41895865, 0, 0, 0, 0.44417911, -0, 4.7009571e-08, -0.022008451)
+
+[node name="Boots2" type="Node3D" parent="Foyer"]
+position = Vector3(1.31, 0.002, -1.13)
+rotation = Vector3(0, -1.43117, 0)
+
+[node name="Model" parent="Foyer/Boots2" instance=ExtResource("Ref_Boots")]
+transform = Transform3D(0.32194529, 0, 0, 0, 0.41895865, 0, 0, 0, 0.44417911, -0, 4.7009571e-08, -0.022008451)
+
+[node name="OldKey" type="Node3D" parent="Bedroom/LowCabinet"]
+position = Vector3(0, 0.506, 0)
+rotation = Vector3(0, 0.38397244, 0)
+
+[node name="Model" parent="Bedroom/LowCabinet/OldKey" instance=ExtResource("Ref_Exit_key")]
+transform = Transform3D(0.18825485, 0, 0, 0, 0.14692541, 0, 0, 0, 0.17770947, -0.00010218841, 0.0066545596, -0.007017421)
+
+[editable path="Hall/PaintingFrame/Model"]

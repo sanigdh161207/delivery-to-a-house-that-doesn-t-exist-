@@ -49,9 +49,7 @@ func move(goal: Vector3,label: String) -> bool:
 			break
 		if Vector2(at.x,at.z).distance_to(Vector2(goal.x,goal.z))>.015:
 			game.player.look_at(Vector3(goal.x,at.y,goal.z))
-		var inverted: bool = game.blackout and game.artifacts.is_unsealed(Seal.MASK)
-		Input.action_release("walk_forward" if inverted else "walk_back")
-		Input.action_press("walk_back" if inverted else "walk_forward")
+		Input.action_press("walk_forward")
 		await physics_frame
 	Input.action_release("walk_forward")
 	Input.action_release("walk_back")
@@ -201,6 +199,10 @@ func check_dependencies(scene_path: String) -> bool:
 		var path: String = pending.pop_back()
 		if checked.has(path):
 			continue
+		if !ResourceLoader.exists(path) and (path.begins_with("res://assets/escape/doors/") or path.ends_with("SurvivorHands.glb")):
+			if path == game.KEYPAD_PATH and !require(game.floor_props["Ground"].has_node("ExitKeypad"),"fallback keypad missing"):
+				return false
+			continue
 		if !require(ResourceLoader.exists(path),"missing startup dependency " + path):
 			return false
 		checked[path] = true
@@ -226,9 +228,9 @@ func check_loot_seeds() -> bool:
 	var ticket: Dictionary = Containers.CLUES["ticket"]
 	var playbill: Dictionary = Containers.CLUES["playbill"]
 	var receipt: Dictionary = Containers.CLUES["receipt"]
-	if !require(ticket.digit == "4" and ticket.symbol_name == "Envelope" and ticket.rooms == Containers.BASEMENT_ROOMS
-		and playbill.digit == "2" and playbill.symbol_name == "Crescent" and playbill.rooms == [Containers.Room.DUSTY_STORAGE]
-		and receipt.digit == "7" and receipt.symbol_name == "Eye" and receipt.rooms == [Containers.Room.MASTER_BEDROOM],
+	if !require(ticket.symbol_name == "Envelope" and ticket.rooms == Containers.BASEMENT_ROOMS
+		and playbill.symbol_name == "Crescent" and playbill.rooms == [Containers.Room.DUSTY_STORAGE]
+		and receipt.symbol_name == "Eye" and receipt.rooms == [Containers.Room.MASTER_BEDROOM],
 		"a document has the wrong digit, symbol or eligible room"):
 		return false
 	var rng := RandomNumberGenerator.new()
@@ -381,6 +383,7 @@ func search(id: String, stand: Vector3) -> bool:
 			return false
 	else:
 		if Containers.CLUES.has(item) and !require(!game.containers.read_clues.has(item) and !game.inspection.mark.visible
+			and !game.clue_status.text.contains(Containers.CLUES[item].symbol_name)
 			and game.inspection.get_theme_stylebox("panel") == game.inspection.paper,"opening revealed or failed to show the document"):
 			return false
 		tap(KEY_E)
@@ -389,8 +392,13 @@ func search(id: String, stand: Vector3) -> bool:
 		if Containers.CLUES.has(item):
 			var clue: Dictionary = Containers.CLUES[item]
 			if !require(game.containers.read_clues.has(item) and game.inspection.primary.text == clue.title
-				and game.inspection.mark.visible and game.inspection.mark.text == "%s  %s  /  %s" % [clue.symbol,clue.symbol_name,clue.digit],
+				and game.inspection.mark.visible and game.inspection.mark.text == "%s  %s  /  %s" % [clue.symbol,clue.symbol_name,game.containers.digits[item]],
 				"document missing title, symbol, or digit"):
+				return false
+			var corner_row := "%s  %s" % [clue.symbol_name,game.containers.digits[item]]
+			var displayed: PackedStringArray = game.clue_status.text.split("\n",false)
+			if !require(game.clue_status.visible and corner_row in displayed and displayed.size() == game.containers.read_clues.size(),
+				"corner display omitted or exposed an unread clue"):
 				return false
 		elif Containers.ARTIFACT_ROOMS.has(item):
 			if !require(game.inspection.get_theme_stylebox("panel") == game.inspection.artifact_panel
@@ -582,15 +590,17 @@ func ghost_cues() -> bool:
 	game.behaviour.recovery_left = 6.0
 	game.remaining = 4.0
 	game._set_blackout(true)
-	Input.action_press("walk_back")
-	await wait_frames(9)
-	Input.action_release("walk_back")
-	if !require(game.blackout and game._contact(game.player,game.spirit) and !game.capture_started,
-		"touching the ghost during a quiet blackout caused a capture or failed to exercise contact"):
+	var starting_hearts: int = game.hearts
+	Input.action_press("walk_forward")
+	await wait_frames(26)
+	Input.action_release("walk_forward")
+	if !require(game.blackout and game.player.position.z < game.spirit.position.z-.3
+		and game.hearts == starting_hearts and !game.capture_started,
+		"the ghost blocked or hurt the player during a quiet blackout"):
 		return false
 	game._set_blackout(false)
 	game.remaining = 300.0
-	print("PASS doorway and behind-player glimpses, disappearance on approach, torch interference and nonlethal contact outside hunts")
+	print("PASS doorway and behind-player glimpses, torch interference, and unobstructed movement outside hunts")
 	return true
 
 func stalk_all_floors() -> bool:
@@ -612,10 +622,32 @@ func stalk_all_floors() -> bool:
 	print("PASS indirect physical stalking on the ground floor, basement and attic")
 	return true
 
+func check_wasd(label: String) -> bool:
+	var start: Vector3 = game.player.position
+	var initial_yaw: float = game.player.rotation.y
+	game.player.rotation.y = .33
+	for pair in [[KEY_W,Vector3.FORWARD],[KEY_A,Vector3.LEFT],[KEY_S,Vector3.BACK],[KEY_D,Vector3.RIGHT]]:
+		game.player.position = start
+		game.player.velocity = Vector3.ZERO
+		game.stride_velocity = Vector2.ZERO
+		var direction: Vector3 = game.player.basis * pair[1]
+		key(pair[0],true)
+		await wait_frames(8)
+		key(pair[0],false)
+		var travel: Vector3 = game.player.position-start
+		if !require(travel.dot(direction) > .18,"%s did not move in camera-relative direction %s" % [label,pair[1]]):
+			return false
+	game.player.position = start
+	game.player.rotation.y = initial_yaw
+	game.player.velocity = Vector3.ZERO
+	game.stride_velocity = Vector2.ZERO
+	return true
+
 func mask_and_wine() -> bool:
-	game.player.position = Vector3(3.2,.02,-13.35)
+	game.player.position = Vector3(3.2,.02,-12.78)
 	game.player.rotation.y = 0.0
 	game.spirit.position = Vector3(.3,.02,-5.0)
+	game.behaviour.recovery_left = 20.0
 	game.remaining = 4.0
 	game._set_blackout(true)
 	if !require(!game.sight_active,"Mask revealed the ghost without input"):
@@ -623,21 +655,34 @@ func mask_and_wine() -> bool:
 	tap(KEY_F)
 	if !require(game.sight_active and game.artifacts.mask_seconds_left == 3.0,"F did not start the full Mask reveal"):
 		return false
-	var start_z: float = game.player.position.z
+	var initial_z: float = game.player.position.z
 	Input.action_press("walk_forward")
+	await wait_frames(8)
+	if !require(game.player.position.z < initial_z and initial_z-game.player.position.z < .5,"Wine movement did not ease into forward movement"):
+		Input.action_release("walk_forward")
+		return false
+	var start_z: float = game.player.position.z
 	await wait_frames(6)
 	Input.action_release("walk_forward")
-	if !require(absf(game.player.position.z-start_z-.375)<.001,"Wine speed or blackout movement inversion"):
+	if !require(absf(start_z-game.player.position.z-.375)<.001,"Wine speed or forward input in blackout"):
 		return false
 	var time_left: float = game.artifacts.mask_seconds_left
 	tap(KEY_F)
 	if !require(game.artifacts.mask_seconds_left == time_left,"repeat F restarted the reveal"):
 		return false
-	await wait_frames(173)
+	await wait_frames(162)
+	key(KEY_D,true)
+	await wait_frames(3)
 	if !require(game.sight_active and game.artifacts.mask_seconds_left <= 1.0/60.0 + .000001,"Mask reveal did not last until the final tick"):
+		key(KEY_D,false)
 		return false
+	var before_expiry: float = game.stride_velocity.x
 	await wait_frames(1)
-	if !require(game.blackout and !game.sight_active,"Mask outlasted its three seconds"):
+	key(KEY_D,false)
+	if !require(game.blackout and !game.sight_active and before_expiry > 0.0 and game.stride_velocity.x >= before_expiry,
+		"Mask expiry changed movement direction or lasted longer than three seconds"):
+		return false
+	if !await check_wasd("blackout with Pallid Mask"):
 		return false
 	game._set_blackout(false)
 	game.remaining = 4.0
@@ -648,6 +693,8 @@ func mask_and_wine() -> bool:
 	game._set_blackout(false)
 	tap(KEY_F)
 	if !require(!game.sight_active,"Mask revealed the ghost in light"):
+		return false
+	if !await check_wasd("light return with Pallid Mask"):
 		return false
 
 	game.player.position = Vector3(.30,.02,-3.00)
@@ -666,9 +713,14 @@ func mask_and_wine() -> bool:
 	game._set_blackout(false)
 	start_z = game.spirit.position.z
 	await wait_frames(12)
+	if !require(is_equal_approx(start_z,game.spirit.position.z),"light return did not freeze pursuit"):
+		return false
+	await wait_frames(24)
+	start_z = game.spirit.position.z
+	await wait_frames(12)
 	if !require(absf(start_z-game.spirit.position.z-.164)<.001,"Wine did not raise retreat speed to 0.82 m/s"):
 		return false
-	print("PASS Mask input, 180-tick reveal, blackout-only inversion, and Wine movement speeds")
+	print("PASS Mask input, 180-tick reveal, movement through expiry and light return, and Wine movement speeds")
 	return true
 
 func painting_haunts() -> bool:
@@ -702,7 +754,7 @@ func painting_haunts() -> bool:
 	await wait_frames(1)
 	if !require(is_instance_valid(game.apparition) and game.spirit.position.y < -2.9,"Painting apparition missing or moved the ghost"):
 		return false
-	await wait_frames(55)
+	await wait_frames(ceili(game.haunt_visual_left*60)+2)
 	if !require(!is_instance_valid(game.apparition),"Painting apparition did not clear"):
 		return false
 	game.haunts._cues.assign([Haunts.Cue.SCARE])
@@ -731,14 +783,34 @@ func painting_haunts() -> bool:
 
 func chase_and_exit() -> bool:
 	# Use a room-to-room route with a real blackout and physical ghost motion.
+	game.player.position = Vector3(.31,.02,-7.40)
+	game.spirit.position = Vector3(.31,.02,-9.06)
+	await wait_frames(1)
+	var open_gain: float = game._ghost_step_gain(true)
 	game.player.position = Vector3(-3.73,0.02,-13.78)
 	game.spirit.position = Vector3(.31,.02,-9.06)
 	game.spirit.velocity = Vector3.ZERO
+	if !require(game._ghost_step_gain(true) < open_gain,"walls did not dampen chase footsteps"):
+		return false
 	game.remaining = .035
 	game.behaviour.recovery_left = 0.0
-	await wait_frames(125)
+	var planted_at: Vector3 = game.step_audio.global_position
+	var checked_footfall := false
+	for step in 125:
+		await wait_frames(1)
+		if game.blackout and !checked_footfall and game.step_audio.global_position != planted_at:
+			planted_at = game.step_audio.global_position
+			await wait_frames(3)
+			if !require(game.step_audio.global_position.is_equal_approx(planted_at)
+					and game.spirit.global_position.distance_to(planted_at - Vector3.UP*.08) > .02,
+					"a footfall moved after being planted"):
+				return false
+			checked_footfall = true
+		if game.blackout and game.spirit.position.x < -.65 and game.spirit.position.z < -11.25: break
 	if !require(game.blackout and game.spirit.position.x<-.65 and game.spirit.position.z< -11.25 and !game.capture_started,
 		"ghost did not use the kitchen doorway during blackout"):
+		return false
+	if !require(checked_footfall,"ghost did not produce a footfall along the pursuit route"):
 		return false
 	game.remaining = .015
 	await wait_frames(5)
@@ -746,14 +818,16 @@ func chase_and_exit() -> bool:
 		"ghost did not stop and turn away at light return"):
 		return false
 	game.remaining = 300
-	print("PASS kitchen pursuit and light return")
+	print("PASS kitchen pursuit, wall dampening, fixed footfall position, and light return")
 	return await keypad_escape(Ending.Outcome.COMPLETED)
 
 func keypad_escape(expected_ending: Ending.Outcome) -> bool:
 	if !await move(Vector3(-4.24,0,-13.76),"exit inscription approach") or !await use("exit_inscription"):
 		return false
-	var inscription := "Three things began the end. The order that called you. The play that changed you. The price that brought you here. Return each to its place."
-	var sequence := "First came the call. Then came the vision. Finally, came the price."
+	var inscription := "Three things began the end. The order, the play, and the price. Return each to the place named below."
+	var sequence: String = game.containers.sequence_hint()
+	var code: String = game.containers.exit_code()
+	var wrong := code.left(2) + str((int(code[2])+1)%10)
 	if !require(game.inspection.visible and game.inspection.detail.text == inscription+"\n\n"+sequence,
 		"the exit is missing the exact inscription or sequence hint"):
 		return false
@@ -765,49 +839,46 @@ func keypad_escape(expected_ending: Ending.Outcome) -> bool:
 	if !await use("keypad"):
 		return false
 	var before: float = game.behaviour.aggression
-	tap(KEY_4)
+	tap(KEY_0+int(code[0]))
 	tap(KEY_ENTER)
-	if !require(game.keypad_input == "4" and game.keypad_message == "Enter all three digits" and game.behaviour.aggression == before,
+	if !require(game.keypad_input == code[0] and game.keypad_message == "Enter all three digits" and game.behaviour.aggression == before,
 		"incomplete entry was lost or treated as a wrong code"):
 		return false
 	tap(KEY_ESCAPE)
 	if !require(!game.keypad_open and !game.keypad_panel.visible,"Escape did not close the keypad") or !await use("keypad"):
 		return false
 	game.containers.read_clues.erase("receipt")
-	tap(KEY_4)
+	tap(KEY_0+int(code[0]))
 	tap(KEY_1)
 	tap(KEY_BACKSPACE)
-	tap(KEY_2)
-	tap(KEY_7)
+	tap(KEY_0+int(code[1]))
+	tap(KEY_0+int(code[2]))
 	tap(KEY_8)
-	if !require(game.keypad_input == "427","Backspace or the three-digit limit failed"):
+	if !require(game.keypad_input == code,"Backspace or the three-digit limit failed"):
 		return false
 	tap(KEY_ENTER)
 	if !require(!game.door_open and game.keypad_message == "Find all three clues first" and game.behaviour.wrong_codes == 0,
 		"keypad bypassed the required documents or penalized a correct code"):
 		return false
 	game.containers.read_clues["receipt"] = true
-	tap(KEY_4)
-	tap(KEY_2)
-	tap(KEY_6)
+	for digit in wrong:
+		tap(KEY_0+int(digit))
 	tap(KEY_ENTER)
 	if !require(!game.door_open and game.keypad_open and game.keypad_message == "Code rejected"
 		and game.behaviour.wrong_codes == 1 and game.behaviour.aggression > before,"first wrong code did not reject and escalate"):
 		return false
 	before = game.behaviour.aggression
-	tap(KEY_4)
-	tap(KEY_2)
-	tap(KEY_6)
+	for digit in wrong:
+		tap(KEY_0+int(digit))
 	tap(KEY_ENTER)
 	if !require(game.behaviour.wrong_codes == 2 and game.behaviour.aggression > before,"repeated wrong codes did not escalate"):
 		return false
-	tap(KEY_KP_4)
-	tap(KEY_KP_2)
-	tap(KEY_KP_7)
+	for digit in code:
+		tap(KEY_KP_0+int(digit))
 	tap(KEY_KP_ENTER)
 	await wait_frames(30)
 	if !require(game.door_open and game.door_body.collision_layer==0 and !game.escaped and !game.ending.visible,
-		"valid 427 did not open the exit or triggered the ending at the keypad"):
+		"valid round code did not open the exit or triggered the ending at the keypad"):
 		return false
 	if !await move(Vector3(-2.84,0,-16.59),"step outside the keypad exit"):
 		return false
@@ -860,7 +931,9 @@ func stair_pursuit() -> bool:
 		game.player.velocity = Vector3.ZERO
 		game.remaining = .015
 		game.behaviour.recovery_left = 0.0
-		await wait_frames(150)
+		for step in 150:
+			await wait_frames(1)
+			if game.blackout and game.spirit.position.y*trial[2] > 1.65: break
 		if !require(game.blackout and game.spirit.position.y*trial[2]>1.65 and !game.capture_started,
 			"ghost did not navigate the authored staircase"):
 			return false
@@ -876,7 +949,9 @@ func stair_pursuit() -> bool:
 		game.player.velocity = Vector3.ZERO
 		game.remaining = .015
 		game.behaviour.recovery_left = 0.0
-		await wait_frames(155)
+		for step in 155:
+			await wait_frames(1)
+			if game.blackout and game.spirit.position.y*trial[2] < 1.25: break
 		if !require(game.blackout and game.spirit.position.y*trial[2] < 1.25 and !game.capture_started,
 			"ghost could not return toward ground level on the authored staircase"):
 			return false
@@ -929,8 +1004,9 @@ func blackout_closes_overlays() -> bool:
 		game.remaining = .015
 		game.behaviour.recovery_left = 10.0
 		await wait_frames(3)
-		if !require(game.blackout and !game.keypad_panel.visible and !game.inspection.visible and !game.hint.visible,
-			"an interaction overlay persisted into blackout"):
+		if !require(game.blackout and !game.keypad_panel.visible and !game.inspection.visible and !game.hint.visible
+			and game.clue_status.visible and game.clue_status.text.split("\n",false).size() == 3,
+			"blackout left an interaction overlay open or hid the recorded clues"):
 			return false
 		game.camera.look_at(game.register_points[id])
 		tap(KEY_E)
@@ -967,20 +1043,37 @@ func capture_replay(bathroom: bool, powered: bool, check_opening := false) -> bo
 		and game.safe_lamp.visible == powered and game.bathroom_power_sign.visible == powered,
 		"unexpected protection or feedback in %s (%s)" % [room,power]):
 		return false
-	game.remaining = 4.0
+	game.remaining = 8.0
 	game.behaviour.recovery_left = 0.0
 	game._set_blackout(true)
-	for frame in 210:
+	var hit_frames: Array[int] = []
+	var last_hearts: int = game.hearts
+	for frame in 420:
+		if game.hearts != last_hearts:
+			if !require(game.hearts == last_hearts-1,"one contact removed multiple hearts"):
+				return false
+			if game.hearts > 0 and !require(game.mood.hit_strength() > .8 and game.mood.warp.visible
+				and game.heart_status.modulate.g < .7,"nonfatal damage did not start the impact feedback"):
+				return false
+			hit_frames.append(frame)
+			last_hearts = game.hearts
+		if game.hit_grace_left > .4 and game.hit_grace_left < .6 and !require(is_zero_approx(game.mood.hit_strength())
+			and game.heart_status.modulate.is_equal_approx(Color.WHITE),"impact feedback outlasted the pulse"):
+			return false
 		if game.capture_started:
 			break
 		await physics_frame
-	if !require(game.capture_started and game.scare_view != null and game.spirit.position.distance_to(game.player.position)<.56
+	if !require(hit_frames.size() == 3 and hit_frames[1]-hit_frames[0] >= 74 and hit_frames[2]-hit_frames[1] >= 74,
+		"three contact hits were not separated by the grace period"):
+		return false
+	if !require(game.capture_started and game.scare_view != null and is_zero_approx(game.mood.hit_strength())
+		and !game.clue_status.visible and game.spirit.position.distance_to(game.player.position)<.56
 		and game.spirit.position.x > 1.75 and game._in_bathroom(game.spirit.position) == bathroom,
 		"ghost did not cross the correct doorway and capture in the %s (%s)" % [room,power]):
 		return false
 	var scare_rig := game.scare_view.find_child("Wretch",true,false) as Node3D
 	if !require(is_instance_valid(scare_rig) and scare_rig.scene_file_path == game.spirit.rig.scene_file_path
-		and scare_rig.get_node("AnimationPlayer").current_animation == &"Lunge","capture did not frame the replacement model"):
+		and game.spirit.animation_player(scare_rig).current_animation == &"Lunge","capture did not frame the replacement model"):
 		return false
 	await wait_frames(72)
 	if !require(game.ended and game.hint.text == "R   Restart","capture did not end on black with restart"):
@@ -989,7 +1082,8 @@ func capture_replay(bathroom: bool, powered: bool, check_opening := false) -> bo
 	await scene_changed
 	game = current_scene
 	await wait_frames(4)
-	if !require(!game.delivered and game.artifacts.seals_broken == 0 and !game.artifacts.painting_carried
+	if !require(game.hearts == 3 and !game.clue_status.visible and game.clue_status.text.is_empty()
+		and !game.delivered and game.artifacts.seals_broken == 0 and !game.artifacts.painting_carried
 		and !game.artifacts.painting_mounted and game.front_leaf.visible and !game.safe_lamp.visible
 		and !game.bathroom_power_sign.visible and game.bathroom_ward.collision_layer == 0,"restart retained a previous run"):
 		return false
@@ -1089,6 +1183,14 @@ func run() -> void:
 		return
 	if !check_dependencies(scene_path) or !check_loot_seeds() or !check_seal_matrix() or !check_horror_progression() or !require(hall_wall_closed(),"central hallway wall has an opening"):
 		return
+	game._set_blackout(true)
+	if !await check_wasd("blackout without Pallid Mask"):
+		return
+	print("PASS camera-relative WASD in blackout before unsealing the Mask")
+	reload_current_scene()
+	await scene_changed
+	game = current_scene
+	await wait_frames(4)
 	if !await main_playthrough() or !await ghost_cues() or !await stalk_all_floors() or !await mask_and_wine() or !await painting_haunts():
 		return
 	if !await stair_pursuit() or !await powered_bathroom_pursuit() or !await blackout_closes_overlays() or !await chase_and_exit():

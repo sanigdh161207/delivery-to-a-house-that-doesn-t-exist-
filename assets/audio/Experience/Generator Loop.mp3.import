@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://tgwhrgttarhc"
+path="res://.godot/imported/Generator Loop.mp3-5a71fb38d13d3f044cff7d00b892e518.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/Experience/Generator Loop.mp3"
+dest_files=["res://.godot/imported/Generator Loop.mp3-5a71fb38d13d3f044cff7d00b892e518.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

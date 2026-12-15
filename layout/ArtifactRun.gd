@@ -5,6 +5,7 @@ enum Seal { GENERATOR, MASK, WINE }
 const MASK_SECONDS := 3.0
 
 var seals_broken := 0
+var wine_active := false
 var painting_carried := false
 var painting_mounted := false
 var mask_seconds_left := 0.0
@@ -34,16 +35,25 @@ func mount_painting() -> bool:
 	painting_mounted = true
 	return true
 
+func drink_wine() -> bool:
+	if wine_active or !is_unsealed(Seal.WINE):
+		return false
+	wine_active = true
+	return true
+
 func player_speed_factor() -> float:
-	return 1.25 if is_unsealed(Seal.WINE) else 1.0
+	return 1.25 if wine_active else 1.0
 
 func ghost_speed_bonus() -> float:
-	return 0.5 if is_unsealed(Seal.WINE) else 0.0
+	return 0.5 if wine_active else 0.0
+
+func control_direction() -> float:
+	return -1.0 if mask_seconds_left > 0.0 else 1.0
 
 func activate_mask(blackout_left: float, cycle: int) -> bool:
-	if !mask_ready(cycle) or blackout_left <= .05:
+	if !mask_ready(cycle) or blackout_left < MASK_SECONDS:
 		return false
-	mask_seconds_left = minf(MASK_SECONDS,blackout_left)
+	mask_seconds_left = MASK_SECONDS
 	_last_mask_cycle = cycle
 	return true
 

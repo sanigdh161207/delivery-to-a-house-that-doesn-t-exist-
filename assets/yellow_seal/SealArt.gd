@@ -38,6 +38,16 @@ static func for_item(item: String) -> SpriteFrames:
 static func place(prop: Node3D, item: String, origin: Vector3, pixel_size: float,
 		billboard: BaseMaterial3D.BillboardMode) -> AnimatedSprite3D:
 	prop.get_node("Model").hide()
+	return _sprite(prop,item,origin,pixel_size,billboard)
+
+static func affix(prop: Node3D, artifact: AnimatedSprite3D) -> AnimatedSprite3D:
+	var seal := _sprite(prop,"seal",artifact.position+Vector3(.025,-.03,.048),
+		artifact.pixel_size*.76,artifact.billboard)
+	seal.name = "ArtifactSeal"
+	return seal
+
+static func _sprite(prop: Node3D, item: String, origin: Vector3, pixel_size: float,
+		billboard: BaseMaterial3D.BillboardMode) -> AnimatedSprite3D:
 	var sprite := AnimatedSprite3D.new()
 	sprite.name = "ArtifactSprite"
 	sprite.sprite_frames = for_item(item)

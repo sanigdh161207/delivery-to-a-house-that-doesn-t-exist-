@@ -6,15 +6,31 @@ const SURFACES := ["wood_boards","wood_stairs","concrete","rubble","tile"]
 var surface := "wood_boards"
 var _bank := {}
 var _previous := -1
+var _walk_index := -1
+var _walk_takes: Array[AudioStream] = [
+	preload("res://assets/audio/Courier/courier_01.wav"),
+	preload("res://assets/audio/Courier/courier_02.wav"),
+	preload("res://assets/audio/Courier/courier_03.wav"),
+	preload("res://assets/audio/Courier/courier_04.wav"),
+	preload("res://assets/audio/Courier/courier_05.wav"),
+]
+
+
+func attack_offset(sample: AudioStream) -> float:
+	# These two recordings have a soft lead-in before the sole lands.
+	if sample == _walk_takes[1]:
+		return .038
+	if sample == _walk_takes[3]:
+		return .066
+	return 0.0
 
 
 func load_samples() -> void:
 	for floor_name in SURFACES:
-		for pace in ["walk","run"]:
-			var takes: Array[AudioStream] = []
-			for index in range(1,5):
-				takes.append(load(ROOT+"foot_%s_%s_%02d.wav" % [floor_name,pace,index]))
-			_bank[Vector2i(SURFACES.find(floor_name),int(pace=="run"))] = takes
+		var takes: Array[AudioStream] = []
+		for index in range(1,5):
+			takes.append(load(ROOT+"foot_%s_run_%02d.wav" % [floor_name,index]))
+		_bank[floor_name] = takes
 
 
 func next_step(body: CharacterBody3D, running: bool) -> AudioStream:
@@ -23,6 +39,9 @@ func next_step(body: CharacterBody3D, running: bool) -> AudioStream:
 	var hit := body.get_world_3d().direct_space_state.intersect_ray(floor_ray)
 	if !hit.is_empty():
 		surface = hit.collider.get_meta("footstep_surface","wood_boards")
-	var takes: Array[AudioStream] = _bank[Vector2i(SURFACES.find(surface),int(running))]
+	if !running:
+		_walk_index = (_walk_index+randi_range(1,_walk_takes.size()-1))%_walk_takes.size()
+		return _walk_takes[_walk_index]
+	var takes: Array[AudioStream] = _bank.get(surface,_bank["wood_boards"])
 	_previous = (_previous+randi_range(1,takes.size()-1))%takes.size()
 	return takes[_previous]

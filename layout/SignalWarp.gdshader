@@ -4,7 +4,7 @@ render_mode unshaded;
 uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_nearest;
 uniform float intensity = 0.0;
 uniform float phase = 0.0;
-uniform float motion = 0.0;
+uniform vec2 motion = vec2(0.0);
 uniform float injury = 0.0;
 
 void fragment() {
@@ -21,8 +21,13 @@ void fragment() {
 		COLOR.rgb = mix(COLOR.rgb,blur,injury);
 		COLOR.rgb = mix(COLOR.rgb,vec3(dot(COLOR.rgb,vec3(.3,.59,.11))),injury*.72);
 	}
-	if (motion > 0.0) {
-		vec2 offset = vec2(SCREEN_PIXEL_SIZE.x * 1.5, SCREEN_PIXEL_SIZE.y);
-		COLOR.rgb = mix(COLOR.rgb, (texture(screen_texture, uv-offset).rgb + texture(screen_texture, uv+offset).rgb)*0.5, motion);
+	float blur_amount = clamp(length(motion)*.125,0.0,.32);
+	if (blur_amount > .008) {
+		vec2 offset = SCREEN_PIXEL_SIZE*motion;
+		vec3 taps = (texture(screen_texture,uv-offset).rgb + texture(screen_texture,uv+offset).rgb)*.5;
+		if (injury > 0.0) {
+			taps = mix(taps,vec3(dot(taps,vec3(.3,.59,.11))),injury*.72);
+		}
+		COLOR.rgb = mix(COLOR.rgb,taps,blur_amount);
 	}
 }

@@ -13,6 +13,7 @@ extends Node3D
 @export var generator_panel: AudioStream
 @export var torch_warning: AudioStream
 @export var capture_scream: AudioStream
+@export var apparition_sting: AudioStream
 @export var basement_drip: AudioStream
 @export var courier_breath: Array[AudioStream] = []
 @export var torch_flicker: AudioStream
@@ -29,6 +30,8 @@ extends Node3D
 @export var ending_cancelled: AudioStream
 @export var ending_completed: AudioStream
 
+var _caught := AudioStreamPlayer.new()
+var _apparition := AudioStreamPlayer3D.new()
 var _prop := AudioStreamPlayer3D.new()
 var _hum := AudioStreamPlayer3D.new()
 var _close := AudioStreamPlayer.new()
@@ -37,6 +40,12 @@ var _detail := AudioStreamPlayer.new()
 var _duck: Tween
 
 func _ready() -> void:
+	add_child(_apparition)
+	_apparition.stream = apparition_sting
+	_apparition.unit_size = 3.8
+	_apparition.max_distance = 12.0
+	add_child(_caught)
+	_caught.stream = capture_scream
 	add_child(_prop)
 	_prop.unit_size = 1.7
 	_prop.max_distance = 10.0
@@ -60,7 +69,26 @@ func spatial(sample: AudioStream, origin: Vector3, gain := -7.0) -> void:
 	_prop.global_position = origin
 	_prop.stream = sample
 	_prop.volume_db = gain
-	_prop.play()
+	# Start just before the impact in the supplied disappearing-door recording.
+	_prop.play(.128 if sample == disappearing_door else 0.0)
+
+func glimpse(origin: Vector3, gain: float) -> void:
+	if apparition_sting == null:
+		return
+	_apparition.global_position = origin
+	_apparition.volume_db = gain
+	_apparition.play()
+
+func caught(fatal: bool) -> void:
+	if capture_scream == null:
+		return
+	_apparition.stop()
+	_caught.stop()
+	_caught.volume_db = -39.0 if fatal else -44.0
+	_caught.play()
+
+func scare_playing() -> bool:
+	return _caught.playing or _apparition.playing
 
 func nearby(sample: AudioStream, gain := -9.0) -> void:
 	if sample == null:
@@ -103,6 +131,8 @@ func duck_power(seconds: float) -> void:
 	_duck.tween_property(_hum,"volume_db",-20.0,.52)
 
 func stop() -> void:
+	_caught.stop()
+	_apparition.stop()
 	if is_instance_valid(_duck):
 		_duck.kill()
 	_prop.stop()

@@ -3,7 +3,6 @@ extends SceneTree
 const Opening = preload("res://layout/DeliveryOpening.gd")
 const Containers = preload("res://interaction/ContainerManager.gd")
 const ArtifactRun = preload("res://layout/ArtifactRun.gd")
-const Haunts = preload("res://layout/PaintingHaunts.gd")
 const Behaviour = preload("res://layout/GhostBehaviour.gd")
 const Ending = preload("res://layout/DeliveryEnding.gd")
 const Seal = ArtifactRun.Seal
@@ -259,8 +258,12 @@ func check_loot_seeds() -> bool:
 					"artifact placed outside an allowed or registered container"):
 					return false
 				artifact_rooms[[item,slot.room]] = true
+		var one_battery_per_floor: bool = counts.get("battery",0) == Containers.BATTERY_SLOTS.size()
+		for choices in Containers.BATTERY_SLOTS:
+			one_battery_per_floor = one_battery_per_floor and choices.filter(func(key):
+				return game.containers.slots[key].item == "battery").size() == 1
 		if !require(clue_slots.size() == 3 and empty > 0 and counts.get("mask") == 1 and counts.get("wine") == 1
-			and counts.get("painting") == 1 and counts.get("battery") == 3 and counts.get("note") == 1,
+			and counts.get("painting") == 1 and counts.get("note") == 1 and one_battery_per_floor,
 			"invalid loot distribution in seed %d" % trial_seed):
 			return false
 	for id in game.containers.slots:
@@ -362,7 +365,7 @@ func check_horror_progression() -> bool:
 			return false
 		previous = cue
 		cues[cue] = true
-	if !require(cues.has_all([Behaviour.Cue.DOORWAY,Behaviour.Cue.GLIMPSE,Behaviour.Cue.BEHIND,Behaviour.Cue.FLICKER]),
+	if !require(cues.has_all([Behaviour.Cue.FOOTSTEPS,Behaviour.Cue.NOISE,Behaviour.Cue.FLICKER]),
 		"high aggression did not vary stalking cues"):
 		return false
 	print("PASS observation, stalking, vulnerability-gated hunting, and aggression-dependent recovery")
@@ -550,27 +553,13 @@ func ghost_cues() -> bool:
 	game.spirit.position = Vector3(.82,-3.03,-20.2)
 	await wait_frames(1)
 	var doorway_anchors: Array[Vector3] = game._glimpse_doorways()
-	game._present_ghost_cue(Behaviour.Cue.DOORWAY)
+	game._try_scare(game.ScarePacing.Cue.PEEK)
 	if !require(is_instance_valid(game.apparition) and game.apparition.position in doorway_anchors
 		and game.apparition.position.distance_to(game.player.position) > 3.7,"observation silhouette missed the visible doorway"):
 		return false
 	game.player.position = Vector3(.63,.02,-7.91)
 	await wait_frames(2)
 	if !require(!is_instance_valid(game.apparition) and game.spirit.position.y < -2.9,"approached silhouette lingered or teleported the ghost"):
-		return false
-	game.player.position = Vector3(.05,.02,-7.20)
-	game.player.rotation = Vector3.ZERO
-	game.camera.rotation = Vector3.ZERO
-	await wait_frames(1)
-	game._present_ghost_cue(Behaviour.Cue.BEHIND)
-	if !require(is_instance_valid(game.apparition) and game.apparition.position.z > game.player.position.z
-		and !game.camera.is_position_in_frustum(game.apparition.position+Vector3.UP*1.2),"stalking apparition did not start behind the player"):
-		return false
-	game.camera.look_at(game.apparition.position+Vector3.UP*1.2)
-	if !require(game.camera.is_position_in_frustum(game.apparition.position+Vector3.UP*1.2),"turning around did not expose the apparition"):
-		return false
-	await wait_frames(83)
-	if !require(!is_instance_valid(game.apparition),"stalking apparition did not expire"):
 		return false
 	game._present_ghost_cue(Behaviour.Cue.FLICKER)
 	if !require(game.mood.warp.visible,"torch interference did not activate screen distortion"):
@@ -727,7 +716,7 @@ func painting_haunts() -> bool:
 	var before: float = game.behaviour.aggression
 	game.behaviour._cue_left = 300.0
 	game.player.position = Vector3(.65,.02,-10.63)
-	if !require(!game.painting_frame.visible and game.haunts.tick(10.0) == Haunts.Cue.NONE,"carrying the Painting triggered a haunt"):
+	if !require(!game.painting_frame.visible and !game.haunts.tick(10.0,game.hearts),"carrying the Painting triggered a haunt"):
 		return false
 	if !await use("mount") or !require(game.painting_frame.visible and game.artifacts.painting_mounted
 		and !game.artifacts.painting_carried and game.artifacts.seals_broken == 3 and game.behaviour.aggression > before
@@ -749,36 +738,14 @@ func painting_haunts() -> bool:
 		return false
 	game.remaining = 300.0
 	await wait_frames(100)
-	game.haunts._cues.assign([Haunts.Cue.APPARITION])
+	game.scare_pacing.remaining = 30.0
 	game.haunts._remaining = .001
 	await wait_frames(1)
-	if !require(is_instance_valid(game.apparition) and game.spirit.position.y < -2.9,"Painting apparition missing or moved the ghost"):
-		return false
-	await wait_frames(ceili(game.haunt_visual_left*60)+2)
-	if !require(!is_instance_valid(game.apparition),"Painting apparition did not clear"):
-		return false
-	game.haunts._cues.assign([Haunts.Cue.SCARE])
-	game.haunts._scare_left = 0.0
-	game.haunts._remaining = .001
-	await wait_frames(1)
-	if !require(game.haunting_scare and !game.capture_started,"Painting scare missing or triggered real capture"):
-		return false
-	await wait_frames(19)
-	if !require(!game.haunting_scare,"Painting scare did not clear"):
-		return false
-	var cues := {}
-	var last_scare := 0
-	for elapsed in range(1,241):
-		var cue: Haunts.Cue = game.haunts.tick(1.0)
-		cues[cue] = true
-		if cue == Haunts.Cue.SCARE:
-			if !require(elapsed-last_scare >= Haunts.SCARE_SPACING,"Painting scares fired too close together"):
-				return false
-			last_scare = elapsed
-	if !require(cues.has_all([Haunts.Cue.NOISE,Haunts.Cue.APPARITION,Haunts.Cue.SCARE]),"Painting did not schedule all three haunt cues"):
+	if !require(!is_instance_valid(game.apparition) and game.spirit.position.y < -2.9,
+			"Painting audio spawned an unplanned apparition or moved the ghost"):
 		return false
 	game.haunts._remaining = 300.0
-	print("PASS Painting mount, silence and distortion, shorter light cycle, and spaced scares")
+	print("PASS Painting mount, silence and distortion, shorter light cycle, and separate ambient audio")
 	return true
 
 func chase_and_exit() -> bool:

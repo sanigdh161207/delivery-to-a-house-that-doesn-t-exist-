@@ -1,6 +1,7 @@
 shader_type spatial;
 
 uniform bool powered = true;
+uniform bool tuned = false;
 varying vec2 glass_position;
 
 void vertex() {
@@ -16,6 +17,8 @@ void fragment() {
 	float snow = noise(pixel+floor(TIME*13.0));
 	float line = step(.16,fract(pixel.y*.34));
 	ALBEDO = vec3(.045,.053,.061);
-	EMISSION = float(powered) * vec3(.49,.61,.70)*(snow*.17+.035)*mix(.40,1.0,line);
+	vec3 static_light = vec3(.59,.68,.72)*(snow*.52+.095)*mix(.53,1.0,line);
+	float glass = 1.0 - step(.295,glass_position.x);
+	EMISSION = glass * float(powered) * (tuned ? vec3(.062,.040,.019) : static_light);
 	ROUGHNESS = .80;
 }

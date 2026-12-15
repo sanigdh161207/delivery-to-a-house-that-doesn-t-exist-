@@ -1,7 +1,5 @@
 [gd_scene format=3]
 
-[ext_resource type="ShaderMaterial" path="res://assets/environment/01 Basement/Sacred Portrait.tres" id="SacredPortrait"]
-
 [ext_resource type="PackedScene" path="res://assets/environment/05 Gameplay/Battery.glb" id="Ref_Battery"]
 
 [ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/bookcaseClosedDoors.glb" id="Ref_attic_cupboard"]
@@ -19,8 +17,6 @@
 [ext_resource type="PackedScene" path="res://assets/environment/03 First floor - Storage/Brass Telescope.glb" id="Ref_Brass_Telescope"]
 
 [ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/books.glb" id="Ref_books"]
-
-[ext_resource type="PackedScene" path="res://assets/environment/01 Basement/Family photo frame - replace insert.glb" id="Ref_Family_photo_frame___replace_insert"]
 
 [ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/desk.glb" id="Ref_desk"]
 
@@ -44,6 +40,8 @@
 [ext_resource type="Texture2D" path="res://assets/environment/visual_reset/HouseVisual_vinyl.jpg" id="Tex_Vinyl"]
 [ext_resource type="Texture2D" path="res://assets/environment/07 Surface textures/Peeling wood.png" id="Tex_Trim"]
 [ext_resource type="Texture2D" path="res://assets/environment/visual_reset/HouseVisual_plaster.jpg" id="Tex_Plaster"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/cabinetBedDrawer.glb" id="Ref_working_drawer"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_Oak"]
 albedo_color = Color(0.88, 0.85, 0.81, 1)
@@ -1317,16 +1315,6 @@ shape = SubResource("ObservatoryDeskBounds")
 [node name="Aim" type="Marker3D" parent="Furnishings/ObservatoryDesk"]
 position = Vector3(0,0.4977,0)
 
-[node name="SacredPainting" type="Node3D" parent="Furnishings"]
-position = Vector3(4.07, 3.84, -6.69)
-rotation = Vector3(0, 3.1415927, 0)
-
-[node name="Model" parent="Furnishings/SacredPainting" instance=ExtResource("Ref_Family_photo_frame___replace_insert")]
-transform = Transform3D(1.2323133, 0, 0, 0, 1.0088061, 0, 0, 0, 0.97517465, -0.0049292449, 0.27099738, -0.044382597)
-
-[node name="Node" parent="Furnishings/SacredPainting/Model" index="0"]
-surface_material_override/1 = ExtResource("SacredPortrait")
-
 [node name="ObservatoryDeskBooks" type="Node3D" parent="Furnishings"]
 position = Vector3(4.59, 3.84, -6.65)
 rotation = Vector3(0, 0.15707963, 0)
@@ -1479,8 +1467,8 @@ shape = SubResource("WorkshopChairBounds")
 position = Vector3(2.06, 3.05, -1.89)
 rotation = Vector3(0, 0, 0)
 
-[node name="Model" parent="Furnishings/DustyDrawers" instance=ExtResource("Ref_Storage_drawers")]
-transform = Transform3D(0.34432376, 0, 0, 0, 0.4945539, 0, 0, 0, 0.4788658, 1.8349256e-15, 7.4749315e-08, 4.7848305e-16)
+[node name="Model" parent="Furnishings/DustyDrawers" instance=ExtResource("Ref_working_drawer")]
+transform = Transform3D(5.375940, 0, 0, 0, 2.963526, 0, 0, 0, 2.976744, -0.661241, 0, 0.290233)
 
 [node name="Body" type="StaticBody3D" parent="Furnishings/DustyDrawers"]
 
@@ -1707,5 +1695,3 @@ transform = Transform3D(0.24477096, 0, 0, 0, 0.24080553, 0, 0, 0, 0.24477088, -0
 [editable path="DustyLintel/Model"]
 
 [editable path="StairToeGuard/Model"]
-
-[editable path="Furnishings/SacredPainting/Model"]

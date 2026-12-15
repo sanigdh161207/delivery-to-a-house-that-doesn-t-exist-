@@ -84,7 +84,7 @@ func hit_strength() -> float:
 	var fraction := _hit_left/HIT_FADE_SECONDS
 	return fraction*fraction
 
-func tick(delta: float, motion: float, tension: float) -> void:
+func tick(delta: float, motion: Vector2, tension: float) -> void:
 	_vignette_darkness = move_toward(_vignette_darkness,1.0 if _was_dark else 0.0,delta*4.0)
 	_vignette_material.set_shader_parameter("darkness",_vignette_darkness)
 	_vignette_material.set_shader_parameter("tension",tension)
@@ -92,11 +92,11 @@ func tick(delta: float, motion: float, tension: float) -> void:
 	_hit_left = maxf(0.0,_hit_left-delta)
 	_vignette_material.set_shader_parameter("hit_strength",hit_strength())
 	_warp_left = maxf(0.0,_warp_left-delta)
-	warp.visible = vision_injury > 0.0 or (!reduced_effects and (_warp_left > 0.0 or motion > 0.0))
+	warp.visible = vision_injury > 0.0 or (!reduced_effects and (_warp_left > 0.0 or motion.length_squared() > .007))
 	if !warp.visible:
 		return
 	_warp_material.set_shader_parameter("injury",vision_injury)
-	_warp_material.set_shader_parameter("motion",0.0 if reduced_effects else motion)
+	_warp_material.set_shader_parameter("motion",Vector2.ZERO if reduced_effects else motion)
 	_warp_material.set_shader_parameter("intensity",0.0 if reduced_effects else _warp_intensity*_warp_left/_warp_duration)
 	_warp_material.set_shader_parameter("phase",_warp_duration-_warp_left)
 

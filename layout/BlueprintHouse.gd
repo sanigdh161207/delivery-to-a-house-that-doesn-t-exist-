@@ -4,8 +4,6 @@ const GROUND = preload("res://layout/Ground.tscn")
 const BASEMENT = preload("res://layout/Basement.tscn")
 const ATTIC = preload("res://layout/Attic.tscn")
 const STAIRS = preload("res://layout/StairCore.tscn")
-@export_group("Stalking")
-@export_range(18,120) var face_cooldown := 42.0
 var stalker := preload("res://layout/Stalker.gd").new()
 const HouseVisual = preload("res://assets/environment/HouseVisualReset.gd")
 const BOTTLES_PATH = "res://assets/escape/kitchen/psx_prop_bottles_01.fbx"
@@ -16,6 +14,7 @@ const ContainerManager = preload("res://interaction/ContainerManager.gd")
 const ContainerInspection = preload("res://interaction/ContainerInspection.gd")
 const ArtifactRun = preload("res://layout/ArtifactRun.gd")
 const PaintingHaunts = preload("res://layout/PaintingHaunts.gd")
+const ScarePacing = preload("res://layout/ScarePacing.gd")
 const GhostBehaviour = preload("res://layout/GhostBehaviour.gd")
 const DeliveryEnding = preload("res://layout/DeliveryEnding.gd")
 const HouseAudio = preload("res://layout/HouseAudio.gd")
@@ -23,18 +22,29 @@ const HouseMood = preload("res://layout/HouseMood.gd")
 const PlayerView = preload("res://layout/PlayerView.gd")
 const TorchStatus = preload("res://interaction/TorchStatus.gd")
 const RunPause = preload("res://layout/RunPause.gd")
-const SealArt = preload("res://assets/yellow_seal/SealArt.gd")
+const ArtifactVisual = preload("res://assets/yellow_seal/ArtifactVisual.gd")
 const Footsteps = preload("res://assets/yellow_seal/Footsteps.gd")
 const HingedDoor = preload("res://interaction/HingedDoor.gd")
+const HandsView = preload("res://layout/HandsView.gd")
+const InventoryHUD = preload("res://interaction/InventoryHUD.gd")
 const ContainerMotion = preload("res://interaction/ContainerMotion.gd")
 const KEY_PROP = preload("res://assets/environment/05 Gameplay/Exit key.glb")
+const PAPER_PROP = preload("res://assets/escape/kitchen/psx_prop_newspapers_01.fbx")
 const BATTERY_PROP = preload("res://assets/environment/05 Gameplay/Battery.glb")
 const HOOK = preload("res://assets/environment/Kenney Furniture Kit/coatRack.glb")
 const STATIC = preload("res://layout/TVStatic.gdshader")
 const Room = ContainerManager.Room
 const Seal = ArtifactRun.Seal
 const CODE_LENGTH := 3
+const TV_CHANNEL := "60"
+const PEEK_BLACKOUTS := 2
 const MAX_HEARTS := 3
+const WALK_SPEED := 2.18
+const SPRINT_SPEED := 3.45
+const STRAFE_SPEED_FACTOR := .90
+const REVERSE_SPEED_FACTOR := .78
+const MOVE_ACCELERATION := 10.5
+const BRAKE_ACCELERATION := 21.0
 const HIT_GRACE := 1.25
 const EXIT_INSCRIPTION := "Three things began the end. The order, the play, and the price. Return each to the place named below."
 const STOREY := 3.05
@@ -50,7 +60,6 @@ const TORCH_ENERGY := 4.05
 const TORCH_WARNING_SECONDS := 1.0
 const SPILL_ENERGY := .57
 const AMBER := Color("eed08f")
-const PAINTING_LIGHT_PENALTY := 1.25
 const BOTTOM := -3.05
 const GLIMPSE_HEADERS := {
 	"Ground": ["HallLeftHeader0","HallLeftHeader1","HallRightHeader0","HallRightHeader1"],
@@ -76,6 +85,9 @@ var finish := HouseVisual.new()
 var stair_root: Node3D
 var exit_center: Vector3
 var house_lights: Array[OmniLight3D] = []
+var hall_lamp: OmniLight3D
+var hall_full_energy := 0.0
+var delivery_gates: Array[StaticBody3D] = []
 var infill: Node3D
 var front_leaf: Node3D
 var infill_body: StaticBody3D
@@ -87,6 +99,11 @@ var delivered: bool:
 	get: return opening.phase != DeliveryOpening.Phase.BEFORE_DELIVERY
 var tv_audio: AudioStreamPlayer3D
 var tv_screen_material: ShaderMaterial
+var tv_digit_label := Label3D.new()
+var tv_tuning := false
+var tv_return_left := 0.0
+var blackout_peek_delay := 0.0
+var blackout_peek_shown := false
 var opening_audio := AudioStreamPlayer.new()
 var distant_entity_audio := AudioStreamPlayer3D.new()
 var has_torch := false
@@ -98,23 +115,26 @@ var light_return_glimpse := 0.0
 var flicker_left := 0.0
 var painting_silence := 0.0
 var haunts := PaintingHaunts.new()
+var scare_pacing := ScarePacing.new()
 var painting_frame: Node3D
-var mounted_art: AnimatedSprite3D
-var generator_art: AnimatedSprite3D
-var attic_art: AnimatedSprite3D
+var mounted_art: ArtifactVisual
+var generator_art: ArtifactVisual
+var seal_warning: Label
+var generator_online := false
+var aimed_cabinet_part: Node3D
+var cellar_painting_art: ArtifactVisual
 var haunt_audio := AudioStreamPlayer3D.new()
 var apparition: Node3D
 var apparition_near_limit := 0.0
+var apparition_cue_left := 0.0
 var silhouette := StandardMaterial3D.new()
 var haunt_visual_left := 0.0
-var haunting_scare := false
-var spare_count := 0
 var clue_text := ""
 var clue_time := 0.0
 var register_points: Dictionary = {}
 var containers := ContainerManager.new()
 var reading_area := CenterContainer.new()
-var hands_rest := Vector3.ZERO
+var hands_view := HandsView.new()
 var inspection := ContainerInspection.new()
 var ending := DeliveryEnding.new()
 var mood := HouseMood.new()
@@ -123,9 +143,11 @@ var player_step_audio := AudioStreamPlayer.new()
 var second_step_audio := AudioStreamPlayer.new()
 var footsteps := Footsteps.new()
 var _alternate_step := false
+var _alternate_ghost_step := false
+var second_ghost_step := AudioStreamPlayer3D.new()
 var _breath_delay := 0.0
 var _drip_delay := 5.0
-var ghost_stride_left := STALK_STEP_LENGTH * .5
+var ghost_stride_left := .06
 var stride_velocity := Vector2.ZERO
 var player_sprinting := false
 var torch_status := TorchStatus.new()
@@ -133,13 +155,23 @@ var hearts := MAX_HEARTS
 var hit_grace_left := 0.0
 var heart_status := Label.new()
 var crosshair := ColorRect.new()
-var carry_status := Label.new()
+var inventory := InventoryHUD.new()
 var hinges := {}
 var moving_containers := {}
-var held_item := ""
+var container_props := {}
+var found_props := {}
+var open_slots := {}
+var item_slots: Array[String] = ["",""]
+var equipped_slot := 0
+var held_item: String:
+	get: return item_slots[equipped_slot]
+const DROP_TARGET_SIZE := Vector3(.26,.25,.26)
+const DROP_TARGET_HEIGHT := .18
 var dropped_items := {}
 var drop_count := 0
 var basement_unlocked := false
+var basement_key_slot := ""
+var delivery_note_read := false
 var inscription_read := false
 var exit_unlocked := false
 var fuses_installed := 0
@@ -195,7 +227,6 @@ func _ready() -> void:
 	reading_area.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	reading_area.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	reading_area.add_child(inspection)
-	inspection.closed.connect(_close_container)
 	hud.add_child(ending)
 	_setup_house_lights()
 	add_child(mood)
@@ -215,16 +246,18 @@ func _ready() -> void:
 	clue_status.hide()
 	hud.add_child(clue_status)
 	_setup_hud_polish()
-	if audio_cues.entity_footsteps:
-		step_audio.stream = audio_cues.entity_footsteps
+	hands_view.install(self)
 	step_audio.reparent(self)
+	for voice in [step_audio,second_ghost_step]:
+		voice.unit_size = 1.75
+		voice.max_distance = 12.0
+	add_child(second_ghost_step)
 	stalker.install(self)
 	add_child(player_step_audio)
 	add_child(second_step_audio)
 	footsteps.load_samples()
 	audio_cues.start_room()
-	if DisplayServer.get_name() != "headless":
-		tv_audio.play()
+	_set_tv_power(true)
 	add_child(opening_audio)
 	add_child(distant_entity_audio)
 	distant_entity_audio.unit_size = 4.5
@@ -276,7 +309,13 @@ func _build_house() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
 	containers.populate(rng,_marked_loot(rng))
+	for slot in ["hall_cupboard","kitchen_cupboard","attic_cupboard"]:
+		if containers.slots[slot].item == "basement_key":
+			basement_key_slot = slot
+			break
+	containers.place_tv_note(rng,moving_containers.keys().filter(_has_container_door))
 	containers.roll_code(rng)
+	_prepare_contents()
 	exit_center = ground.get_node("ExitThreshold").position
 	_place_thresholds()
 
@@ -290,32 +329,40 @@ func _marked_loot(rng: RandomNumberGenerator) -> Dictionary:
 		key_cupboard: "basement_key",
 		"store_boxes": "fuse_a",
 		"attic_trunk": "fuse_b",
-		"playbill_desk": "playbill",
 		"artifact_cellar": "mask",
-		"artifact_attic": "painting",
+		"artifact_case": "painting",
 		"painting_clue": "painting_note",
-		"observatory_trunk" if wine_in_attic else "artifact_case": "wine",
-		"battery_cellar": "battery",
-		"battery_attic": "battery",
+		"observatory_trunk" if wine_in_attic else "supply_1": "wine",
 	}
 
 func _furnish_ground() -> void:
 	var ground: Node3D = floor_props.Ground
-	var couch := ground.get_node("Living/DeliverySofa") as Node3D
-	pizza = couch.get_node("DeliveredPizza")
-	_register_solid("couch", couch)
-	torch_prop = ground.get_node("Foyer/TorchTable/YellowTorch")
-	_prop_target("torch",torch_prop,torch_prop.global_position + Vector3.UP*.04,Vector3(.31,.14,.24))
+	var table := ground.get_node("Foyer/PizzaTable") as Node3D
+	pizza = table.get_node("DeliveredPizza")
+	_register_solid("pizza_table",table)
+	register_points["pizza_table"] = pizza.global_position
+	_filter(table.get_node("Model"),BOARDS)
+	_filter(ground.get_node("Porch/NoteTable/Model"),BOARDS)
+	var note := ground.get_node("Porch/NoteTable/DeliveryNote") as Node3D
+	_prop_target("delivery_note",note,note.global_position+Vector3.UP*.035,Vector3(.31,.11,.28))
+	_filter(ground.get_node("Hall/TorchTable/Model"),BOARDS)
+	torch_prop = ground.get_node("Hall/TorchTable/YellowTorch")
+	_prop_target("torch",torch_prop,torch_prop.global_position+Vector3.UP*.04,Vector3(.31,.14,.24))
 	torch_glow = OmniLight3D.new()
 	torch_prop.add_child(torch_glow)
 	torch_glow.position = Vector3.UP*.17
 	torch_glow.light_color = Color("ffd167")
-	torch_glow.light_energy = .9
-	torch_glow.omni_range = 1.75
+	torch_glow.light_energy = 1.12
+	torch_glow.omni_range = 2.9
 	torch_glow.hide()
 
-	_bind_container("Ground","Kitchen/SearchCupboard","kitchen_cupboard","Kitchen cupboard",Room.KITCHEN)
-	_bind_container("Ground","Hall/LinenShelf","hall_cupboard","Hall cupboard",Room.OTHER)
+	_bind_container("Ground","Kitchen/NorthCounter","kitchen_north_cabinet","North kitchen cabinet",Room.KITCHEN)
+	_bind_container("Ground","Kitchen/WindowCounter","kitchen_window_cabinet","Window cabinet",Room.KITCHEN)
+	_bind_container("Ground","Kitchen/PantryCounter","kitchen_pantry_cabinet","Pantry cabinet",Room.KITCHEN)
+	_bind_container("Ground","Bedroom/LowCabinet","bedroom_low_cabinet","Bedroom low cabinet",Room.MASTER_BEDROOM)
+	_bind_container("Ground","Living/MediaCabinet","media_cabinet","TV cabinet",Room.OTHER)
+	_bind_container("Ground","Kitchen/SearchCupboard","kitchen_cupboard","Kitchen base cupboard",Room.KITCHEN)
+	_bind_container("Ground","Hall/LinenShelf","hall_cupboard","Hall linen cupboard",Room.OTHER)
 	_bind_container("Ground","Store/Boxes","store_boxes","Storage boxes",Room.OTHER)
 	_bind_container("Ground","Store/Shelves","store_shelves","Storage shelves",Room.OTHER)
 	_bind_container("Ground","Bedroom/Wardrobe","bedroom_wardrobe","Wardrobe",Room.MASTER_BEDROOM)
@@ -324,11 +371,12 @@ func _furnish_ground() -> void:
 	var cabinet := ground.get_node("Bathroom/MedicineCabinet") as Node3D
 	_prop_target("cabinet",cabinet,cabinet.global_position + Vector3.UP*.20,Vector3(.46,.41,.17))
 	containers.register("cabinet","Medicine cabinet",Room.OTHER)
+	container_props["cabinet"] = cabinet
 	_add_container_motion("cabinet",cabinet)
 
 	painting_frame = ground.get_node("Hall/PaintingFrame")
-	mounted_art = SealArt.place(painting_frame,"painting",Vector3(0,.31,.065),.0068,
-		BaseMaterial3D.BILLBOARD_DISABLED)
+	painting_frame.get_node("Model").hide()
+	mounted_art = _artifact_visual(painting_frame,"painting",Vector3(0,.32,.105),.64)
 	var mount := Node3D.new()
 	mount.name = "PaintingMount"
 	ground.add_child(mount)
@@ -337,15 +385,75 @@ func _furnish_ground() -> void:
 	var hook := _fit(HOOK,"PaintingHook",mount.global_position+Vector3(-.018,.56,0),
 		Vector3(.14,.075,.055),null,-PI/2)
 	hook.reparent(mount)
-	var tv := ground.get_node("Living/MediaCabinet/Television")
-	var screen := tv.get_node("Model").find_children("*","MeshInstance3D",true,false)[0] as MeshInstance3D
-	tv_screen_material = ShaderMaterial.new()
-	tv_screen_material.shader = STATIC
-	screen.set_surface_override_material(0,tv_screen_material)
-	tv_audio = tv.get_node("StaticAudio")
+	_bind_tv(ground.get_node("Living/MediaCabinet/Television"))
 	for fixture in art.find_children("Bulb","OmniLight3D",true,false):
 		if fixture.is_in_group("ground_house_light"):
 			house_lights.append(fixture)
+	hall_lamp = ground.get_node("Hall/Pendant/Bulb")
+	hall_full_energy = hall_lamp.light_energy
+	# Limit the opening to the foyer, the south hall and the living room.
+	for gate in [
+		[Vector3(0,1.14,-7.24),Vector3(3.32,2.29,.13)],
+		[Vector3(-4.525,1.14,-7.55),Vector3(2.27,2.29,.16)],
+	]:
+		var gate_body := _box_body(floor_roots.Ground,gate[0],gate[1])
+		gate_body.set_meta("delivery_gate",true)
+		delivery_gates.append(gate_body)
+
+func _bind_tv(tv: Node3D) -> void:
+	var screen := tv.get_node("Model").find_children("*","MeshInstance3D",true,false)[0] as MeshInstance3D
+	tv_screen_material = ShaderMaterial.new()
+	tv_screen_material.shader = STATIC
+	for index in screen.mesh.get_surface_count():
+		var material := screen.mesh.surface_get_material(index)
+		if material and material.resource_name == "metal":
+			screen.set_surface_override_material(index,tv_screen_material)
+			break
+	tv_audio = tv.get_node("StaticAudio")
+	screen.add_child(tv_digit_label)
+	tv_digit_label.position = Vector3(.149,.128,.016)
+	tv_digit_label.pixel_size = .00108
+	tv_digit_label.font_size = 30
+	tv_digit_label.modulate = Color("ffdc87")
+	tv_digit_label.outline_size = 5
+	tv_digit_label.shaded = false
+	tv_digit_label.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	tv_digit_label.hide()
+	_prop_target("television",tv,screen.to_global(Vector3(.17,.13,.035)),Vector3(.095,.39,.56))
+
+func _set_tv_power(powered: bool) -> void:
+	tv_screen_material.set_shader_parameter("powered",powered)
+	tv_digit_label.visible = powered and containers.tv_digit_seen
+	if powered:
+		if DisplayServer.get_name() != "headless" and !tv_audio.playing:
+			tv_audio.play()
+	else:
+		tv_audio.stop()
+
+func _open_numeric_panel(for_tv: bool) -> void:
+	tv_tuning = for_tv
+	keypad_input = ""
+	keypad_message = ""
+	keypad_open = true
+	keypad_panel.show()
+	_draw_keypad()
+
+func _submit_tv() -> void:
+	if keypad_input != TV_CHANNEL:
+		keypad_message = "No signal"
+		keypad_input = ""
+		audio_cues.nearby(audio_cues.keypad_rejected,-21.0)
+		_draw_keypad()
+		return
+	containers.tv_digit_seen = true
+	tv_digit_label.text = "FIRST DIGIT\n"+containers.exit_code().left(1)
+	tv_screen_material.set_shader_parameter("tuned",true)
+	tv_digit_label.show()
+	tv_audio.volume_db = -25.0
+	_refresh_clue_status()
+	_hide_keypad()
+	_feedback("First digit → "+containers.exit_code().left(1))
+	audio_cues.nearby(audio_cues.keypad_unlocked,-19.0)
 
 func _register_solid(key: String, prop: Node3D) -> void:
 	focus.register(key,prop,prop.get_node("Body"))
@@ -353,26 +461,33 @@ func _register_solid(key: String, prop: Node3D) -> void:
 	if aim:
 		register_points[key] = aim.global_position
 	else:
-		var bounds := prop.get_node("Body/Bounds") as CollisionShape3D
+		var bounds := prop.get_node_or_null("Body/Bounds") as CollisionShape3D
+		if bounds == null:
+			bounds = prop.get_node("Body/Solid") as CollisionShape3D
 		register_points[key] = bounds.global_position
 
 func _bind_container(floor_name: String, path: String, key: String, title: String, room: Room) -> void:
 	var prop := floor_props[floor_name].get_node(path) as Node3D
 	_register_solid(key,prop)
 	containers.register(key,title,room)
-	_add_container_motion(key,prop)
+	container_props[key] = prop
+	if key not in ["artifact_case"]:
+		_add_container_motion(key,prop)
 
 func _add_container_motion(key: String, prop: Node3D) -> void:
 	var motion := ContainerMotion.new()
 	prop.add_child(motion)
 	motion.install(prop)
+	motion.bind_parts(key)
+	if motion.can_open():
+		# Moving leaves are the only outlines for a cabinet with separate doors.
+		var body := prop.get_node_or_null("Body") as StaticBody3D
+		if body:
+			focus.register(key,motion.closed_model,body)
 	moving_containers[key] = motion
 
-func _close_container(key: String) -> void:
-	if moving_containers.has(key):
-		moving_containers[key].set_open(false)
-
 func _furnish_basement() -> void:
+	_bind_container("Basement","SouthDrawers","cellar_drawers","Workshop drawers",Room.BASEMENT_UTILITY)
 	_bind_container("Basement","FuseBox","fuse","Fuse-box cabinet",Room.BASEMENT_UTILITY)
 	_bind_container("Basement","ServiceBench","cellar_files","Workshop desk",Room.BASEMENT_UTILITY)
 	_bind_container("Basement","MaskChest","artifact_cellar","Sealed chest",Room.BASEMENT_STORAGE)
@@ -380,12 +495,22 @@ func _furnish_basement() -> void:
 	_bind_container("Basement","BatteryCrate0","cellar_boxes","Cardboard boxes",Room.BASEMENT_STORAGE)
 	_bind_container("Basement","BatteryLocker","battery_cellar","Battery locker",Room.BASEMENT_STORAGE)
 	_bind_container("Basement","SupplyLocker","supply_locker","Supply locker",Room.BASEMENT_STORAGE)
-	_bind_container("Basement","ArtifactCase","artifact_case","Display case",Room.BASEMENT_STORAGE)
+	_bind_container("Basement","ArtifactCase","artifact_case","Painting case",Room.BASEMENT_STORAGE)
+	var painting := floor_props.Basement.get_node("ArtifactCase/SacredPainting") as Node3D
+	painting.get_node("Model").hide()
+	cellar_painting_art = _artifact_visual(painting,"painting",Vector3.UP*.25,.50,PI)
 	for index in 4:
 		_bind_container("Basement","SupplyChest%d" % index,"supply_%d" % index,"Supply chest",Room.BASEMENT_STORAGE)
 	var generator := floor_props.Basement.get_node("Generator") as Node3D
+	generator.get_node("Model").hide()
+	generator_art = _artifact_visual(generator,"generator",Vector3.UP*.39,.78)
+	generator_art.affix_seal()
+	var solid := generator.get_node("Body/Solid") as CollisionShape3D
+	var bounds := BoxShape3D.new()
+	bounds.size = generator_art.display_size
+	solid.shape = bounds
+	solid.position = generator_art.position
 	_register_solid("generator",generator)
-	generator_art = SealArt.place(generator,"generator",Vector3.UP*.54,.0105,BaseMaterial3D.BILLBOARD_FIXED_Y)
 	generator_audio.stream = generator_start_sample
 	generator_audio.volume_db = -14.0
 	generator_audio.unit_size = 2.0
@@ -395,21 +520,20 @@ func _furnish_basement() -> void:
 	generator_audio.finished.connect(func(): audio_cues.power_at(generator_audio.global_position))
 
 func _furnish_attic() -> void:
-	attic_art = SealArt.place(floor_props.Attic.get_node("SacredPainting"),"painting",
-		Vector3.UP*.30,.0061,BaseMaterial3D.BILLBOARD_FIXED_Y)
 	_bind_container("Attic","RafterChest","rafter_trunk","Storage trunk",Room.ATTIC)
 	_bind_container("Attic","SmallTrunk","attic_trunk","Small trunk",Room.ATTIC)
 	_bind_container("Attic","CrateStack","attic_crates","Stacked crates",Room.ATTIC)
 	_bind_container("Attic","PlaybillDesk","playbill_desk","Paper on the landing",Room.ATTIC)
 	_bind_container("Attic","DustyCrates","dusty_boxes","Wooden crates",Room.DUSTY_STORAGE)
 	_bind_container("Attic","DustyChest","dusty_trunk","Dusty storage trunk",Room.DUSTY_STORAGE)
-	_bind_container("Attic","DustyShelf","attic_cupboard","Attic cupboard",Room.DUSTY_STORAGE)
+	_bind_container("Attic","DustyShelf","attic_cupboard","Attic dusty storage cupboard",Room.DUSTY_STORAGE)
+	_bind_container("Attic","ObservatorySideboard","observatory_cabinet","Observatory sideboard",Room.ATTIC)
 	_bind_container("Attic","WorkshopDesk","dusty_desk","Writing desk",Room.DUSTY_STORAGE)
 	_bind_container("Attic","DustyDrawers","dusty_drawers","Storage drawers",Room.DUSTY_STORAGE)
 	_bind_container("Attic","SecretArtifact","observatory_trunk","Observatory trunk",Room.ATTIC)
 	_bind_container("Attic","ObservatoryDesk","artifact_attic","Observatory desk",Room.ATTIC)
 	_bind_container("Attic","PaintingClue","painting_clue","Paper on the side table",Room.ATTIC)
-	_bind_container("Attic","AtticBattery","battery_attic","Battery slot",Room.DUSTY_STORAGE)
+	floor_props.Attic.get_node("SpareCell").hide()
 
 func _imported(floor_name: String, path: String, title: String, center: Vector3, size: Vector3) -> Node3D:
 	if !ResourceLoader.exists(path):
@@ -462,13 +586,13 @@ func _place_thresholds() -> void:
 	if keypad:
 		_prop_target("keypad",keypad,keypad_at+Vector3.FORWARD*(-.06),Vector3(.25,.28,.2))
 	var entry_body := _box_body(front_leaf,Vector3(.48,1.04,0),Vector3(.96,2.08,.10))
-	_add_hinge("front_door",front_leaf,entry_body,front_leaf.global_position,.96,true,0,PI/2)
+	_add_hinge("front_door",front_leaf,entry_body,front_leaf.global_position,.96,false,0,PI/2)
 	var exit_hinge := _add_hinge("exit",door,door_body,door.global_position,.96,false,0,-PI*.5)
 	register_points["exit"] = exit_hinge.aim_point()
 	_interior_door(ground,"CellarDoor","basement_door",Vector3(1.65,.008,-1.410),1.18,false,PI/2,0)
-	_interior_door(ground,"BathroomDoor","bathroom_door",Vector3(1.65,.008,-9.965),1.02,true,PI/2,0)
-	_interior_door(ground,"BedroomDoor","bedroom_door",Vector3(1.65,.008,-8.39),.99,true,-PI/2,0)
-	_interior_door(ground,"StoreDoor","store_door",Vector3(.167,.008,-11.20),.99,true,0,PI/2)
+	_interior_door(ground,"BathroomDoor","bathroom_door",Vector3(1.65,.008,-9.965),1.02,false,PI/2,0)
+	_interior_door(ground,"BedroomDoor","bedroom_door",Vector3(1.65,.008,-8.39),.99,false,-PI/2,0)
+	_interior_door(ground,"StoreDoor","store_door",Vector3(.167,.008,-11.20),.99,false,0,PI/2)
 	_place_exit_inscription(ground)
 
 func _add_hinge(key: String, leaf: Node3D, body: StaticBody3D, at: Vector3, width: float, opened: bool,
@@ -517,7 +641,7 @@ func _toggle_door(key: String) -> void:
 func _try_basement_door() -> void:
 	if !basement_unlocked:
 		if held_item != "basement_key":
-			_feedback("Locked. Find the cellar key in a cupboard.")
+			_feedback("Locked. Look in the "+containers.slots[basement_key_slot].title.to_lower()+".")
 			return
 		_set_held("")
 		basement_unlocked = true
@@ -532,6 +656,11 @@ func _place_exit_inscription(ground: Node3D) -> void:
 	_prop_target("exit_inscription",plate,plate.global_position,Vector3(.96,.72,.035))
 	var notice := _fit(CALENDAR,"ExitNotice",plate.global_position,Vector3(.48,.42,.035))
 	notice.reparent(plate)
+
+func _setup_hands() -> void:
+	hands = Node3D.new()
+	hands.name = "CourierHands"
+	camera.add_child(hands)
 
 func _setup_house_lights() -> void:
 	torch_lamp.position = to_local(torch_prop.global_position)+Vector3(.30,.77,0)
@@ -569,9 +698,7 @@ func _setup_house_lights() -> void:
 	low_light.shadow_enabled = false
 	low_light.light_energy = .43
 	low_light.omni_range = 4.15
-	hands.scale *= .88
-	hands.position += Vector3(.018,-.125,-.155)
-	hands_rest = hands.position
+	beam.position.x = .23
 
 func _setup_hud_polish() -> void:
 	hud.add_child(crosshair)
@@ -585,10 +712,7 @@ func _setup_hud_polish() -> void:
 	crosshair.offset_top = -1
 	crosshair.offset_right = 1
 	crosshair.offset_bottom = 1
-	hud.add_child(carry_status)
-	carry_status.position = Vector2(18,322)
-	carry_status.add_theme_font_size_override("font_size",12)
-	carry_status.add_theme_color_override("font_color",AMBER)
+	hud.add_child(inventory)
 	var fill := StyleBoxFlat.new()
 	fill.bg_color = Color("c69b55")
 	var track := StyleBoxFlat.new()
@@ -600,7 +724,7 @@ func _setup_hud_polish() -> void:
 	objective.add_theme_font_size_override("font_size",13)
 	objective.add_theme_color_override("font_color",AMBER)
 	hint.add_theme_font_size_override("font_size",14)
-	hint.position.y = 315
+	hint.position.y = 282
 
 func _setup_keypad() -> void:
 	keypad_panel.position = Vector2(171,118)
@@ -636,14 +760,17 @@ func _input(event: InputEvent) -> void:
 			if event.keycode == KEY_ESCAPE:
 				inspection.close()
 			elif event.is_action_pressed("interact"):
-				_inspect_contents()
+				inspection.close()
 		return
 	if keypad_open and event is InputEventKey and event.pressed and !event.echo:
 		if event.keycode == KEY_ESCAPE or event.is_action_pressed("interact"):
 			_hide_keypad()
 			return
 		if event.keycode == KEY_ENTER or event.keycode == KEY_KP_ENTER:
-			_submit_keypad()
+			if tv_tuning:
+				_submit_tv()
+			else:
+				_submit_keypad()
 			return
 		if event.keycode == KEY_BACKSPACE:
 			keypad_message = ""
@@ -656,7 +783,7 @@ func _input(event: InputEvent) -> void:
 			digit = event.keycode-KEY_0
 		elif event.keycode >= KEY_KP_0 and event.keycode <= KEY_KP_9:
 			digit = event.keycode-KEY_KP_0
-		if digit >= 0 and keypad_input.length()<CODE_LENGTH:
+		if digit >= 0 and keypad_input.length() < (2 if tv_tuning else CODE_LENGTH):
 			keypad_message = ""
 			keypad_input += str(digit)
 			audio_cues.nearby(audio_cues.keypad_click)
@@ -668,19 +795,23 @@ func _input(event: InputEvent) -> void:
 			pause_menu.open()
 			return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and !capture_started and !ended:
-		player.rotate_y(-event.relative.x*.003*look_speed)
-		camera.rotation.x = clampf(camera.rotation.x-event.relative.y*.003*look_speed,-1.38,1.38)
+		var look_delta: Vector2 = event.relative * (.003*look_speed*artifacts.control_direction())
+		player.rotate_y(-look_delta.x)
+		camera.rotation.x = clampf(camera.rotation.x-look_delta.y,-1.38,1.38)
 		return
-	if event.is_action_pressed("use_mask") and !capture_started and !ended:
-		if blackout and artifacts.activate_mask(_dark_time_left(),cycle):
-			_mask_outline()
-			mood.distort(.32,.72)
-			audio_cues.nearby(audio_cues.artifact_activation)
-		elif !blackout and artifacts.is_unsealed(Seal.MASK):
-			_feedback("The Mask responds in darkness.")
+	if event is InputEventKey and event.pressed and !event.echo and !capture_started and !ended:
+		if event.keycode in [KEY_1,KEY_2]:
+			_select_slot(event.keycode-KEY_1)
+			return
+	if event.is_action_pressed("recharge_torch") and !event.is_echo() and !capture_started and !ended:
+		_recharge_torch()
 		return
-	if event.is_action_pressed("interact"):
-		_interact(_interaction_target())
+	if event.is_action_pressed("use_equipped") and !event.is_echo() and !capture_started and !ended:
+		_use_equipped()
+		return
+	if event.is_action_pressed("interact") and !event.is_echo():
+		var target := _interaction_target()
+		_interact(target,aimed_cabinet_part)
 		return
 	super._input(event)
 
@@ -693,7 +824,7 @@ func _submit_keypad() -> void:
 		keypad_input = ""
 		audio_cues.nearby(audio_cues.keypad_rejected)
 	elif !containers.has_all_clues():
-		keypad_message = "Find all three clues first"
+		keypad_message = "Find the documents and tune the TV"
 		keypad_input = ""
 	else:
 		_hide_keypad()
@@ -703,12 +834,14 @@ func _submit_keypad() -> void:
 	_draw_keypad()
 
 func _draw_keypad() -> void:
-	keypad_title.text = "Door keypad" if keypad_message.is_empty() else keypad_message
+	var title := "TV channel" if tv_tuning else "Door keypad"
+	keypad_title.text = title if keypad_message.is_empty() else keypad_message
 	keypad_title.modulate = Color("e4bd81") if !keypad_message.is_empty() else Color.WHITE
-	keypad_value.text = "   ".join((keypad_input + "·".repeat(CODE_LENGTH-keypad_input.length())).split(""))
+	keypad_value.text = "   ".join((keypad_input + "·".repeat((2 if tv_tuning else CODE_LENGTH)-keypad_input.length())).split(""))
 
 func _hide_keypad() -> void:
 	keypad_open = false
+	tv_tuning = false
 	keypad_panel.hide()
 
 func _open_exit() -> void:
@@ -727,34 +860,41 @@ func _feedback(message: String) -> void:
 	clue_time = 3.7
 	hint.modulate = AMBER
 
-func _interact(key: String) -> void:
+func _interact(key: String, cabinet_part: Node3D = null) -> void:
+	if !delivered and key not in ["pizza_table","front_door","delivery_note"]:
+		return
 	if dropped_items.has(key):
 		_take_drop(key)
 		return
+	if key.begins_with("loot:"):
+		_collect_found(key.trim_prefix("loot:"))
+		return
 	if containers.slots.has(key):
-		if containers.slots[key].resolved:
-			return
-		if moving_containers.has(key):
-			moving_containers[key].set_open(true)
-		focus.select("")
-		audio_cues.spatial(audio_cues.container_open,to_global(register_points[key]))
-		reading_area.anchor_top = .57
-		inspection.inspect(key,containers.slots[key],containers.digits.get(containers.slots[key].item,""))
+		_toggle_container(key,cabinet_part)
 		return
 	match key:
-		"couch":
+		"delivery_note":
+			delivery_note_read = true
+			inspection.read_document("Delivery note","Leave the pizza on the table beside the hallway couch.")
+			audio_cues.detail(audio_cues.paper_rustle,-18.0)
+		"pizza_table":
 			if !opening.begin():
 				return
 			pizza.show()
+			for gate in delivery_gates:
+				gate.collision_layer = 0
+			for slot in found_props:
+				if !_has_container_door(slot):
+					_show_contents(slot,true)
 			front_leaf.hide()
 			var front: HingedDoor = hinges["front_door"]
 			front.body.collision_layer = 0
 			infill.show()
 			infill_body.collision_layer = 1
-			_feedback("The door vanished. Take the yellow torch.")
+			_feedback("The door vanished. Check the table on the right in the hallway.")
 			audio_cues.cut_power()
-			tv_audio.stop()
-			tv_screen_material.set_shader_parameter("powered",false)
+			_set_tv_power(false)
+			tv_return_left = 1.65
 			audio_cues.detail(audio_cues.pizza_set_down,-15.0)
 			audio_cues.spatial(audio_cues.disappearing_door,front_leaf.global_position+Vector3.UP)
 			_play_opening_cue(house_power_cut_sample,-14.0)
@@ -768,26 +908,31 @@ func _interact(key: String) -> void:
 			_consume(key)
 			torch_prop.hide()
 			torch_glow.hide()
+			clue_time = 0.0
 			audio_cues.nearby(audio_cues.torch_return,-12.0)
 			_update_light()
 		"generator":
-			if !_install_fuse():
-				return
-			if !_unseal_artifact(Seal.GENERATOR):
-				return
-			_consume(key)
-			audio_cues.spatial(audio_cues.generator_panel,generator_art.global_position)
-			audio_cues.detail(audio_cues.seal_touch,-17.0)
-			generator_art.play(&"touch")
-			_power_bathroom()
-			_feedback("Generator online. The bathroom is protected.")
+			if held_item in ["fuse_a","fuse_b"]:
+				_feedback("Q   Fit fuse")
+			elif fuses_installed < 2:
+				_feedback("Look for fuses in the hall storeroom and the small attic trunk.")
+			else:
+				_use_generator()
 		"mount":
-			if held_item == "painting" and artifacts.mount_painting():
-				_set_held("")
-				_mount_painting()
+			_feedback("Q   Hang painting")
 		"basement_door":
-			_try_basement_door()
-		"front_door","bathroom_door","bedroom_door","store_door":
+			if basement_unlocked:
+				_toggle_door(key)
+			elif held_item == "basement_key":
+				_feedback("Q   Use cellar key")
+			else:
+				_try_basement_door()
+		"front_door":
+			if delivery_note_read:
+				_toggle_door(key)
+			else:
+				_feedback("Read the note on the porch table.")
+		"bathroom_door","bedroom_door","store_door":
 			_toggle_door(key)
 		"exit":
 			if exit_unlocked:
@@ -805,114 +950,362 @@ func _interact(key: String) -> void:
 				if opening.phase != DeliveryOpening.Phase.COMPLETE:
 					_feedback("The keypad is dead.")
 					return
-				keypad_input = ""
-				keypad_message = ""
-				keypad_open = true
-				keypad_panel.show()
-				_draw_keypad()
+				_open_numeric_panel(false)
+		"television":
+			if delivered and !blackout and tv_return_left <= 0.0:
+				_open_numeric_panel(true)
 
-func _inspect_contents() -> void:
-	var key := inspection.active_id
-	if key.is_empty():
-		inspection.close()
+func _prepare_contents() -> void:
+	for key in containers.slots:
+		var item: String = containers.slots[key].item
+		if item.is_empty():
+			continue
+		var prop: Node3D = container_props[key]
+		var visual: Node3D
+		var center: Vector3
+		match key:
+			"artifact_case":
+				visual = cellar_painting_art.get_parent()
+				center = cellar_painting_art.global_position
+			_:
+				visual = _make_item_visual(prop,item,false)
+				var bounds := prop.get_node_or_null("Body/Bounds") as CollisionShape3D
+				if bounds == null:
+					bounds = prop.get_node_or_null("Body/Solid") as CollisionShape3D
+				var shape := bounds.shape as BoxShape3D if bounds else null
+				if shape == null:
+					center = register_points[key]+Vector3.UP*.14
+				elif _has_container_door(key) and moving_containers[key].open_model == null:
+					var height := shape.size.y*.5
+					if shape.size.y < .9:
+						height = shape.size.y*.84
+					center = bounds.global_position + Vector3.UP*(height-shape.size.y*.5)
+					center += prop.global_basis.z*(shape.size.z*.5+.10)
+				else:
+					center = bounds.global_position+Vector3.UP*(shape.size.y*.5+.055)
+				visual.global_position = center
+		var target: String = "loot:"+key
+		var size := Vector3(.20,.16,.19)
+		if key == "artifact_case":
+			size = Vector3(.58,.60,.25)
+		_prop_target(target,visual,center,size)
+		found_props[key] = visual
+		_show_contents(key,false)
+
+func _has_container_door(key: String) -> bool:
+	return moving_containers.has(key) and moving_containers[key].can_open()
+
+func _show_contents(key: String, visible: bool) -> void:
+	if !found_props.has(key):
 		return
-	var item := containers.resolve(key)
-	if item.is_empty():
-		inspection.close()
+	found_props[key].visible = visible
+	targets["loot:"+key].collision_layer = 2 if visible else 0
+
+func _toggle_container(key: String, part: Node3D = null) -> void:
+	if !_has_container_door(key):
 		return
-	if ContainerManager.CLUES.has(item):
-		_refresh_clue_status()
-	if ContainerManager.CLUES.has(item) or item in ["note","painting_note"]:
+	var motion: Node = moving_containers[key]
+	if part:
+		motion.set_part_open(part,!motion.is_open(part))
+	else:
+		motion.set_open(!open_slots.has(key))
+	var opened: bool = motion.is_open(null)
+	if opened:
+		open_slots[key] = true
+	else:
+		open_slots.erase(key)
+	_show_contents(key,opened and !containers.slots[key].resolved)
+	focus.select("")
+	audio_cues.spatial(audio_cues.container_open,register_points[key],-15.0)
+
+func _collect_found(key: String) -> void:
+	if !found_props.has(key) or !found_props[key].visible:
+		return
+	var slot: Dictionary = containers.slots[key]
+	var item: String = slot.item
+	if item.is_empty() or slot.resolved:
+		return
+	var document := ContainerManager.is_document(item)
+	if !document and !_pick_up(item,"loot:"+key):
+		return
+	containers.resolve(key)
+	_show_contents(key,false)
+	focus.select("")
+	if document:
+		if ContainerManager.CLUES.has(item):
+			_refresh_clue_status()
 		audio_cues.detail(audio_cues.paper_rustle,-18.0)
-	match item:
-		"mask":
-			_unseal_artifact(Seal.MASK)
-			audio_cues.detail(audio_cues.mask_lift,-12.0)
-		"painting":
-			_pick_up(item)
-			floor_props.Attic.get_node("SacredPainting").hide()
-			audio_cues.detail(audio_cues.painting_placement,-13.0)
-		"basement_key","fuse_a","fuse_b":
-			_pick_up(item)
-		"wine":
-			_unseal_artifact(Seal.WINE)
-			audio_cues.detail(audio_cues.wine_lift,-12.0)
-			_feedback("Your legs feel lighter. Its footsteps quicken.")
-		"battery":
-			_pick_up(item)
-			if key == "battery_attic":
-				floor_props.Attic.get_node("SpareCell").hide()
-
-	if ContainerManager.CLUES.has(item) or ContainerManager.ARTIFACT_ROOMS.has(item) or item in ["note","painting_note"]:
 		reading_area.anchor_top = 0.0
-	inspection.inspect(key,containers.slots[key],containers.digits.get(containers.slots[key].item,""))
-	inspection.artifact_art.touch(item in ["mask","wine"])
+		inspection.inspect(key,containers.slots[key],containers.document_digit(item))
+		return
+	match item:
+		"mask": audio_cues.detail(audio_cues.mask_lift,-16.0)
+		"wine": audio_cues.detail(audio_cues.wine_lift,-16.0)
+		"painting": audio_cues.detail(audio_cues.painting_placement,-17.0)
+		_: audio_cues.detail(audio_cues.container_open,-20.0)
+
+func _equipped_hint() -> String:
+	if item_slots.has("battery") and !blackout:
+		return "F   Recharge torch"
+	match held_item:
+		"basement_key": return "Q   Use at cellar door" if !blackout else ""
+		"fuse_a","fuse_b": return "Q   Fit at generator" if !blackout else ""
+		"painting": return "Q   Hang on hall hook" if !blackout else ""
+		"wine": return "Q   Drink" if artifacts.is_unsealed(Seal.WINE) else "Q   Break wine seal"
+		"battery": return "F   Recharge torch" if !blackout else ""
+		"mask":
+			if !artifacts.is_unsealed(Seal.MASK):
+				return "Q   Break mask seal"
+			return "Q   Reveal entity" if blackout else "Use the Mask in darkness"
+	return ""
+
+func _recharge_torch() -> void:
+	if !has_torch or blackout or opening.phase != DeliveryOpening.Phase.COMPLETE or keypad_open or inspection.visible:
+		return
+	var slot := equipped_slot if held_item == "battery" else item_slots.find("battery")
+	if slot < 0:
+		_feedback("No spare batteries.")
+		return
+	item_slots[slot] = ""
+	_refresh_equipped()
+	remaining += 2.5
+	lit_cycle_duration = maxf(lit_cycle_duration,remaining)
+	warned_this_cycle = remaining <= TORCH_WARNING_SECONDS
+	audio_cues.detail(audio_cues.battery_insert,-16.0)
+
+func _use_equipped() -> void:
+	if !delivered or keypad_open or inspection.visible:
+		return
+	var target := _interaction_target() if !blackout else ""
+	if target == "generator" and !generator_online and (held_item.is_empty() or held_item in ["fuse_a","fuse_b"]):
+		_use_generator()
+		return
+	match held_item:
+		"fuse_a","fuse_b","basement_key","painting":
+			if held_item == "basement_key" and target == "basement_door" and !basement_unlocked:
+				_try_basement_door()
+			elif held_item == "painting" and target == "mount" and artifacts.mount_painting():
+				_set_held("")
+				_mount_painting()
+		"wine":
+			if _unseal_artifact(Seal.WINE):
+				_pop_seal(hands_view.left_item)
+			elif artifacts.drink_wine():
+				_set_held("")
+				audio_cues.detail(audio_cues.wine_lift,-12.0)
+				_feedback("You move faster. Its footsteps quicken.")
+		"mask":
+			if _unseal_artifact(Seal.MASK):
+				_pop_seal(hands_view.left_item)
+			elif !blackout:
+				_feedback("The Mask responds in darkness.")
+			elif _reveal_mask():
+				_set_held("")
+		"":
+			if blackout:
+				_reveal_mask()
+
+func _use_generator() -> void:
+	if fuses_installed < 2:
+		if held_item in ["fuse_a","fuse_b"]:
+			_install_fuse()
+		else:
+			_feedback("Look for fuses in the hall storeroom and the small attic trunk.")
+		return
+	if _unseal_artifact(Seal.GENERATOR):
+		_pop_seal(generator_art)
+		return
+	_consume("generator")
+	audio_cues.spatial(audio_cues.generator_panel,generator_art.global_position)
+	generator_art.pulse(reduced_effects)
+	_power_bathroom()
+	_feedback("Generator online. The bathroom is protected.")
+
+func _reveal_mask() -> bool:
+	if !artifacts.activate_mask(_dark_time_left(),cycle):
+		return false
+	_mask_outline()
+	mood.distort(.32,.72)
+	audio_cues.nearby(audio_cues.artifact_activation)
+	return true
+
+func _artifact_visual(parent: Node3D, item: String, origin: Vector3, height: float, yaw := 0.0) -> ArtifactVisual:
+	var visual := ArtifactVisual.new()
+	visual.name = "ArtifactModel"
+	parent.add_child(visual)
+	visual.position = origin
+	visual.fit(item,height,yaw)
+	visual.set_dark(blackout)
+	return visual
+
+func _make_item_visual(parent: Node3D, item: String, in_hand := false) -> Node3D:
+	if ContainerManager.ARTIFACT_ROOMS.has(item):
+		var heights := ArtifactVisual.HAND_HEIGHT if in_hand else ArtifactVisual.WORLD_HEIGHT
+		var visual := _artifact_visual(parent,item,Vector3.ZERO,heights[item],PI if in_hand else 0.0)
+		if (item == "wine" and !artifacts.is_unsealed(Seal.WINE)) or (item == "mask" and !artifacts.is_unsealed(Seal.MASK)):
+			visual.affix_seal()
+		return visual
+	var model := BATTERY_PROP
+	var size := Vector3(.048,.115,.048)
+	if item == "basement_key":
+		model = KEY_PROP
+		size = Vector3(.16,.03,.085)
+	elif ContainerManager.is_document(item):
+		model = PAPER_PROP
+		size = Vector3(.23,.027,.16)
+	elif item in ["fuse_a","fuse_b"]:
+		size = Vector3(.036,.075,.036)
+	var visual := _fit(model,"FoundItem",Vector3.ZERO,size*(.77 if in_hand else 1.0))
+	visual.reparent(parent,false)
+	return visual
 
 func _install_fuse() -> bool:
 	if fuses_installed == 2:
 		return true
 	if held_item not in ["fuse_a","fuse_b"]:
-		_feedback("Generator fuses   %d / 2" % fuses_installed)
+		_feedback("Look for fuses in the hall storeroom and the small attic trunk.")
 		return false
 	_set_held("")
 	fuses_installed += 1
 	audio_cues.detail(audio_cues.battery_insert,-16.0)
 	if fuses_installed == 1:
 		_feedback("Fuse fitted. One more needed.")
+	else:
+		_feedback("Both fuses fitted. Break the seal to proceed.")
 	return fuses_installed == 2
 
+func _select_slot(index: int) -> void:
+	equipped_slot = index
+	_refresh_equipped()
+
 func _set_held(item: String) -> void:
-	held_item = item
-	artifacts.painting_carried = item == "painting"
-	spare_count = int(item == "battery")
-	carry_status.text = "" if item.is_empty() else "Carrying  ·  "+ContainerManager.LOOT[item].title
+	item_slots[equipped_slot] = item
+	_refresh_equipped()
 
-func _pick_up(item: String) -> void:
-	if !held_item.is_empty():
-		var dropped := ContainerManager.LOOT[held_item].title as String
-		_drop_item(held_item)
-		_feedback("Dropped  ·  "+dropped)
-	_set_held(item)
+func _refresh_equipped() -> void:
+	artifacts.painting_carried = held_item == "painting"
+	hands_view.equip(self,held_item)
+	hands_view.refresh(has_torch,blackout,held_item)
 
-func _drop_item(item: String) -> void:
-	var at := player.global_position
-	var ahead := -player.global_basis.z* .62
-	var space := get_world_3d().direct_space_state
-	var bounds := PhysicsRayQueryParameters3D.create(at+Vector3.UP*.48,at+ahead+Vector3.UP*.48,1)
-	if space.intersect_ray(bounds).is_empty():
-		var down := PhysicsRayQueryParameters3D.create(at+ahead+Vector3.UP*.5,at+ahead-Vector3.UP*.65,1)
-		var floor_hit := space.intersect_ray(down)
-		if !floor_hit.is_empty() and floor_hit.normal.y > .58:
-			at = floor_hit.position
-	var pickup := Node3D.new()
-	art.add_child(pickup)
-	pickup.global_position = at
-	var width := .26
-	if item == "painting":
-		pickup.add_child(Node3D.new())
-		pickup.get_child(0).name = "Model"
-		SealArt.place(pickup,"painting",Vector3.UP*.23,.0035,BaseMaterial3D.BILLBOARD_FIXED_Y)
+func _pick_up(item: String, source := "") -> bool:
+	var vacancy := item_slots.find("")
+	if vacancy >= 0 and !held_item.is_empty():
+		equipped_slot = vacancy
+	if held_item.is_empty():
+		_feedback("Equipped "+ContainerManager.LOOT[item].title)
 	else:
-		var key_model := item == "basement_key"
-		var fuse_model := item in ["fuse_a","fuse_b"]
-		var size := Vector3(.16,.03,.085) if key_model else Vector3(.048,.115,.048)
-		if fuse_model:
-			size = Vector3(.036,.075,.036)
-		var visual := _fit(KEY_PROP if key_model else BATTERY_PROP,"DroppedProp",at+Vector3.UP*(size.y*.5+.012),size)
-		visual.reparent(pickup)
-	_prop_target("dropped_%d" % drop_count,pickup,at+Vector3.UP*.125,Vector3(width,.25,width))
-	dropped_items["dropped_%d" % drop_count] = {"item":item,"node":pickup}
+		var dropped: String = ContainerManager.LOOT[held_item].title
+		if !_drop_item(held_item,source):
+			_feedback("No clear spot to set down "+dropped)
+			return false
+		_feedback("Equipped "+ContainerManager.LOOT[item].title+"  /  Dropped "+dropped)
+	_set_held(item)
+	var equipped := hands_view.left_item as ArtifactVisual
+	if equipped:
+		equipped.pulse(reduced_effects)
+	return true
+
+func _drop_item(item: String, source: String) -> bool:
+	var ignored: Array[RID] = []
+	var source_area := targets.get(source) as Area3D
+	if source_area:
+		ignored.append(source_area.get_rid())
+	var room := _drop_space(ignored)
+	var floor := _drop_floor(room)
+	var center: Vector3
+	var visual_center: Vector3
+	if floor.is_finite():
+		center = floor+Vector3.UP*DROP_TARGET_HEIGHT
+		var height := .16 if ContainerManager.ARTIFACT_ROOMS.has(item) else .066
+		visual_center = floor+Vector3.UP*height
+	else:
+		# When a shelf or wall blocks the floor, use the spot the player just reached.
+		center = _drop_near_source(source,source_area,room)
+		if !center.is_finite():
+			return false
+		visual_center = center
+	var pickup := Node3D.new()
+	var key := "dropped_%d" % drop_count
+	pickup.name = key
+	art.add_child(pickup)
+	pickup.global_position = center
+	var visual := _make_item_visual(pickup,item)
+	visual.global_position = visual_center
+	if visual is ArtifactVisual:
+		var toward := camera.global_position-center
+		visual.rotation.y = atan2(toward.x,toward.z)
+	_prop_target(key,pickup,center,DROP_TARGET_SIZE)
+	dropped_items[key] = {"item":item,"node":pickup}
 	drop_count += 1
+	return true
+
+func _drop_near_source(source: String, source_area: Area3D, room: PhysicsShapeQueryParameters3D) -> Vector3:
+	var anchor: Vector3 = register_points.get(source,Vector3.INF)
+	if !anchor.is_finite():
+		return Vector3.INF
+	# If the floor is blocked, a second swap can reuse the first drop's clear spot.
+	if dropped_items.has(source) and _drop_in_reach(anchor,room):
+		return anchor
+	var hit := _aim_hit()
+	if source_area and !hit.is_empty() and hit.collider == source_area:
+		anchor = hit.position
+	for clearance in [.46,.34,.22,.12]:
+		var candidate := anchor.move_toward(camera.global_position,clearance)
+		if _drop_in_reach(candidate,room):
+			return candidate
+	return Vector3.INF
+
+func _drop_space(ignored: Array[RID]) -> PhysicsShapeQueryParameters3D:
+	var box := BoxShape3D.new()
+	box.size = Vector3.ONE*.32
+	var room := PhysicsShapeQueryParameters3D.new()
+	room.shape = box
+	room.collision_mask = 3
+	room.collide_with_areas = true
+	room.exclude = ignored
+	return room
+
+func _drop_floor(room: PhysicsShapeQueryParameters3D) -> Vector3:
+	var forward := -camera.global_basis.z.slide(Vector3.UP).normalized()
+	var space := get_world_3d().direct_space_state
+	for distance in [1.28,1.62,1.90,.92]:
+		for angle in [0.0,-.42,.42]:
+			var spot: Vector3 = player.global_position+forward.rotated(Vector3.UP,angle)*distance
+			var ground_ray := PhysicsRayQueryParameters3D.create(spot+Vector3.UP*.40,spot-Vector3.UP*.48,1)
+			ground_ray.hit_from_inside = true
+			var hit := space.intersect_ray(ground_ray)
+			if hit.is_empty() or hit.normal.y < .68:
+				continue
+			var floor: Vector3 = hit.position
+			var center := floor+Vector3.UP*DROP_TARGET_HEIGHT
+			if _drop_in_reach(center,room):
+				return floor
+	return Vector3.INF
+
+func _drop_in_reach(point: Vector3, room: PhysicsShapeQueryParameters3D) -> bool:
+	var distance := camera.global_position.distance_to(point)
+	if distance < .4 or distance > 2.5 or !camera.is_position_in_frustum(point):
+		return false
+	var space := get_world_3d().direct_space_state
+	var ray := PhysicsRayQueryParameters3D.create(camera.global_position,point,3,room.exclude)
+	ray.collide_with_areas = true
+	if !space.intersect_ray(ray).is_empty():
+		return false
+	room.transform = Transform3D(Basis.IDENTITY,point)
+	return space.intersect_shape(room,1).is_empty()
 
 func _take_drop(key: String) -> void:
 	var drop: Dictionary = dropped_items[key]
-	focus.select("")
+	if !_pick_up(drop.item,key):
+		return
+	_consume(key)
 	dropped_items.erase(key)
 	focus.meshes.erase(key)
 	register_points.erase(key)
 	targets.erase(key)
-	(drop.node as Node3D).queue_free()
-	_pick_up(drop.item)
+	var node := drop.node as Node3D
+	node.hide()
+	node.queue_free()
 	audio_cues.detail(audio_cues.container_open,-17.0)
 
 func _unseal_artifact(seal: ArtifactRun.Seal) -> bool:
@@ -924,6 +1317,34 @@ func _unseal_artifact(seal: ArtifactRun.Seal) -> bool:
 		audio_cues.nearby(audio_cues.seal_touch,-18.0)
 	return true
 
+func _pop_seal(prop: Node3D) -> void:
+	var seal := prop.get_node_or_null("ArtifactSeal") as ArtifactVisual
+	if seal:
+		seal.pulse(reduced_effects)
+		var peel := create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC)
+		peel.tween_property(seal,"position:y",seal.position.y+.10,.36)
+		peel.tween_property(seal,"rotation:z",.55 if !reduced_effects else .0,.36)
+		peel.tween_property(seal,"scale",Vector3.ONE*.12,.36)
+		peel.chain().tween_callback(seal.queue_free)
+	if is_instance_valid(seal_warning):
+		seal_warning.queue_free()
+	seal_warning = Label.new()
+	seal_warning.text = "This action will have consequences"
+	seal_warning.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	seal_warning.position = Vector2(0,120)
+	seal_warning.size.x = 640
+	seal_warning.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	seal_warning.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	seal_warning.add_theme_font_size_override("font_size",13)
+	seal_warning.add_theme_color_override("font_color",AMBER)
+	seal_warning.add_theme_constant_override("outline_size",4)
+	hud.add_child(seal_warning)
+	var float_up := seal_warning.create_tween()
+	float_up.tween_property(seal_warning,"position:y",105.0,.40)
+	float_up.tween_interval(.78)
+	float_up.tween_property(seal_warning,"modulate:a",0.0,.34)
+	float_up.tween_callback(seal_warning.queue_free)
+
 func _mount_painting() -> void:
 	behaviour.escalate(2.6)
 	var rest := painting_frame.position
@@ -931,7 +1352,7 @@ func _mount_painting() -> void:
 	painting_frame.position += Vector3(-.045,.028,0)
 	painting_frame.rotation.z += .05
 	painting_frame.show()
-	mounted_art.play(&"touch")
+	mounted_art.pulse(reduced_effects)
 	var settle := create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC)
 	settle.tween_property(painting_frame,"position",rest,.36)
 	settle.tween_property(painting_frame,"rotation:z",tilt,.52)
@@ -962,16 +1383,17 @@ func _update_light() -> void:
 	if !delivered:
 		main_env.ambient_light_energy = .34*brightness
 	else:
-		main_env.ambient_light_energy = (.029 if blackout else .017)*brightness
+		main_env.ambient_light_energy = (.029 if blackout else (.017 if has_torch else .045))*brightness
 	low_light.light_energy = .43*brightness
-	var artifact_tint := Color("77717a") if blackout else Color("e1d1b8")
-	for sprite in [generator_art,attic_art,mounted_art]:
-		sprite.modulate = artifact_tint
+	for visual in get_tree().get_nodes_in_group("artifact_visuals"):
+		visual.set_dark(blackout)
 	curtain.color.a = clampf(blackout_opacity-(brightness-1.0)*.26,.21,.57)
 	hands.visible = has_torch and !blackout
+	hands_view.refresh(has_torch,blackout,held_item)
 	torch_lamp.visible = !delivered
 	for fixture in house_lights:
-		fixture.visible = !delivered
+		fixture.visible = !delivered or (fixture == hall_lamp and !blackout)
+	hall_lamp.light_energy = .14 if delivered else hall_full_energy
 	if !blackout:
 		artifacts.tick_mask(0.0,false)
 		_mask_outline()
@@ -983,7 +1405,7 @@ func _update_light() -> void:
 
 func _update_torch_beam() -> void:
 	var torch_on := delivered and !blackout and (reduced_effects or !opening.torch_flickers_off())
-	torch_glow.visible = torch_on and !has_torch
+	torch_glow.visible = delivered and !blackout and !has_torch
 	beam.visible = torch_on and has_torch
 
 func _play_opening_cue(sample: AudioStream, gain := -9.0) -> void:
@@ -1014,14 +1436,19 @@ func _opening_recovery() -> void:
 	warned_this_cycle = false
 	_set_blackout(false)
 	audio_cues.nearby(audio_cues.torch_return)
-	_feedback("The torch sputters back to life." if has_torch else "The surge passed. Find the yellow torch.")
+	_feedback("The torch sputters back to life." if has_torch else "The surge passed. Find the yellow torch in the hallway.")
 
 func _set_blackout(active: bool) -> void:
+	if blackout == active:
+		return
+	_clear_haunt_visual()
 	var was_hunting := behaviour.is_hunting()
 	if active:
-		behaviour.enter_darkness(opening.phase == DeliveryOpening.Phase.FIRST_ENCOUNTER)
-		ghost_stride_left = HUNT_STEP_LENGTH * .5
-		_clear_haunt_visual()
+		blackout_peek_delay = .45
+		blackout_peek_shown = false
+		if cycle >= PEEK_BLACKOUTS:
+			behaviour.enter_darkness(false)
+		ghost_stride_left = .06
 		flicker_left = 0.0
 		light_return_glimpse = 0.0
 	else:
@@ -1035,6 +1462,17 @@ func _set_blackout(active: bool) -> void:
 	if active and !behaviour.is_hunting():
 		spirit.switch(Ghost.State.BACK_IDLE)
 	_sync_ghost_visibility()
+
+func _peek_blackout() -> bool:
+	return blackout and cycle <= PEEK_BLACKOUTS
+
+func _tick_blackout_peek(dt: float) -> void:
+	if blackout_peek_shown or _dark_time_left() < .90:
+		return
+	blackout_peek_delay -= dt
+	if blackout_peek_delay <= 0.0:
+		blackout_peek_delay = .16
+		blackout_peek_shown = stalker.peek(self,true)
 
 func _set_hunt_contact(enabled: bool) -> void:
 	if enabled:
@@ -1060,15 +1498,6 @@ func _cycle(dt: float) -> void:
 	if previous and !blackout:
 		audio_cues.nearby(audio_cues.torch_return)
 		warned_this_cycle = false
-		if artifacts.painting_mounted:
-			remaining = maxf(1.0,remaining-PAINTING_LIGHT_PENALTY)
-		if spare_count > 0:
-			if held_item == "battery":
-				_set_held("")
-			else:
-				spare_count -= 1
-			remaining += 2.5
-			audio_cues.detail(audio_cues.battery_insert,-16.0)
 		lit_cycle_duration = remaining
 	elif !previous and blackout:
 		audio_cues.nearby(audio_cues.torch_cut)
@@ -1081,16 +1510,22 @@ func _dark_time_left() -> float:
 func _move_player(dt: float) -> void:
 	var reading := keypad_open or inspection.visible
 	var axis := Input.get_vector("walk_left","walk_right","walk_forward","walk_back") if !reading else Vector2.ZERO
-	player_sprinting = !axis.is_zero_approx() and Input.is_action_pressed("sprint") and !exhausted
+	axis *= artifacts.control_direction()
+	player_sprinting = axis.y < -.35 and Input.is_action_pressed("sprint") and !exhausted
 	stamina = clampf(stamina+(-dt/4.0 if player_sprinting else dt/6.0),0,1)
 	if stamina <= .00001:
 		exhausted = true
 	elif stamina > .2500001:
 		exhausted = false
 	sprint_bar.value = stamina
-	var walk_speed := (4.5 if player_sprinting else 3.0) * artifacts.player_speed_factor()
-	var acceleration := 52.0 if axis.dot(stride_velocity) <= 0.0 else 34.0
-	stride_velocity = Vector2.ZERO if reading else stride_velocity.move_toward(axis*walk_speed,dt*acceleration)
+	var pace := (SPRINT_SPEED if player_sprinting else WALK_SPEED) * artifacts.player_speed_factor()
+	axis.x *= STRAFE_SPEED_FACTOR
+	if axis.y > 0.0:
+		axis.y *= REVERSE_SPEED_FACTOR
+	var desired := axis*pace
+	var braking := desired.dot(stride_velocity) <= 0.0 or desired.length_squared() < stride_velocity.length_squared()
+	var rate := BRAKE_ACCELERATION if braking else MOVE_ACCELERATION
+	stride_velocity = Vector2.ZERO if reading else stride_velocity.move_toward(desired,dt*rate)
 	var horizontal := player.basis*Vector3(stride_velocity.x,0,stride_velocity.y)
 	_ground_move(player,horizontal,dt)
 
@@ -1108,20 +1543,26 @@ func _update_player_view(dt: float) -> void:
 	var impact := mood.hit_strength()
 	var hit_roll := (-mood.hit_direction.x*.065 + mood.hit_direction.y*.032)*impact
 	player_view.update(dt,camera,beam,travel,player_sprinting,minf(pressure,1.0),hit_roll,
-		.12 if reduced_effects else .78)
+		0.0 if reduced_effects else 1.0)
 	heart_status.modulate = Color.WHITE.lerp(Color("ff4e52"),impact)
 	if player.is_on_floor() and travel > .007 and int(player_view.stride_phase/PI) != prior_step:
 		var step_player := second_step_audio if _alternate_step else player_step_audio
 		_alternate_step = !_alternate_step
 		step_player.stream = footsteps.next_step(player,player_sprinting)
-		step_player.volume_db = -17.0 if player_sprinting else (-23.0 if blackout else -20.0)
-		step_player.play()
+		var speed := travel/dt
+		var quiet := -3.0 if audio_cues.scare_playing() else 0.0
+		var floor_gain := -3.0 if footsteps.surface in ["concrete","rubble","tile"] else 0.0
+		step_player.volume_db = lerpf(-23.0,-15.0,smoothstep(.35,WALK_SPEED,speed)) + floor_gain + quiet
+		if player_sprinting:
+			step_player.volume_db -= 1.0
+		step_player.pitch_scale = randf_range(.97,1.035) * lerpf(.91,1.0,smoothstep(.4,WALK_SPEED,speed))
+		step_player.play(footsteps.attack_offset(step_player.stream))
 	_breath_delay = maxf(0.0,_breath_delay-dt)
 	if stamina < .20 and travel > .007 and _breath_delay <= 0.0 and !audio_cues.courier_breath.is_empty():
 		audio_cues.detail(audio_cues.courier_breath.pick_random(),-25.0)
 		_breath_delay = randf_range(4.5,6.0)
-	var motion := clampf(travel/dt/4.5,0.0,1.0)*.18 if !blackout else 0.0
-	mood.tick(dt,motion,player_view.tension)
+	hands_view.move(player_view, .18 if reduced_effects else 1.0)
+	mood.tick(dt,player_view.motion_blur,player_view.tension)
 
 func _ground_move(body: CharacterBody3D,horizontal: Vector3,dt: float) -> void:
 	var grounded := body.is_on_floor()
@@ -1137,12 +1578,13 @@ func _in_bathroom(at: Vector3) -> bool:
 	return bathroom_bounds.has_point(bathroom_zone.to_local(to_global(at)))
 
 func _inside_safe(at: Vector3) -> bool:
-	return artifacts.is_unsealed(Seal.GENERATOR) and _in_bathroom(at)
+	return generator_online and _in_bathroom(at)
 
 func _ghost_at_ward() -> Vector3:
 	return bathroom_ward.to_local(spirit.global_position+Vector3.UP*.86)
 
 func _power_bathroom() -> void:
+	generator_online = true
 	bathroom_ward.set_collision_layer_value(BATHROOM_WARD_LAYER,true)
 	ghost_leaving_bathroom = _in_bathroom(spirit.position) or ward_clearance.has_point(_ghost_at_ward())
 	_close_bathroom_route(!ghost_leaving_bathroom)
@@ -1159,6 +1601,9 @@ func _close_bathroom_route(closed: bool) -> void:
 
 func _move_ghost(dt: float) -> void:
 	if !delivered:
+		return
+	if _peek_blackout():
+		spirit.velocity = Vector3.ZERO
 		return
 	var origin := spirit.position
 	if !behaviour.is_hunting():
@@ -1245,19 +1690,22 @@ func _ghost_steps(origin: Vector3, hunting: bool) -> void:
 	if ghost_stride_left > 0.0:
 		return
 	ghost_stride_left += step_length
-	# Leave the sound at the footfall instead of dragging its tail along with the ghost.
-	step_audio.global_position = spirit.global_position + Vector3.UP*.08
-	step_audio.stream = audio_cues.entity_footsteps if audio_cues.entity_footsteps else stalker.next_take(&"heel" if hunting else &"soft_sole")
-	step_audio.volume_db = _ghost_step_gain(hunting)
-	step_audio.play()
-
-func _ghost_step_gain(hunting: bool) -> float:
-	var gain := -2.0 if hunting else -10.0
-	var source := spirit.global_position + Vector3.UP*.65
-	var obstruction := PhysicsRayQueryParameters3D.create(camera.global_position,source,1 | (1 << (BATHROOM_WARD_LAYER-1)))
-	if !get_world_3d().direct_space_state.intersect_ray(obstruction).is_empty():
-		gain -= 10.0
-	return gain
+	# Each footfall has its own world position for the duration of its tail.
+	var voice := second_ghost_step if _alternate_ghost_step else step_audio
+	var side := -.11 if _alternate_ghost_step else .11
+	_alternate_ghost_step = !_alternate_ghost_step
+	var across := (spirit.position-origin).slide(Vector3.UP).normalized().cross(Vector3.UP)
+	var source := spirit.global_position + Vector3.UP*.085 + across*side
+	voice.global_position = source
+	voice.stream = stalker.next_take(&"heel" if hunting else &"soft_sole")
+	voice.pitch_scale = randf_range(.94,1.025) * (1.06 if hunting else 1.0)
+	var obstruction := PhysicsRayQueryParameters3D.create(camera.global_position,source+Vector3.UP*.38,
+		1 | (1 << (BATHROOM_WARD_LAYER-1)))
+	var blocked := !get_world_3d().direct_space_state.intersect_ray(obstruction).is_empty()
+	voice.volume_db = (-8.0 if hunting else -14.0) - (9.0 if blocked else 0.0)
+	if blocked:
+		voice.pitch_scale *= .89
+	voice.play()
 
 func _mask_outline() -> void:
 	var show_sight := blackout and !capture_started and artifacts.mask_seconds_left > 0
@@ -1285,16 +1733,30 @@ func _tick_horror(dt: float) -> void:
 	_tick_torch_damage(dt)
 	light_return_glimpse = maxf(0.0,light_return_glimpse-dt)
 	painting_silence = maxf(0.0,painting_silence-dt)
-	var protected := _inside_safe(player.position)
-	var can_present := !blackout and !protected and !keypad_open and !inspection.visible
-	var allowed := can_present and painting_silence <= 0.0 and light_return_glimpse <= 0.0
-	stalker.tick(self,dt,allowed)
+	var can_present := !blackout and !_inside_safe(player.position) and !keypad_open and !inspection.visible
+	var allowed := can_present and painting_silence <= 0.0 and light_return_glimpse <= 0.0 and hit_grace_left <= 0.0
+	var torch_lit := allowed and has_torch and beam.is_visible_in_tree()
+	if haunt_visual_left > 0.0:
+		haunt_visual_left = maxf(0.0,haunt_visual_left-dt)
+		var approached := is_instance_valid(apparition) and player.position.distance_to(apparition.position) < apparition_near_limit
+		if haunt_visual_left <= 0.0 or approached:
+			_clear_haunt_visual(approached)
+	var dark_peek := _peek_blackout() and !_inside_safe(player.position)
+	stalker.tick(self,dt,allowed or dark_peek)
+	if dark_peek:
+		_tick_blackout_peek(dt)
 	var free := allowed and haunt_visual_left <= 0 and !stalker.footsteps_busy()
-	if free and stalker.pending != &"" and behaviour._cue_left < 1.0:
-		if stalker.cross_hall(self,stalker.pending):
-			behaviour._cue_left = 2.5
-			free = false
-	_present_ghost_cue(behaviour.advance(dt,free))
+	var scarce_light := _scare_light_left() <= 2.5
+	var cue := scare_pacing.advance(dt,hearts,torch_lit,free and !scarce_light,-beam.global_basis.z,artifacts.painting_mounted)
+	if cue != ScarePacing.Cue.NONE and _try_scare(cue):
+		scare_pacing.presented(cue)
+		free = false
+	var ambient := free and (!torch_lit or hearts == 2 or scarce_light or !scare_pacing.holding_for_scare())
+	var ghost_cue := behaviour.advance(dt,ambient)
+	if ambient and opening.phase == DeliveryOpening.Phase.COMPLETE and haunts.tick(dt,hearts):
+		_play_haunt_noise()
+	else:
+		_present_ghost_cue(ghost_cue)
 	flicker_left = maxf(0.0,flicker_left-dt) if can_present else 0.0
 	var falter := flicker_left > 0.0 and fmod(flicker_left,.19) > .067 and !reduced_effects
 	var dim := .48 if falter else 1.0
@@ -1304,7 +1766,6 @@ func _tick_horror(dt: float) -> void:
 		dim *= .84 if reduced_effects else .49
 	beam.light_energy = TORCH_ENERGY*brightness*dim
 	spill.light_energy = SPILL_ENERGY*brightness*dim
-	_tick_painting_haunts(dt)
 	_sync_ghost_visibility()
 
 func _tick_torch_damage(dt: float) -> void:
@@ -1316,30 +1777,40 @@ func _tick_torch_damage(dt: float) -> void:
 		torch_damage_delay = randf_range(1.25,3.9)
 		torch_damage_dip = randf_range(.09,.21)
 
-func _present_ghost_cue(cue: GhostBehaviour.Cue) -> void:
-	if cue == GhostBehaviour.Cue.NONE or haunt_visual_left > 0 or stalker.footsteps_busy():
-		return
+func _scare_light_left() -> float:
+	if opening.phase == DeliveryOpening.Phase.COUNTDOWN:
+		return DeliveryOpening.FAILURE_AT-opening.elapsed
+	return remaining
+
+func _torch_focus(point: Vector3) -> bool:
+	if blackout or !has_torch or !beam.is_visible_in_tree() or !camera.is_position_in_frustum(point):
+		return false
+	var offset := point-beam.global_position
+	var distance := offset.length()
+	if distance < .8 or distance > beam.spot_range*.86:
+		return false
+	if -beam.global_basis.z.dot(offset/distance) < cos(deg_to_rad(beam.spot_angle*.44)):
+		return false
+	var space := get_world_3d().direct_space_state
+	return (space.intersect_ray(PhysicsRayQueryParameters3D.create(beam.global_position,point,1)).is_empty()
+		and space.intersect_ray(PhysicsRayQueryParameters3D.create(camera.global_position,point,1)).is_empty())
+
+func _try_scare(cue: ScarePacing.Cue) -> bool:
+	if is_instance_valid(apparition) or !has_torch or blackout:
+		return false
 	match cue:
-		GhostBehaviour.Cue.CROSS,GhostBehaviour.Cue.RUN,GhostBehaviour.Cue.CRAWL:
-			var action := &"Walk" if cue == GhostBehaviour.Cue.CROSS else (&"Chase" if cue == GhostBehaviour.Cue.RUN else &"Crawl")
-			if action == &"Crawl" and !spirit.player.has_animation(action): action = &"Chase"
-			if !stalker.cross_hall(self,action):
-				stalker.pending = action
-				if !stalker.peek(self): stalker.rush(self)
-		GhostBehaviour.Cue.SNAP:
-			if !stalker.snap(self): stalker.start_trail(self)
+		ScarePacing.Cue.PEEK:
+			return hearts == MAX_HEARTS and stalker.peek(self)
+		ScarePacing.Cue.CRAWL:
+			return hearts == MAX_HEARTS and stalker.cross_hall(self)
+		ScarePacing.Cue.FACE,ScarePacing.Cue.SWIPE,ScarePacing.Cue.DROP,ScarePacing.Cue.RISE:
+			return hearts == 1 and stalker.close_scare(self,cue)
+	return false
+
+func _present_ghost_cue(cue: GhostBehaviour.Cue) -> void:
+	match cue:
 		GhostBehaviour.Cue.FOOTSTEPS:
 			stalker.start_trail(self)
-		GhostBehaviour.Cue.SWIPE,GhostBehaviour.Cue.DROP,GhostBehaviour.Cue.RISE:
-			if stalker.burst_lock > 0:
-				if !stalker.snap(self): stalker.start_trail(self)
-			else:
-				stalker.burst(self,cue)
-		GhostBehaviour.Cue.FACE:
-			if stalker.face_lock <= 0 and stalker.burst_lock <= 0: stalker.flash(self)
-			else: stalker.peek(self)
-		GhostBehaviour.Cue.RUSH:
-			stalker.rush(self)
 		GhostBehaviour.Cue.NOISE:
 			_play_haunt_noise()
 		GhostBehaviour.Cue.FLICKER:
@@ -1347,30 +1818,6 @@ func _present_ghost_cue(cue: GhostBehaviour.Cue) -> void:
 				flicker_left = .46
 				mood.distort(.42,.58)
 				audio_cues.nearby(audio_cues.torch_flicker)
-		GhostBehaviour.Cue.DOORWAY,GhostBehaviour.Cue.GLIMPSE,GhostBehaviour.Cue.BEHIND:
-			_show_apparition(cue)
-
-func _tick_painting_haunts(dt: float) -> void:
-	if haunt_visual_left > 0:
-		haunt_visual_left = maxf(0.0,haunt_visual_left-dt)
-		var approached := is_instance_valid(apparition) and player.position.distance_to(apparition.position) < apparition_near_limit
-		if haunt_visual_left == 0.0 or blackout or _inside_safe(player.position) or approached:
-			_clear_haunt_visual(blackout or _inside_safe(player.position))
-	if (opening.phase != DeliveryOpening.Phase.COMPLETE or _inside_safe(player.position)
-		or keypad_open or inspection.visible or blackout or painting_silence > 0.0):
-		return
-	if haunt_visual_left > 0 or stalker.footsteps_busy(): return
-	match haunts.tick(dt):
-		PaintingHaunts.Cue.NOISE:
-			_play_haunt_noise()
-		PaintingHaunts.Cue.APPARITION:
-			_show_apparition(GhostBehaviour.Cue.GLIMPSE)
-		PaintingHaunts.Cue.SCARE:
-			_clear_haunt_visual()
-			_show_face(true)
-			scare_display.self_modulate.a = .72
-			haunting_scare = true
-			haunt_visual_left = .23
 
 func _play_haunt_noise() -> void:
 	var samples: Array[AudioStream] = []
@@ -1394,23 +1841,22 @@ func _play_haunt_noise() -> void:
 	haunt_audio.pitch_scale = randf_range(.86,1.05)
 	haunt_audio.play()
 
-func _show_apparition(cue: GhostBehaviour.Cue) -> void:
-	if is_instance_valid(apparition) or haunting_scare or light_return_glimpse > 0.0:
+func _sound_apparition(origin: Vector3, introductory := false) -> void:
+	if apparition_cue_left > 0.0 or (blackout and !introductory) or capture_started or _inside_safe(player.position):
 		return
-	if cue != GhostBehaviour.Cue.BEHIND:
-		if stalker.peek(self): return
-		if cue == GhostBehaviour.Cue.DOORWAY: return
-		if stalker.cross_hall(self,&"Walk"): return
-	# A rear glimpse starts outside the frustum and moves away from the player.
-	for point in _glimpse_waypoints(true,false):
-		var away := (point-player.position).slide(Vector3.UP).normalized()
-		var finish := point+away*1.15
-		if !_clear(point,finish) or _inside_safe(finish): continue
-		stalker.start(self,point,away,&"Walk",1.35)
-		stalker.path = PackedVector3Array([point,finish])
-		return
+	apparition_cue_left = 9.0
+	var gain := -12.0 if artifacts.painting_mounted and hearts < MAX_HEARTS else -16.0
+	audio_cues.glimpse(origin,-20.0 if introductory else gain)
 
-func _glimpse_doorways() -> Array[Vector3]:
+func _blackout_peek_visible(point: Vector3) -> bool:
+	if !camera.is_position_in_frustum(point):
+		return false
+	if -camera.global_basis.z.dot(camera.global_position.direction_to(point)) < .91:
+		return false
+	var ray := PhysicsRayQueryParameters3D.create(camera.global_position,point,1)
+	return get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
+
+func _glimpse_doorways(during_blackout := false) -> Array[Vector3]:
 	var anchors: Array[Vector3] = []
 	for floor_name in GLIMPSE_HEADERS:
 		for header_name in GLIMPSE_HEADERS[floor_name]:
@@ -1423,37 +1869,19 @@ func _glimpse_doorways() -> Array[Vector3]:
 			var side := Vector3.UP.cross(normal)
 			var bounds := header.get_node("Body/Solid") as CollisionShape3D
 			var half := (bounds.shape as BoxShape3D).size.z*.5
-			var point := opening-normal*.27-side*(half-.36)
+			var point := opening-normal*.27-side*(half-(.70 if during_blackout else .58))
 			# Correct for parallax when looking down the hall at a shallow angle.
 			point.z += (opening.z-player.position.z)*.12/absf(viewer_side)
 			var distance := point.distance_to(player.position)
-			if absf(point.y-player.position.y) > .24 or distance < 3.7 or distance > 10.0 or _inside_safe(point):
+			if absf(point.y-player.position.y) > .24 or distance < (2.65 if during_blackout else 3.7) or distance > (7.0 if during_blackout else 10.0) or _inside_safe(point):
 				continue
 			var chest := to_global(opening+Vector3.UP*1.2)
-			var ray := PhysicsRayQueryParameters3D.create(camera.global_position,chest,1)
-			if camera.is_position_in_frustum(chest) and get_world_3d().direct_space_state.intersect_ray(ray).is_empty():
+			var head := to_global(point+Vector3.UP*1.25)
+			if during_blackout:
+				if _blackout_peek_visible(chest) and _blackout_peek_visible(head):
+					anchors.append(point)
+			elif _torch_focus(chest) and _torch_focus(head):
 				anchors.append(point)
-	return anchors
-
-func _glimpse_waypoints(behind: bool, distant: bool) -> Array[Vector3]:
-	var anchors: Array[Vector3] = []
-	var rear := camera.global_basis.z.slide(Vector3.UP).normalized()
-	var min_distance := 4.2 if distant else 2.2
-	var max_distance := 9.5 if distant else 5.8
-	for id in nav.get_point_ids():
-		if nav.is_point_disabled(id):
-			continue
-		var point := nav.get_point_position(id)
-		var offset := point-player.position
-		var distance := offset.length()
-		if absf(offset.y) > .2 or distance < min_distance or distance > max_distance or _inside_safe(point):
-			continue
-		var in_view := camera.is_position_in_frustum(to_global(point+Vector3.UP*1.2))
-		var facing_matches := rear.dot(offset.normalized()) > .5 and !in_view if behind else in_view
-		if !facing_matches:
-			continue
-		if _clear(player.position,point):
-			anchors.append(point)
 	return anchors
 
 func _clear_haunt_visual(cancel_audio := true) -> void:
@@ -1462,20 +1890,17 @@ func _clear_haunt_visual(cancel_audio := true) -> void:
 	if is_instance_valid(apparition):
 		apparition.queue_free()
 		apparition = null
-	if haunting_scare:
-		haunting_scare = false
-		scare_display.hide()
-		scare_display.queue_free()
-		scare_view.queue_free()
 
 func _refresh_hearts() -> void:
 	heart_status.text = "♥ ".repeat(hearts) + "♡ ".repeat(MAX_HEARTS-hearts)
 
 func _refresh_clue_status() -> void:
 	var found := PackedStringArray()
+	if containers.tv_digit_seen:
+		found.append("First digit  %s" % containers.exit_code().left(1))
 	var order := containers.clue_order if inscription_read else ContainerManager.CLUES.keys()
 	for clue in order:
-		if containers.read_clues.has(clue):
+		if containers.read_clues.has(clue) and clue != containers.clue_order[0]:
 			found.append("%s  %s" % [ContainerManager.CLUES[clue].symbol_name,containers.digits[clue]])
 	clue_status.text = "\n".join(found)
 	clue_status.visible = !found.is_empty()
@@ -1484,6 +1909,7 @@ func _take_ghost_hit() -> void:
 	if hit_grace_left > 0.0 or capture_started or ended or _inside_safe(player.position):
 		return
 	hearts -= 1
+	scare_pacing.after_hit()
 	_refresh_hearts()
 	if hearts == 0:
 		_capture()
@@ -1492,9 +1918,6 @@ func _take_ghost_hit() -> void:
 	if hearts == 2:
 		torch_damage_delay = .32
 		player_view.knock_torch()
-		var knock := .30 if reduced_effects else 1.0
-		hands.position = hands_rest + Vector3(.13,-.16,.09)*knock
-		create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT).tween_property(hands,"position",hands_rest,.46)
 	if hearts == 1:
 		mood.vision_injury = .55
 	if opening.phase == DeliveryOpening.Phase.FIRST_ENCOUNTER:
@@ -1506,13 +1929,15 @@ func _take_ghost_hit() -> void:
 		_set_blackout(false)
 	var source := player.global_basis.inverse() * (spirit.global_position-player.global_position)
 	mood.player_hit(Vector2(source.x,source.z).normalized())
-	stalker.play_at(&"claw",spirit.global_position + Vector3.UP*.9,-12.0)
+	audio_cues.caught(false)
 
 func _capture() -> void:
+	_set_tv_power(false)
 	heart_status.hide()
 	clue_status.hide()
 	player_step_audio.stop()
 	second_step_audio.stop()
+	second_ghost_step.stop()
 	generator_audio.stop()
 	_clear_haunt_visual()
 	haunt_audio.stop()
@@ -1522,8 +1947,8 @@ func _capture() -> void:
 	mood.clear()
 	torch_status.hide()
 	crosshair.hide()
-	carry_status.hide()
-	audio_cues.nearby(audio_cues.capture_scream,-14.0)
+	inventory.hide()
+	audio_cues.caught(true)
 	super._capture()
 
 func _frame_scare(view: Camera3D) -> void:
@@ -1534,10 +1959,12 @@ func _frame_scare(view: Camera3D) -> void:
 func _escape() -> void:
 	if ended:
 		return
+	_set_tv_power(false)
 	heart_status.hide()
 	clue_status.hide()
 	player_step_audio.stop()
 	second_step_audio.stop()
+	second_ghost_step.stop()
 	generator_audio.stop()
 	_clear_haunt_visual()
 	haunt_audio.stop()
@@ -1548,7 +1975,7 @@ func _escape() -> void:
 	mood.clear()
 	torch_status.hide()
 	crosshair.hide()
-	carry_status.hide()
+	inventory.hide()
 	_hide_keypad()
 	inspection.close()
 	super._escape()
@@ -1708,7 +2135,12 @@ func _physics_process(dt: float) -> void:
 	if capture_started or ended:
 		return
 	hit_grace_left = maxf(0.0,hit_grace_left-dt)
+	apparition_cue_left = maxf(0.0,apparition_cue_left-dt)
 	_cycle(dt)
+	if tv_return_left > 0.0:
+		tv_return_left = maxf(tv_return_left-dt,0.0)
+		if tv_return_left == 0.0:
+			_set_tv_power(true)
 	_move_player(dt)
 	if door_open and player.position.z < exit_center.z-.80 and absf(player.position.x-exit_center.x)<1.03 and absf(player.position.y)<.32:
 		_escape()
@@ -1722,27 +2154,33 @@ func _physics_process(dt: float) -> void:
 		return
 	artifacts.tick_mask(dt,blackout)
 	_mask_outline()
+	_update_player_view(dt)
 	_tick_horror(dt)
 	_tick_basement_audio(dt)
-	_update_player_view(dt)
 	crosshair.visible = !inspection.visible and !keypad_open
-	carry_status.visible = !inspection.visible and !keypad_open
+	inventory.visible = delivered and !inspection.visible and !keypad_open
+	inventory.refresh(item_slots,equipped_slot)
 	var charge := remaining/maxf(lit_cycle_duration,.01)
 	if opening.phase == DeliveryOpening.Phase.COUNTDOWN:
 		charge = 1.0-opening.elapsed/DeliveryOpening.FAILURE_AT
 	var mask_hint := ""
-	if artifacts.is_unsealed(Seal.MASK):
+	if artifacts.is_unsealed(Seal.MASK) or held_item == "mask":
 		if sight_active:
-			mask_hint = "Mask active"
+			mask_hint = "Mask active   /   Controls reversed"
 		elif blackout:
-			mask_hint = "F   Reveal entity" if artifacts.mask_ready(cycle) else "Mask spent"
+			if held_item != "mask" and !artifacts.mask_ready(cycle):
+				mask_hint = "Mask spent"
+			elif _dark_time_left() >= ArtifactRun.MASK_SECONDS:
+				mask_hint = "Q   Reveal entity" if artifacts.is_unsealed(Seal.MASK) else "Q   Break mask seal"
+			else:
+				mask_hint = "Too late to use the Mask"
 		else:
 			mask_hint = "Mask ready in blackout"
 	var fading := remaining <= TORCH_WARNING_SECONDS and opening.phase == DeliveryOpening.Phase.COMPLETE
 	if inspection.visible or keypad_open:
 		torch_status.hide()
 	else:
-		torch_status.refresh(has_torch,blackout,charge,spare_count,mask_hint,fading)
+		torch_status.refresh(has_torch,blackout,charge,item_slots.count("battery"),mask_hint,fading)
 	sprint_bar.visible = !blackout and !inspection.visible and !keypad_open and stamina < .999
 	if blackout:
 		return
@@ -1754,47 +2192,80 @@ func _physics_process(dt: float) -> void:
 	objective.visible = !inspection.visible and !keypad_open
 	objective.text = "Find the exit clues   %d / 3" % containers.read_clues.size()
 	if delivered and has_torch and !basement_unlocked:
-		objective.text = "Unlock the basement   /   Find a cupboard key"
+		objective.text = "Find the cellar key   /   " + containers.slots[basement_key_slot].title
 		if held_item == "basement_key":
 			objective.text = "Use the cellar key on the foyer stair door"
 	if !delivered:
-		objective.text = "Leave the pizza on the living room couch"
+		objective.text = "Leave the pizza beside the hallway couch"
+		if !delivery_note_read and !hinges["front_door"].opened:
+			objective.text = "Check the note on the porch table"
+		for gate in delivery_gates:
+			if player.position.distance_to(gate.position-Vector3.UP*1.14) < .9:
+				objective.text = "Leave the pizza on the hallway table before exploring"
+				break
 	elif !has_torch:
-		objective.text = "Take the yellow torch"
+		objective.text = "Pick up the glowing torch on the hallway table"
 	if exit_unlocked:
 		objective.text = "Leave through the kitchen back door"
 	if _inside_safe(player.position):
 		objective.text = "Bathroom   /   Protected"
-	hint.visible = !inspection.visible and !keypad_open and (!target.is_empty() or clue_time>0)
-	hint.text = clue_text if clue_time>0 else ""
-	if clue_time > 0.0:
+	var equipped_hint := _equipped_hint()
+	hint.visible = !inspection.visible and !keypad_open and (!target.is_empty() or clue_time > 0.0 or !equipped_hint.is_empty())
+	hint.text = clue_text if clue_time > 0.0 else equipped_hint
+	if clue_time > 0.0 and target.is_empty():
 		return
-	if containers.slots.has(target):
-		hint.text = "E   Search"
+	if !target.is_empty():
+		hint.modulate = Color.WHITE
+	if target.begins_with("loot:"):
+		var item: String = containers.slots[target.trim_prefix("loot:")].item
+		var details: Dictionary = ContainerManager.CLUES.get(item,ContainerManager.LOOT.get(item,{}))
+		hint.text = ("E   Read " if ContainerManager.is_document(item) else "E   Pick up ") + details.title
+	elif containers.slots.has(target):
+		var motion: Node = moving_containers[target]
+		var opened: bool = motion.is_open(aimed_cabinet_part)
+		hint.text = ("E   Close " if opened else "E   Open ") + containers.slots[target].title
 	elif dropped_items.has(target):
-		hint.text = "E   Take "+ContainerManager.LOOT[dropped_items[target].item].title
+		hint.text = "E   Pick up "+ContainerManager.LOOT[dropped_items[target].item].title
 	elif hinges.has(target) and (target != "exit" or exit_unlocked):
 		var hinge: HingedDoor = hinges[target]
 		hint.text = "E   Close door" if hinge.opened else "E   Open door"
+		if target == "front_door" and !delivery_note_read:
+			hint.text = "Read the porch note first"
 		if target == "basement_door" and !basement_unlocked:
-			hint.text = "E   Unlock cellar" if held_item == "basement_key" else "E   Check cellar door"
+			hint.text = "Q   Use cellar key" if held_item == "basement_key" else "E   Check cellar door"
 	elif !target.is_empty():
 		var prompt := {
-			"torch":"Take torch", "couch":"Leave pizza", "generator":"Insert fuse   %d / 2" % fuses_installed,
+			"torch":"Pick up torch", "pizza_table":"Place pizza", "delivery_note":"Read delivery note",
+			"generator":"Check generator",
 			"mount":"Hang painting", "exit":"Use keypad", "keypad":"Use keypad",
-			"exit_inscription":"Read the inscription",
+			"exit_inscription":"Read the inscription", "television":"Tune TV",
 		}
 		hint.text = "E   " + prompt.get(target,"")
+		if target == "mount":
+			hint.text = "Q   Hang painting"
+		elif target == "generator":
+			if held_item in ["fuse_a","fuse_b"] and fuses_installed < 2:
+				hint.text = "Q   Fit fuse   %d / 2" % fuses_installed
+			elif fuses_installed == 2:
+				hint.text = "E   Break seal" if !artifacts.is_unsealed(Seal.GENERATOR) else "E   Start generator"
 	status.hide()
 	cut_bar.hide()
 
 func _interaction_target() -> String:
+	aimed_cabinet_part = null
 	if blackout or capture_started or ended or inspection.visible or keypad_open:
 		return ""
-	var target := _aim()
-	if (target == "couch" and delivered) or (target == "torch" and !delivered):
+	var hit := _aim_hit()
+	if hit.is_empty():
 		return ""
-	if target == "generator" and artifacts.is_unsealed(Seal.GENERATOR):
+	var target: String = hit.collider.get_meta("interaction_key","")
+	if !delivered and target not in ["pizza_table","front_door","delivery_note"]:
+		return ""
+	if target == "television" and tv_return_left > 0.0:
+		return ""
+	if target == "pizza_table" and delivered:
+		return ""
+	if target == "generator" and generator_online:
 		return ""
 	if target == "mount" and !artifacts.painting_carried:
 		return ""
@@ -1804,6 +2275,10 @@ func _interaction_target() -> String:
 		return ""
 	if target == "front_door" and delivered:
 		return ""
-	if containers.slots.has(target) and containers.slots[target].resolved:
-		return ""
+	if containers.slots.has(target):
+		if !_has_container_door(target):
+			return ""
+		aimed_cabinet_part = hit.collider.get_meta("cabinet_part") as Node3D if hit.collider.has_meta("cabinet_part") else null
+		if aimed_cabinet_part == null:
+			aimed_cabinet_part = moving_containers[target].closest_part(hit.position)
 	return target

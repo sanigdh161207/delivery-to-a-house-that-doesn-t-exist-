@@ -62,7 +62,7 @@ func inspect(id: String, slot: Dictionary, digit := "") -> void:
 	elif is_document and slot.resolved:
 		detail.text = data.text
 		if Manager.CLUES.has(item):
-			mark.text = "%s  %s  /  %s" % [data.symbol,data.symbol_name,digit]
+			mark.text = "%s  %s  /  %s" % [data.symbol,data.symbol_name,"Tune the TV" if digit.is_empty() else digit]
 			mark.show()
 	elif slot.resolved:
 		detail.text = data.get("after","Already collected.")
@@ -76,11 +76,14 @@ func inspect(id: String, slot: Dictionary, digit := "") -> void:
 	show()
 
 func read_inscription(inscription: String, sequence: String) -> void:
+	read_document("Exit inscription",inscription + "\n\n" + sequence)
+
+func read_document(title: String, text: String) -> void:
 	active_id = ""
 	_style(true,false)
 	artifact_art.display("",reduced_effects)
-	primary.text = "Exit inscription"
-	detail.text = inscription + "\n\n" + sequence
+	primary.text = title
+	detail.text = text
 	mark.hide()
 	controls.text = "E - CLOSE  /  ESC - CLOSE"
 	show()

@@ -1,14 +1,20 @@
 extends SceneTree
 
 var h
+
 func _initialize():
 	call_deferred("run")
 
 func shot(label: String):
-	if !"--shots" in OS.get_cmdline_user_args(): return
+	if !"--shots" in OS.get_cmdline_user_args():
+		return
 	await process_frame
 	await RenderingServer.frame_post_draw
-	root.get_texture().get_image().save_png("res://.godot/"+label+".png")
+	root.get_texture().get_image().save_png(ProjectSettings.globalize_path("res://../.scare-focus-pass/"+label+".png"))
+
+func look_at_point(point: Vector3):
+	h.camera.look_at(point)
+	h.beam.rotation = Vector3.ZERO
 
 func run():
 	change_scene_to_file("res://layout/BlueprintHouse.tscn")
@@ -16,92 +22,77 @@ func run():
 	h = current_scene
 	await physics_frame
 	h.set_physics_process(false)
-	h.delivered = true
-	h.has_torch = true
-	h._update_light()
+	h._interact("pizza_table")
+	h._interact("torch")
 	h.player.position = Vector3(1,.02,-4.95)
-	h.camera.look_at(Vector3(-1.59,1.27,-7.91))
+	look_at_point(Vector3(-1.59,1.27,-7.91))
 	await physics_frame
-	print(h.spirit.player.get_animation_list())
-	var skeletal: bool = h.spirit.player.has_animation(&"Crawl")
-	if skeletal:
-		assert(h.spirit.rig.find_children("*","Skeleton3D",true,false)[0].get_bone_count()>=15)
-	else:
-		assert(h.spirit.player == h.spirit.rig.get_node("AnimationPlayer"))
-	assert(h.stalker.peek(h))
-	print("peek ",h.apparition.position,h._glimpse_doorways())
-	for t in [0.32,1.52,2.88,4.35]:
-		h.stalker.tick(h,t-h.stalker.time,true)
-		h.haunt_visual_left = 4.45-t
+	var cue = h.ScarePacing.Cue
+	var focused := Vector3(-1.59,1.27,-7.91)
+	assert(h._torch_focus(focused))
+	assert(!h._torch_focus(h.beam.global_position + -h.beam.global_basis.z*3.5+h.beam.global_basis.x*1.55))
+	assert(!h._torch_focus(h.beam.global_position + -h.beam.global_basis.z*7.7))
+	assert(h._try_scare(cue.PEEK))
+	assert(!h.audio_cues._apparition.playing)
+	assert(!h.apparition.visible)
+	h.stalker.tick(h,1.52,true)
+	assert(h.apparition.visible and h.stalker._apparition_cued and h.audio_cues._apparition.stream == h.audio_cues.apparition_sting)
+	h.stalker.tick(h,1.35,true)
+	await shot("doorway-peek")
+	look_at_point(Vector3(4,1.4,-5))
+	h.stalker.tick(h,.02,true)
+	assert(!h.apparition.visible)
+	h._clear_haunt_visual()
+	assert(!h._try_scare(cue.PEEK))
+	for door in ["bedroom_door","bathroom_door"]:
+		h._toggle_door(door)
+	for frame in 28:
 		await process_frame
-		assert(h.spirit.animation_player(h.apparition).assigned_animation in [&"Peek",&"Approach_Peek"])
-		await shot("peek"+str(t))
-	h._clear_haunt_visual()
 	h.player.position = Vector3(0,.02,-5)
-	h.camera.look_at(Vector3(0,.94,-8.6))
+	look_at_point(Vector3(0,.55,-8.6))
 	await physics_frame
-	for action in [&"Walk",&"Chase",&"Crawl"]:
-		if action == &"Crawl" and !skeletal: continue
-		assert(h.stalker.cross_hall(h,action))
-		var duration: float = h.haunt_visual_left
-		h.stalker.tick(h,duration*.5,true)
-		var anim: AnimationPlayer = h.spirit.animation_player(h.apparition)
-		anim.seek(.28,true)
-		print(action,h.apparition.position,h.stalker.path)
-		await shot(String(action))
-		h._clear_haunt_visual()
-	var seen := {}
-	for attempt in 18:
-		h.stalker.start_trail(h)
-		seen[h.stalker.trail_style] = true
-		for frame in 210: h.stalker.tick(h,1.0/60,true)
-		assert(!h.stalker.footsteps_busy())
-		assert(h.stalker.trail_foot == h.stalker.TRAIL_TIMES[h.stalker.trail_style].size())
-		if seen.size() == 3: break
-	assert(seen.size() == 3)
-	h.stalker.start_trail(h)
-	h.stalker.tick(h,.7,true)
-	h.stalker.tick(h,.01,false)
-	assert(!h.stalker.footsteps_busy())
-	print("PASS approaching, crossing and hesitant footfalls plus cancellation")
-	h.stalker.rush(h)
-	for i in 100: h.stalker.tick(h,.016,true)
-	assert(h.stalker.step_index>=7 and !is_instance_valid(h.apparition))
-	h.player.position = Vector3(1,.02,-4.95)
-	h.camera.look_at(Vector3(-1.59,1.27,-7.91))
-	await physics_frame
-	assert(h.stalker.snap(h) and h.haunt_visual_left < .6)
-	h._clear_haunt_visual()
-	for cue in [h.GhostBehaviour.Cue.SWIPE,h.GhostBehaviour.Cue.DROP,h.GhostBehaviour.Cue.RISE]:
-		h.stalker.burst_lock = 0
-		h._present_ghost_cue(cue)
-		assert(h.haunting_scare and h.scare_view.transparent_bg and h.haunt_visual_left < .5)
-		assert(h.stalker.impact_family != &"")
-		h.stalker.tick(h,.24,true)
-		assert(h.stalker.impact_family == &"")
-		h._clear_haunt_visual()
-		assert(!h.capture_started)
-	h.stalker.burst_lock = 0
-	h._present_ghost_cue(h.GhostBehaviour.Cue.DROP)
-	h.stalker.tick(h,.01,false)
-	assert(!h.haunting_scare and h.stalker.impact_family == &"")
-	for family in h.stalker.Sounds.BANK:
-		h.stalker.play_at(family,h.camera.global_position,-12)
-		var previous: int = h.stalker.previous_take[family]
-		h.stalker.play_at(family,h.camera.global_position,-12)
-		assert(previous != h.stalker.previous_take[family])
-	print("PASS four rapid scares, delayed impact, cancellation and all sound families")
-	h.stalker.face_lock = 0
-	h.stalker.flash(h)
-	assert(!h.capture_started and h.haunting_scare)
-	await shot("face")
-	for i in 16: await process_frame
-	await shot("face2")
+	assert(h._try_scare(cue.CRAWL))
+	assert(h.stalker._crawling)
+	h.stalker.tick(h,h.haunt_visual_left*.5,true)
+	assert(h.apparition.visible)
+	await shot("hallway-crawl")
 	h._set_blackout(true)
-	assert(!h.haunting_scare and !is_instance_valid(h.apparition))
-	print("PASS doorway, supported crossings, phantom steps and interrupted face scare using ", "the skeletal rig" if skeletal else "the scene animation player")
+	assert(!is_instance_valid(h.apparition) and !h._torch_focus(focused))
+	h._set_blackout(false)
+	h.hearts = 2
+	assert(!h._try_scare(cue.CRAWL) and !h._try_scare(cue.FACE))
+	h.hearts = 1
+	h._refresh_hearts()
+	look_at_point(Vector3(0,1.40,-8.4))
+	for variant in h.ScarePacing.LAST_HEART:
+		assert(h._try_scare(variant))
+		h.stalker.tick(h,h.haunt_visual_left*.47,true)
+		assert(h.apparition.visible and h.stalker._apparition_cued and !h.capture_started and h.hearts == 1)
+		if variant == cue.FACE:
+			await shot("last-heart-face")
+		h._clear_haunt_visual()
+	assert(!h._try_scare(cue.PEEK))
+	look_at_point(Vector3(8,1.4,-5))
+	await physics_frame
+	assert(!h._try_scare(cue.FACE))
+	h.hearts = 3
+	h.player.position = Vector3(1,.02,-4.95)
+	look_at_point(focused)
+	await physics_frame
+	h.scare_pacing.remaining = 0.0
+	h.behaviour._cue_left = 100.0
+	for frame in 30:
+		h._tick_horror(1.0/60)
+	assert(is_instance_valid(h.apparition) and h.scare_pacing.remaining >= 27.5)
+	h.keypad_open = true
+	h._tick_horror(.016)
+	assert(!is_instance_valid(h.apparition))
+	print("PASS real torch cone, furniture and wall occlusion, peek, crawl, four last-heart scares, and blackout or keypad interruption")
 	h.stalker.interrupt()
-	h.step_audio.stop()
+	h.audio_cues.stop()
 	h.queue_free()
-	for frame in 8: await process_frame
+	# The dummy mixer drains on wall time even in fixed-FPS runs.
+	var drain_until := Time.get_ticks_msec() + 250
+	while Time.get_ticks_msec() < drain_until:
+		await process_frame
 	quit()

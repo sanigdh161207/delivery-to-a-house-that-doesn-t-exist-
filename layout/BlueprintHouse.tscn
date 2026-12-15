@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3]
+[gd_scene load_steps=35 format=3]
 
 [ext_resource type="Script" path="res://layout/BlueprintHouse.gd" id="1"]
 [ext_resource type="Script" path="res://layout/HouseAudio.gd" id="2"]
@@ -24,7 +24,6 @@
 [ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/item_yellow_seal_touch.wav" id="Sound_item_yellow_seal_touch"]
 [ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/item_generator_panel.wav" id="Sound_item_generator_panel"]
 [ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/torch_thumb_tap_warning.wav" id="Sound_torch_thumb_tap_warning"]
-[ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/entity_scream_near.wav" id="Sound_entity_scream_near"]
 [ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/basement_water_drip.wav" id="Sound_basement_water_drip"]
 [ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/torch_flicker_01.wav" id="Sound_torch_flicker_01"]
 [ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/torch_click_on.wav" id="Sound_torch_click_on"]
@@ -33,6 +32,9 @@
 [ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/keypad_press.wav" id="Sound_keypad_press"]
 [ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/courier_breath_exertion_01.wav" id="Sound_courier_breath_exertion_01"]
 [ext_resource type="AudioStream" path="res://assets/yellow_seal/Audio/courier_breath_exertion_02.wav" id="Sound_courier_breath_exertion_02"]
+
+[ext_resource type="AudioStream" path="res://assets/audio/Courier/Caught.mp3" id="Sound_caught"]
+[ext_resource type="AudioStream" path="res://assets/audio/Courier/Apparition.ogg" id="Sound_apparition"]
 
 [node name="BlueprintHouse" type="Node3D"]
 script = ExtResource("1")
@@ -72,6 +74,7 @@ wine_lift = ExtResource("Sound_item_sealed_wine_touch")
 seal_touch = ExtResource("Sound_item_yellow_seal_touch")
 generator_panel = ExtResource("Sound_item_generator_panel")
 torch_warning = ExtResource("Sound_torch_thumb_tap_warning")
-capture_scream = ExtResource("Sound_entity_scream_near")
+capture_scream = ExtResource("Sound_caught")
+apparition_sting = ExtResource("Sound_apparition")
 basement_drip = ExtResource("Sound_basement_water_drip")
 courier_breath = Array[AudioStream]([ExtResource("Sound_courier_breath_exertion_01"), ExtResource("Sound_courier_breath_exertion_02")])

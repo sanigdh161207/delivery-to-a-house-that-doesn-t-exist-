@@ -92,7 +92,9 @@
 
 [ext_resource type="PackedScene" path="res://assets/environment/Kenney Furniture Kit/kitchenCabinetUpper.glb" id="Ref_medicine_cabinet"]
 
-[ext_resource type="AudioStream" path="res://assets/audio/Experience/TV Static.mp3" id="TVAudio"]
+[ext_resource type="AudioStream" path="res://assets/audio/Experience/TV Static.ogg" id="TVAudio"]
+
+[ext_resource type="PackedScene" path="res://assets/escape/kitchen/psx_prop_newspapers_01.fbx" id="Ref_porch_note"]
 
 [sub_resource type="BoxShape3D" id="Box0"]
 size = Vector3(1.0981351, 1.0294092, 1.9368)
@@ -122,7 +124,7 @@ size = Vector3(1.6274999, 0.61806327, 0.52374279)
 size = Vector3(1.27, 0.59, 0.46)
 
 [sub_resource type="BoxShape3D" id="Box14"]
-size = Vector3(0.38400001, 0.88320002, 0.38400001)
+size = Vector3(1.22, 0.52, 0.499)
 
 [sub_resource type="BoxShape3D" id="Box17"]
 size = Vector3(0.46223044, 0.87999994, 0.51235604)
@@ -182,7 +184,7 @@ size = Vector3(1.3206, 0.50151416, 0.42497989)
 size = Vector3(0.46324998, 0.61257997, 0.46324998)
 
 [sub_resource type="BoxShape3D" id="Box42"]
-size = Vector3(0.84800001, 1.5708351, 0.53)
+size = Vector3(0.84800001, 1.517, 0.53)
 
 [sub_resource type="BoxShape3D" id="Box43"]
 size = Vector3(0.54, 1.5664, 0.33)
@@ -251,33 +253,45 @@ transform = Transform3D(1.2105, 0, 0, 0, 1.2105, 0, 0, 0, 1.2105, -0.098994091, 
 position = Vector3(-4.2915342e-08, 0.51470458, 8.5830689e-08)
 shape = SubResource("Box0")
 
-[node name="DeliveredPizza" type="Node3D" parent="Living/DeliverySofa"]
-position = Vector3(0.12000001, 0.489, -0.22999999)
-rotation = Vector3(0, -1.1519173, 0)
-visible = false
-
-[node name="Model" parent="Living/DeliverySofa/DeliveredPizza" instance=ExtResource("Art1")]
-transform = Transform3D(0.37162879, 0, 0, 0, 0.37162879, 0, 0, 0, 0.37162879, 0, 0, 0)
-
-[node name="TorchTable" type="Node3D" parent="Foyer"]
-position = Vector3(-1.23, 0, -1.02)
+[node name="PizzaTable" type="Node3D" parent="Foyer"]
+position = Vector3(-1.20, 0, -2.32)
 rotation = Vector3(0, 1.5707964, 0)
 
-[node name="Model" parent="Foyer/TorchTable" instance=ExtResource("Art37")]
+[node name="Model" parent="Foyer/PizzaTable" instance=ExtResource("Art37")]
 transform = Transform3D(0.69060997, 0, 0, 0, 0.69060997, 0, 0, 0, 0.69060997, 0, -0.0026204382, 4.1163562e-08)
 
-[node name="Body" type="StaticBody3D" parent="Foyer/TorchTable"]
+[node name="Body" type="StaticBody3D" parent="Foyer/PizzaTable"]
 
-[node name="Bounds" type="CollisionShape3D" parent="Foyer/TorchTable/Body"]
+[node name="Bounds" type="CollisionShape3D" parent="Foyer/PizzaTable/Body"]
 position = Vector3(-4.9960036e-16, 0.32639998, 4.4408921e-16)
 shape = SubResource("Box2")
 
-[node name="YellowTorch" type="Node3D" parent="Foyer/TorchTable"]
-position = Vector3(-0, 0.655, 0)
-rotation = Vector3(0, -1.1344641, 0)
+[node name="DeliveredPizza" type="Node3D" parent="Foyer/PizzaTable"]
+position = Vector3(0, 0.657, 0)
+rotation = Vector3(0, -1.1519173, 0)
+visible = false
 
-[node name="Model" parent="Foyer/TorchTable/YellowTorch" instance=ExtResource("Art3")]
-transform = Transform3D(0.077676699, 0, 0, 0, 0.077676699, 0, 0, 0, 0.077676699, 0.0074689973, 0.03789776, 0)
+[node name="Model" parent="Foyer/PizzaTable/DeliveredPizza" instance=ExtResource("Art1")]
+transform = Transform3D(0.37162879, 0, 0, 0, 0.37162879, 0, 0, 0, 0.37162879, 0, 0, 0)
+
+[node name="NoteTable" type="Node3D" parent="Porch"]
+position = Vector3(0.96, 0, 0.70)
+rotation = Vector3(0, 1.5707964, 0)
+
+[node name="Model" parent="Porch/NoteTable" instance=ExtResource("Art37")]
+transform = Transform3D(0.69060997, 0, 0, 0, 0.69060997, 0, 0, 0, 0.69060997, 0, -0.0026204382, 4.1163562e-08)
+
+[node name="Body" type="StaticBody3D" parent="Porch/NoteTable"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Porch/NoteTable/Body"]
+position = Vector3(-4.9960036e-16, 0.32639998, 4.4408921e-16)
+shape = SubResource("Box2")
+
+[node name="DeliveryNote" type="Node3D" parent="Porch/NoteTable"]
+position = Vector3(0, 0.661, 0)
+
+[node name="Model" parent="Porch/NoteTable/DeliveryNote" instance=ExtResource("Ref_porch_note")]
+transform = Transform3D(0.385, 0, 0, 0, 0.34, 0, 0, 0, 0.39, 0, 0, 0)
 
 [node name="Rug" type="Node3D" parent="Living"]
 position = Vector3(-4.62, 0.001, -4.05)
@@ -384,17 +398,17 @@ transform = Transform3D(0.30579802, 0, 0, 0, 0.37408564, 0, 0, 0, 0.34418479, 1.
 position = Vector3(0, 0.295, 0)
 shape = SubResource("Box13")
 
-[node name="Chair" type="Node3D" parent="Foyer"]
-position = Vector3(-0.99, 0, -3.52)
-rotation = Vector3(0, 0.52359878, 0)
+[node name="HallwayCouch" type="Node3D" parent="Foyer"]
+position = Vector3(-1.15, 0, -3.42)
+rotation = Vector3(0, 1.5707964, 0)
 
-[node name="Model" parent="Foyer/Chair" instance=ExtResource("Ref_chairCushion")]
-transform = Transform3D(1.92, 0, 0, 0, 1.92, 0, 0, 0, 1.92, -0.192, -0, 0.192)
+[node name="Model" parent="Foyer/HallwayCouch" instance=ExtResource("Ref_loungeDesignSofa")]
+transform = Transform3D(1.089286, 0, 0, 0, 1.30, 0, 0, 0, 1.217073, -0.61, 0, 0.2495)
 
-[node name="Body" type="StaticBody3D" parent="Foyer/Chair"]
+[node name="Body" type="StaticBody3D" parent="Foyer/HallwayCouch"]
 
-[node name="Bounds" type="CollisionShape3D" parent="Foyer/Chair/Body"]
-position = Vector3(0, 0.44160001, 0)
+[node name="Bounds" type="CollisionShape3D" parent="Foyer/HallwayCouch/Body"]
+position = Vector3(0, 0.26, 0)
 shape = SubResource("Box14")
 
 [node name="NorthSink" type="Node3D" parent="Kitchen"]
@@ -703,7 +717,7 @@ transform = Transform3D(2.12, 0, 0, 0, 1.78504, 0, 0, 0, 2.12, -0.42400001, -0, 
 [node name="Body" type="StaticBody3D" parent="Store/Shelves"]
 
 [node name="Bounds" type="CollisionShape3D" parent="Store/Shelves/Body"]
-position = Vector3(0, 0.78541756, 0)
+position = Vector3(0, 0.7585, 0)
 shape = SubResource("Box42")
 
 [node name="LinenShelf" type="Node3D" parent="Hall"]
@@ -896,6 +910,26 @@ shadow_enabled = true
 shadow_bias = 0.065
 shadow_normal_bias = 2.0
 
+[node name="TorchTable" type="Node3D" parent="Hall"]
+position = Vector3(1.21, 0, -5.96)
+rotation = Vector3(0, -1.5707964, 0)
+
+[node name="Model" parent="Hall/TorchTable" instance=ExtResource("Art37")]
+transform = Transform3D(0.592435, 0, 0, 0, 0.592435, 0, 0, 0, 0.592435, 0, -0.0022479249, 0)
+
+[node name="Body" type="StaticBody3D" parent="Hall/TorchTable"]
+
+[node name="Bounds" type="CollisionShape3D" parent="Hall/TorchTable/Body"]
+position = Vector3(0, 0.28, 0)
+shape = SubResource("Box37")
+
+[node name="YellowTorch" type="Node3D" parent="Hall/TorchTable"]
+position = Vector3(0, 0.562, 0.055)
+rotation = Vector3(0, -1.1344641, 0)
+
+[node name="Model" parent="Hall/TorchTable/YellowTorch" instance=ExtResource("Art3")]
+transform = Transform3D(0.077676699, 0, 0, 0, 0.077676699, 0, 0, 0, 0.077676699, 0.0074689973, 0.03789776, 0)
+
 [node name="Carton" type="Node3D" parent="Store/Shelves"]
 position = Vector3(-0.1, 0.6613, 0)
 rotation = Vector3(0, 0, 0)
@@ -1025,7 +1059,7 @@ transform = Transform3D(1.6585365, 0, 0, 0, 1.6585365, 0, 0, 0, 1.6585365, -0.34
 [node name="StaticAudio" type="AudioStreamPlayer3D" parent="Living/MediaCabinet/Television"]
 position = Vector3(0, 0.18, 0.22)
 stream = ExtResource("TVAudio")
-volume_db = -15.0
+volume_db = -18.0
 unit_size = 1.6
 max_distance = 6.5
 

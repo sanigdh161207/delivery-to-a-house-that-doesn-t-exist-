@@ -418,11 +418,14 @@ func _input(event: InputEvent) -> void:
 		player.rotate_y(-event.relative.x*0.003)
 		camera.rotation.x = clampf(camera.rotation.x-event.relative.y*0.003,-1.38,1.38)
 
-func _aim() -> String:
+func _aim_hit() -> Dictionary:
 	var origin := camera.global_position
 	var ray := PhysicsRayQueryParameters3D.create(origin,origin-camera.global_basis.z*2.5,3,[player.get_rid()])
 	ray.collide_with_areas = true
-	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
+	return get_world_3d().direct_space_state.intersect_ray(ray)
+
+func _aim() -> String:
+	var hit := _aim_hit()
 	return "" if hit.is_empty() else hit.collider.get_meta("interaction_key","")
 
 func _interact(target: String) -> void:

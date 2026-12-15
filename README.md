@@ -1,6 +1,8 @@
 # Delivery to a House That Doesn't Exist
 
-Open `project.godot` in Godot 4.7.2 and press **F5**. The main scene is `layout/BlueprintHouse.tscn`. Use WASD and mouse look, Shift to sprint, E to interact, and R to restart after a run.
+Open `project.godot` in Godot 4.7.2 and press **F5**. The main scene is `layout/BlueprintHouse.tscn`. Read the porch note, deliver the pizza, then look for the glowing torch on the right-hand table in the main hallway.
+
+Use WASD and mouse look, Shift to sprint, E to interact, 1 or 2 to select an inventory slot, Q to use the selected item, F to extend a lit torch cycle with a spare battery after the first blackout, Esc to close a panel or pause, and R to restart after a run.
 
 The team-supplied blueprint defines the ground floor. The attic and basement are original layouts within the same footprint, connected at the entrances shown on the drawing. The architectural scenes are `layout/Ground.tscn`, `layout/Attic.tscn`, `layout/Basement.tscn`, and `layout/StairCore.tscn`. Open them individually for an overhead edit. Furnishings and interaction anchors are placed by `layout/BlueprintHouse.gd`.
 

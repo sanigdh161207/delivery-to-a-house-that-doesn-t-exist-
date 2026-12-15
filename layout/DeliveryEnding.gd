@@ -4,9 +4,9 @@ enum Outcome { NONE, CANCELLED, COMPLETED }
 
 const ENDINGS := {
 	Outcome.CANCELLED: ["DELIVERY CANCELLED", "RECIPIENT ABSENT",
-		"You reach the street. Behind you, the porch light goes out."],
+		"You reach the street alone. The King in Yellow remains sealed inside the house."],
 	Outcome.COMPLETED: ["DELIVERY COMPLETED", "SIGNED FOR BY THE KING",
-		"Your phone marks the order delivered. Someone is breathing beside you."],
+		"Your phone marks the order delivered. The King in Yellow steps onto the street beside you."],
 }
 
 var outcome := Outcome.NONE

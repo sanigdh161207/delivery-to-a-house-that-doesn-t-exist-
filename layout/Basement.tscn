@@ -34,6 +34,10 @@
 [ext_resource type="Texture2D" path="res://assets/environment/visual_reset/HouseVisual_plaster.jpg" id="Tex_Plaster"]
 [ext_resource type="Texture2D" path="res://assets/escape/kitchen/psx_house_kitchen_tiles_01.png" id="Tex_Tile"]
 
+[ext_resource type="ShaderMaterial" path="res://assets/environment/01 Basement/Sacred Portrait.tres" id="SacredPortrait"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/01 Basement/Family photo frame - replace insert.glb" id="Ref_Family_photo_frame___replace_insert"]
+
 [sub_resource type="StandardMaterial3D" id="Mat_Concrete"]
 albedo_color = Color(0.67, 0.7, 0.7, 1)
 albedo_texture = ExtResource("Tex_Concrete")
@@ -1087,6 +1091,16 @@ shape = SubResource("ArtifactCaseBounds")
 [node name="Aim" type="Marker3D" parent="Furnishings/ArtifactCase"]
 position = Vector3(0,0.3980,0)
 
+[node name="SacredPainting" type="Node3D" parent="Furnishings/ArtifactCase"]
+position = Vector3(0, 0.64, 0)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Model" parent="Furnishings/ArtifactCase/SacredPainting" instance=ExtResource("Ref_Family_photo_frame___replace_insert")]
+transform = Transform3D(1.2323133, 0, 0, 0, 1.0088061, 0, 0, 0, 0.97517465, -0.0049292449, 0.27099738, -0.044382597)
+
+[node name="Node" parent="Furnishings/ArtifactCase/SacredPainting/Model" index="0"]
+surface_material_override/1 = ExtResource("SacredPortrait")
+
 [node name="BatteryLocker" type="Node3D" parent="Furnishings"]
 position = Vector3(8.95, -3.05, -13.67)
 rotation = Vector3(0, -1.5707963, 0)
@@ -1512,3 +1526,5 @@ shape = SubResource("ServiceRamp")
 [editable path="ServiceStep1/Model"]
 
 [editable path="ServiceStep2/Model"]
+
+[editable path="Furnishings/ArtifactCase/SacredPainting/Model"]

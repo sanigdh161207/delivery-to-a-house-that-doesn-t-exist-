@@ -49,7 +49,7 @@ func _ready() -> void:
 	reduced_effects.text = "Reduced camera effects"
 	rows.add_child(reduced_effects)
 	var controls := Label.new()
-	controls.text = "WASD Move   Shift Sprint   E Use   F Mask"
+	controls.text = "WASD Move   Shift Sprint   E Interact   Q Use item   F Recharge"
 	controls.add_theme_font_size_override("font_size",12)
 	rows.add_child(controls)
 

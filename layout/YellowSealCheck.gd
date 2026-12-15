@@ -1,6 +1,7 @@
 extends "res://layout/HousePlaythroughCheck.gd"
 
 const Art = preload("res://assets/yellow_seal/SealArt.gd")
+const Visual = preload("res://assets/yellow_seal/ArtifactVisual.gd")
 
 
 func run() -> void:
@@ -10,7 +11,7 @@ func run() -> void:
 	await frames(4)
 	if !check_audio() or !await check_surfaces() or !await check_art():
 		return
-	print("PASS five pixel-art clips, confirmed touch animations, 2D generator and painting, surface footsteps and sound routing")
+	print("PASS supplied 3D artifacts, seal and activation effects, surface footsteps and sound routing")
 	game.audio_cues.stop()
 	game.generator_audio.stop()
 	unload_current_scene()
@@ -27,7 +28,7 @@ func check_audio() -> bool:
 	var hum := cues.electrical_hum as AudioStreamWAV
 	var room := cues.house_tone as AudioStreamWAV
 	return require(hum != null and room != null and hum.loop_mode == AudioStreamWAV.LOOP_FORWARD
-		and room.loop_mode == AudioStreamWAV.LOOP_FORWARD and cues.capture_scream.resource_path.ends_with("entity_scream_near.wav")
+		and room.loop_mode == AudioStreamWAV.LOOP_FORWARD and cues.capture_scream.resource_path.ends_with("Caught.mp3") and cues.apparition_sting.resource_path.ends_with("Apparition.ogg")
 		and game.house_power_cut_sample.resource_path.ends_with("house_power_failure.wav"),
 		"loop settings or authored scare/outage clips are missing")
 
@@ -37,9 +38,14 @@ func check_surfaces() -> bool:
 			[Vector3(.92,-3.05,-7.87),"concrete"],[Vector3(-.91,.30,-9.72),"wood_stairs"]]:
 		place_player(spot[0])
 		await frames(1)
-		var sample: AudioStream = game.footsteps.next_step(game.player,false)
-		var alternate: AudioStream = game.footsteps.next_step(game.player,false)
-		if !require(sample != alternate and sample.resource_path.contains("foot_"+spot[1]+"_walk"),
+		var sample: AudioStream = game.footsteps.next_step(game.player,true)
+		var alternate: AudioStream = game.footsteps.next_step(game.player,true)
+		var casual: AudioStream = game.footsteps.next_step(game.player,false)
+		var other_walk: AudioStream = game.footsteps.next_step(game.player,false)
+		if !require(casual != other_walk and casual.resource_path.contains("Courier/courier_"),
+				"walking did not use a varied step from the supplied recording"):
+			return false
+		if !require(sample != alternate and sample.resource_path.contains("foot_"+spot[1]+"_run"),
 				"missing surface footstep bank at %s. Got %s" % [spot[0],sample.resource_path]):
 			return false
 	return true
@@ -51,33 +57,59 @@ func check_art() -> bool:
 		if !require(frames.get_frame_count(&"idle")==1 and frames.get_frame_count(&"touch")==7
 				and !frames.get_animation_loop(&"touch"),"bad frames for "+item):
 			return false
-	var generator: AnimatedSprite3D = game.generator_art
-	var painting: AnimatedSprite3D = game.attic_art
+	var generator: Visual = game.generator_art
+	var painting: Visual = game.cellar_painting_art
 	if !require(generator.visible and painting.visible and !generator.get_parent().get_node("Model").visible
-			and !painting.get_parent().get_node("Model").visible,"an artifact still uses the 3D mesh"):
+			and !painting.get_parent().get_node("Model").visible and generator.has_node("ArtifactSeal")
+			and generator._materials.size() > 0 and painting._materials.size() > 0,"supplied 3D generator, seal or painting is missing"):
 		return false
-	for item in ["mask","wine","painting"]:
+	game._interact("pizza_table")
+	game._interact("torch")
+	for item in ["wine","painting","mask"]:
 		var key := find_item(item)
-		game._interact(key)
-		var display = game.inspection.artifact_art
-		if !require(display.visible and display.item_id==item and display.sprite.animation==&"idle",
-				"opening inspection did not show "+item):
+		if game._has_container_door(key):
+			game._interact(key)
+		game._interact("loot:"+key)
+		var held_art := game.hands_view.left_item as Visual
+		if !require(game.held_item == item and !game.inspection.visible and held_art != null
+				and !held_art._materials.is_empty() and held_art._pulse.is_running(),"physical pickup did not equip and animate "+item):
 			return false
-		game._inspect_contents()
-		if !require(display.sprite.is_playing() and display.sprite.animation==&"touch"
-				and display.seal.visible==(item!="painting"),"confirmed touch did not animate "+item):
-			return false
-		game.inspection.close()
+		if item == "wine":
+			if !require(game.hands_view.left_item.has_node("ArtifactSeal"),"missing yellow seal on the wine"):
+				return false
+			tap(KEY_Q)
+			if !require(game.seal_warning.visible and game.held_item == "wine"
+					and game.artifacts.player_speed_factor() == 1.0,"peeling the seal immediately drank the wine"):
+				return false
+			tap(KEY_Q)
+			if !require(game.artifacts.is_unsealed(Seals.WINE) and game.held_item.is_empty(),
+					"equipped wine was not consumed separately"):
+				return false
+		if item == "painting":
+			place_player(Vector3(.52,.02,-5.84))
+			await frames(3)
+			if !await use("mount",KEY_Q):
+				return false
+		if item == "mask":
+			game.remaining = 4.45
+			game._set_blackout(true)
+			tap(KEY_Q)
+			if !require(game.seal_warning.visible and !game.sight_active,"peeling the mask seal immediately used it"):
+				return false
+			tap(KEY_Q)
+			if !require(game.artifacts.is_unsealed(Seals.MASK) and game.held_item.is_empty(),
+					"equipped Mask was not unsealed separately"):
+				return false
+			game._set_blackout(false)
 	game._set_held("fuse_a")
-	game._interact("generator")
-	var carried: String = "painting" if !painting.get_parent().visible else ""
-	game._set_held("fuse_b")
-	game._interact("generator")
-	game._set_held(carried)
-	if !require(generator.is_playing() and game.safe_lamp.visible,"generator activation missed its animation or the ward"):
+	if !await visit_generator():
 		return false
-	game._interact("mount")
+	game._set_held("fuse_b")
+	if !await visit_generator() or !await visit_generator() or !await visit_generator():
+		return false
+	if !require(generator._pulse.is_running() and game.safe_lamp.visible,"generator activation missed its animation or the ward"):
+		return false
 	await frames(3)
 	return require(!painting.is_visible_in_tree() and game.mounted_art.is_visible_in_tree()
-		and game.mounted_art.is_playing() and game.artifacts.seals_broken==3,
+		and game.artifacts.seals_broken==3,
 		"painting handoff or seal count changed")

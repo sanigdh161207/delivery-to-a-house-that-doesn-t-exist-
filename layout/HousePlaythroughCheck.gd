@@ -62,13 +62,13 @@ func route(points: Array) -> bool:
 			return false
 	return true
 
-func use(id: String) -> bool:
+func use(id: String, action := KEY_E) -> bool:
 	game.camera.look_at(game.register_points[id])
 	await physics_frame
 	var aimed: String = game._interaction_target()
 	if !require(aimed == id,"aim %s returned %s" % [id,aimed]):
 		return false
-	tap(KEY_E)
+	tap(action)
 	game.camera.rotation = Vector3.ZERO
 	return true
 
@@ -100,7 +100,27 @@ func follow_hunt(from: Vector3, to: Vector3, target_height: float) -> bool:
 	return require(false,"hunt did not reach %s from %s" % [to,from])
 
 func opening_route() -> bool:
-	if !await route([1,2,3,66,4,8,9,10,Vector3(-4.49,0,-4.38)]) or !await use("couch"):
+	var entrance: Node3D = game.hinges["front_door"]
+	for hinge in game.hinges.values():
+		if !require(!hinge.opened,"a house door starts open"):
+			return false
+	game._interact("front_door")
+	if !require(!entrance.opened,"front door opened before reading the porch note"):
+		return false
+	if !require(!entrance.opened and entrance.body.collision_layer == 1,"front door starts open"):
+		return false
+	if !await route([0,Vector3(-.16,0,.78)]) or !await use("delivery_note"):
+		return false
+	if !require(game.inspection.visible and game.inspection.detail.text.contains("table beside the hallway couch"),
+			"porch note did not give the delivery instructions"):
+		return false
+	tap(KEY_ESCAPE)
+	if !await route([Vector3(-.56,0,.89)]) or !await use("front_door"):
+		return false
+	await frames(28)
+	if !require(entrance.opened,"front door could not open from the porch"):
+		return false
+	if !await route([1,2,Vector3(-.12,0,-2.53)]) or !await use("pizza_table"):
 		return false
 	if !require(!game.tv_audio.playing and game.tv_screen_material.get_shader_parameter("powered") == false,
 			"delivery did not cut power to the TV"):
@@ -109,12 +129,25 @@ func opening_route() -> bool:
 			and game.infill_body.collision_layer == 1 and game.opening.elapsed == 0.0,"delivery did not seal and darken the house"):
 		return false
 	for lamp in game.house_lights:
-		if !require(!lamp.visible,"house fixture stayed lit after delivery"):
+		if !require(lamp.visible == (lamp == game.hall_lamp),"lighting did not isolate the dim hall fixture"):
 			return false
-	if !await route([10,9,8,4,66,3,2,Vector3(-.13,0,-1.33)]) or !await use("torch"):
+	if !require(game.hall_lamp.light_energy < game.hall_full_energy*.4,"hall fixture did not dim"):
 		return false
-	if !require(game.has_torch and game.beam.visible,"foyer torch could not be picked up"):
+	if !require(game.torch_glow.is_visible_in_tree() and game.torch_prop.get_parent().get_parent().name == "Hall",
+			"hallway torch was missing or dark"):
 		return false
+	if !await route([3,66,4]) or !await use("torch"):
+		return false
+	if !require(game.has_torch and game.beam.visible and !game.torch_glow.is_visible_in_tree(),
+			"hallway torch could not be picked up"):
+		return false
+	if !await route([5,6,7]) or !await use("store_door"):
+		return false
+	await frames(28)
+	if !await route([25,26,Vector3(.63,0,-12.0)]):
+		return false
+	place_player(Vector3(1,.02,-4.95))
+	game.camera.look_at(Vector3(-1.59,1.27,-7.91))
 	var failures: Array[float] = []
 	game.opening.failure_started.connect(func(): failures.append(game.opening.elapsed))
 	while game.opening.phase == Opening.Phase.COUNTDOWN:
@@ -122,14 +155,46 @@ func opening_route() -> bool:
 	if !require(game.blackout and !game.beam.visible and failures.size() == 1 and absf(failures[0]-60.0)<.017,
 			"first blackout missed the 60-second mark"):
 		return false
-	while game.opening.phase == Opening.Phase.FIRST_ENCOUNTER and !game.capture_started:
-		await physics_frame
-	if !require(!game.blackout and game.beam.visible and failures.size() == 1 and !game.capture_started,
+	if !await hold_peek_window(1) or !require(game.beam.visible and failures.size() == 1,
 			"first encounter did not restore the torch exactly once"):
 		return false
+	game.remaining = .016
+	await frames(2)
+	if !await hold_peek_window(2):
+		return false
 	game.remaining = 300.0
-	print("PASS porch, couch delivery, sealing, foyer torch, 60-second failure and recovery")
+	print("PASS porch note gate, TV power cut, hallway torch, exact 60-second failure, and two nonlethal peeks")
 	return true
+
+func hold_peek_window(number: int) -> bool:
+	var origin: Vector3 = game.spirit.position
+	var visible := false
+	while game.blackout:
+		if !require(game.cycle == number and !game.behaviour.is_hunting() and game.hearts == 3
+				and game.spirit.position.is_equal_approx(origin)
+				and (game.player.collision_mask & game.GHOST_LAYER) == 0,"intro blackout began pursuit or hurt the player"):
+			return false
+		visible = visible or (is_instance_valid(game.apparition) and game.apparition.visible)
+		await physics_frame
+	return require(visible and !is_instance_valid(game.apparition),"intro blackout missed a visible doorway peek or left it behind")
+
+
+func open_ground_room_doors() -> bool:
+	for id in ["bedroom_door","bathroom_door"]:
+		var stand := reachable_stand(id)
+		if !require(stand.is_finite(),"cannot reach "+id):
+			return false
+		place_player(stand)
+		await frames(2)
+		if !await use(id):
+			return false
+		await frames(28)
+		if !require(game.hinges[id].opened,"door sweeps into its approach "+id):
+			return false
+	place_player(Vector3(.29,.02,-2.04))
+	await frames(3)
+	return true
+
 
 func circulation() -> bool:
 	if !await route([3,66,4,8,9,10,11,12,13,18,19,18,13,12,11,67,20,6,5,14,21,14,5,6,7,15,16,17,16,15,7]):
@@ -172,6 +237,13 @@ func reachable_stand(id: String) -> Vector3:
 					return sample
 	return Vector3.INF
 
+func container_stand(id: String) -> Vector3:
+	# Aim at furniture before opening it, or aim directly at its visible contents.
+	if game._has_container_door(id) and !game.open_slots.has(id):
+		return reachable_stand(id)
+	return reachable_stand("loot:"+id)
+
+
 func check_loot_access() -> bool:
 	var floors := {
 		Manager.Room.BASEMENT_UTILITY: 55, Manager.Room.BASEMENT_STORAGE: 53,
@@ -179,37 +251,54 @@ func check_loot_access() -> bool:
 		Manager.Room.MASTER_BEDROOM: 21, Manager.Room.KITCHEN: 18, Manager.Room.OTHER: 16,
 	}
 	for id in game.containers.slots:
+		if !game.found_props.has(id) and !game._has_container_door(id):
+			continue
 		place_player(game.nav.get_point_position(floors[game.containers.slots[id].room]))
 		await frames(2)
-		if !require(reachable_stand(id).is_finite(),"no clear approach to container "+id):
-			return false
-	print("PASS a clear aim position for every randomized container")
+		if game._has_container_door(id):
+			if !require(reachable_stand(id).is_finite(),"no clear approach to container "+id):
+				return false
+			game._interact(id)
+			await frames(18)
+		if game.found_props.has(id) and !game.containers.slots[id].resolved:
+			if !require(reachable_stand("loot:"+id).is_finite(),"no clear approach to contents of "+id):
+				return false
+		if game.open_slots.has(id):
+			game._interact(id)
+			await frames(18)
+	print("PASS a clear aim position for every door and item in the randomized containers")
 	return true
+
+func take_world_item(id: String) -> bool:
+	var stand := container_stand(id)
+	if !require(stand.is_finite(),"no reachable opening or pick-up position for "+id):
+		return false
+	place_player(stand)
+	await frames(3)
+	if !game._has_container_door(id) or game.open_slots.has(id):
+		return await use("loot:"+id)
+	if !await use(id):
+		return false
+	await frames(18)
+	if !require(!game.inspection.visible and game.open_slots.has(id),"opening "+id+" showed a modal or failed"):
+		return false
+	stand = reachable_stand("loot:"+id)
+	if !require(stand.is_finite(),"no reachable contents for "+id):
+		return false
+	place_player(stand)
+	await frames(3)
+	return await use("loot:"+id)
+
 
 func get_carryable(item: String, near_point: int) -> bool:
 	var id := find_item(item)
 	if !require(!id.is_empty(),"missing "+item):
 		return false
 	place_player(game.nav.get_point_position(near_point))
-	await frames(2)
-	var stand := reachable_stand(id)
-	if !require(stand.is_finite(),"no reachable aim position for "+id):
+	await frames(3)
+	if !await take_world_item(id):
 		return false
-	place_player(stand)
-	await frames(2)
-	if !await use(id):
-		return false
-	await frames(18)
-	if game.moving_containers.has(id):
-		var motion: Node = game.moving_containers[id]
-		if !motion.parts.is_empty():
-			var part: Node3D = motion.parts.keys()[0]
-			var values: Array = motion.parts[part]
-			if !require(part.get_indexed(values[0]) != values[1],"container did not animate "+id):
-				return false
-	tap(KEY_E)
-	tap(KEY_ESCAPE)
-	return require(game.held_item == item,"did not pick up "+item)
+	return require(game.held_item == item,"did not equip "+item)
 
 
 func door_and_cellar() -> bool:
@@ -230,7 +319,7 @@ func door_and_cellar() -> bool:
 		return false
 	place_player(stand)
 	await frames(3)
-	if !await use("basement_door"):
+	if !await use("basement_door",KEY_Q):
 		return false
 	await frames(27)
 	if !require(game.basement_unlocked and cellar.opened and game.held_item.is_empty(),
@@ -252,21 +341,13 @@ func read_clue(item: String) -> bool:
 	var id := find_item(item)
 	if !require(!id.is_empty(),"missing clue "+item):
 		return false
-	var stand := reachable_stand(id)
-	if !require(stand.is_finite(),"no reachable aim position for "+id):
+	if !await take_world_item(id):
 		return false
-	# Circulation is tested separately. Start near the document to test the real aim ray and input.
-	place_player(stand)
-	await frames(2)
-	if !await use(id):
-		return false
-	tap(KEY_E)
-	if !require(game.containers.read_clues.has(item) and game.clue_status.visible,"document did not update cutout "+id):
+	if !require(game.inspection.visible and game.containers.read_clues.has(item)
+			and game.inspection.mark.visible,"document did not update cutout "+id):
 		return false
 	tap(KEY_ESCAPE)
-	game.camera.look_at(game.register_points[id])
-	await frames(2)
-	return require(game._interaction_target() != id,"read hint still offered an interaction")
+	return require(!game.found_props[id].visible,"read hint still offered an interaction")
 
 func test_pursuit() -> bool:
 	if !await follow_hunt(Vector3(-.91,.02,-8.88),Vector3(.731,3.07,-8.52),3.05):
@@ -280,39 +361,43 @@ func test_pursuit() -> bool:
 	print("PASS ghost pursuit up and down the attic flight and basement switchback")
 	return true
 
-func attic_interactions() -> bool:
-	for key in ["painting_clue","artifact_attic","battery_attic"]:
+func painting_and_attic_supplies() -> bool:
+	if !await get_carryable("painting",53):
+		return false
+	if !require(!game.cellar_painting_art.is_visible_in_tree(),"painting stayed visible in the cellar after pickup"):
+		return false
+	var attic_cell := ""
+	for key in Manager.BATTERY_SLOTS[2]:
+		if game.containers.slots[key].item == "battery":
+			attic_cell = key
+	for key in ["painting_clue",attic_cell]:
 		place_player(game.nav.get_point_position(32))
 		await frames(2)
-		var stand := reachable_stand(key)
-		if !require(stand.is_finite(),"no approach to "+key):
+		if !await take_world_item(key):
 			return false
-		place_player(stand)
-		await frames(2)
-		if !await use(key):
-			return false
-		tap(KEY_E)
 		if !require(game.containers.slots[key].resolved,"interaction did not resolve "+key):
 			return false
-		if key == "painting_clue" and !require(game.inspection.detail.text.contains("central hall"),
-				"observatory clue did not tell the player where the painting goes"):
-			return false
-		tap(KEY_ESCAPE)
+		if key == "painting_clue":
+			if !require(game.inspection.detail.text.contains("central hall"),"painting clue did not name the hall"):
+				return false
+			tap(KEY_ESCAPE)
 	var props: Node3D = game.floor_props.Attic
-	if !require(!game.artifacts.painting_carried and !props.get_node("SacredPainting").visible
-			and !props.get_node("SpareCell").visible and game.held_item == "battery",
-			"attic pickup left a duplicate or did not grant its item"):
+	if !require(!props.get_node("SpareCell").visible and game.held_item == "battery"
+			and game.item_slots[0] == "painting" and game.item_slots[1] == "battery"
+			and game.dropped_items.is_empty(),"picking up a second item did not store both items"):
 		return false
-	var drop: String = game.dropped_items.keys().front()
-	if !require(game.dropped_items[drop].item == "painting","taking a battery did not drop the painting"):
+	tap(KEY_1)
+	if !require(game.held_item == "painting" and game.artifacts.painting_carried,"slot 1 did not equip the painting"):
 		return false
+	place_player(Vector3(.52,.02,-5.84))
 	await frames(3)
-	if !await use(drop):
+	var before: int = game.artifacts.seals_broken
+	if !await use("mount",KEY_Q):
 		return false
-	if !require(game.held_item == "painting" and game.dropped_items.size() == 1
-			and game.dropped_items.values()[0].item == "battery","the dropped painting could not be recovered"):
+	if !require(game.mounted_art.is_visible_in_tree() and game.held_item.is_empty()
+			and game.item_slots[1] == "battery" and game.artifacts.seals_broken == before,"hanging the painting did not work or changed the seal count"):
 		return false
-	print("PASS observatory clue, one carry slot, and physical swap and recovery")
+	print("PASS cellar painting, observatory clue, two-slot selection, and the hall mount")
 	return true
 
 func visit_generator() -> bool:
@@ -323,7 +408,45 @@ func visit_generator() -> bool:
 		return false
 	place_player(stand)
 	await frames(2)
-	return await use("generator")
+	return await use("generator",KEY_Q)
+
+
+func tune_television() -> bool:
+	var note := find_item("tv_note")
+	if !require(!note.is_empty() and game._has_container_door(note),"TV note is outside the openable furniture"):
+		return false
+	var room: int = game.containers.slots[note].room
+	var level_start := 53 if room in Manager.BASEMENT_ROOMS else (32 if room in Manager.ATTIC_ROOMS else 16)
+	place_player(game.nav.get_point_position(level_start))
+	await frames(2)
+	if !await take_world_item(note):
+		return false
+	if !require(game.inspection.visible and game.inspection.detail.text ==
+			"Seconds in a minute, ticking away—switch to the frequency where the yellow robes sway.",
+			"wrong text or missing TV note"):
+		return false
+	tap(KEY_ESCAPE)
+	place_player(Vector3(-4.72,.02,-4.25))
+	await frames(2)
+	var stand := reachable_stand("television")
+	if !require(stand.is_finite(),"TV is not reachable"):
+		return false
+	place_player(stand)
+	await frames(2)
+	if !await use("television"):
+		return false
+	tap(KEY_2)
+	tap(KEY_6)
+	tap(KEY_ENTER)
+	if !require(game.tv_tuning and game.keypad_message == "No signal" and !game.containers.tv_digit_seen,
+			"the wrong channel revealed a digit"):
+		return false
+	tap(KEY_6)
+	tap(KEY_0)
+	tap(KEY_ENTER)
+	return require(!game.tv_tuning and game.tv_digit_label.visible and (game.tv_audio.playing or DisplayServer.get_name() == "headless")
+			and game.tv_digit_label.text.ends_with(game.containers.exit_code().left(1)),
+			"channel 60 did not display the first digit")
 
 
 func documents_and_escape() -> bool:
@@ -332,6 +455,10 @@ func documents_and_escape() -> bool:
 		await frames(2)
 		if !await read_clue(trial[0]):
 			return false
+	if !require(game.clue_status.text.split("\n").size() == 2 and !game.containers.has_all_clues(),"TV digit appeared without tuning"):
+		return false
+	if !await tune_television():
+		return false
 	if !require(game.clue_status.text.split("\n").size() == 3 and game.containers.has_all_clues(),"corner lost clues"):
 		return false
 
@@ -349,6 +476,15 @@ func documents_and_escape() -> bool:
 	if !require(game.fuses_installed == 1 and !game.safe_lamp.visible,"one fuse could be installed twice"):
 		return false
 	if !await get_carryable("fuse_b",40) or !await visit_generator():
+		return false
+	if !require(game.fuses_installed == 2 and !game.artifacts.is_unsealed(Seals.GENERATOR) and !game.safe_lamp.visible,
+			"the second fuse broke the seal automatically"):
+		return false
+	if !await visit_generator() or !require(game.artifacts.is_unsealed(Seals.GENERATOR)
+			and game.artifacts.seals_broken == 1 and !game.safe_lamp.visible and game.seal_warning.visible,
+			"generator seal did not warn or powered the bathroom too early"):
+		return false
+	if !await visit_generator():
 		return false
 	if !require(game.artifacts.is_unsealed(Seals.GENERATOR) and game.safe_lamp.visible
 			and game._inside_safe(Vector3(3.13,0,-11.52)) and !game._inside_safe(Vector3(3.25,0,-7.8)),
@@ -400,9 +536,11 @@ func verify_capture() -> bool:
 	await restart()
 	if !require(game.hearts == 3 and !game.clue_status.visible and !game.infill.visible,"escape restart kept previous run state"):
 		return false
-	game._interact("couch")
+	game._interact("pizza_table")
 	game._interact("torch")
 	game.opening.advance(Opening.FAILURE_AT+game.torch_off_seconds,game.torch_off_seconds)
+	game.behaviour.advance(60.0,false)
+	game.cycle = 2
 	for remaining_hearts in [2,1,0]:
 		place_player(Vector3(3.19,.02,-7.85))
 		game.spirit.position = Vector3(2.39,.02,-7.85)
@@ -415,7 +553,8 @@ func verify_capture() -> bool:
 			await physics_frame
 			if game.hearts == remaining_hearts:
 				break
-		if !require(game.hearts == remaining_hearts,"contact did not consume exactly one heart"):
+		if !require(game.hearts == remaining_hearts and game.audio_cues._caught.playing and game.audio_cues._caught.stream == game.audio_cues.capture_scream,
+				"contact did not consume exactly one heart and select the caught sound"):
 			return false
 		if remaining_hearts == 0:
 			await frames(240)
@@ -441,8 +580,18 @@ func verify_capture() -> bool:
 	return true
 
 func cupboard_and_tv() -> bool:
+	for gate in game.delivery_gates:
+		var x: float = gate.position.x
+		var z: float = gate.position.z
+		var path := PhysicsRayQueryParameters3D.create(Vector3(x,1.25,z+.4),Vector3(x,1.25,z-.4),1)
+		var hit := game.get_world_3d().direct_space_state.intersect_ray(path)
+		if !require(!hit.is_empty() and hit.collider.has_meta("delivery_gate"),"exploration route was open before delivery"):
+			return false
+	game._interact("hall_cupboard")
+	game._interact("loot:"+find_item("basement_key"))
+	if !require(game.open_slots.is_empty() and game.held_item.is_empty(),"loot could be acquired before pizza placement"):
+		return false
 	# Traverse the hall between the bedroom and bathroom with the cupboard fully open.
-	var motion: Node = game.moving_containers["hall_cupboard"]
 	var space := game.get_world_3d().direct_space_state
 	for x in [1.85,2.20,2.41]:
 		var start := Vector3(x,1.69,-9.30)
@@ -452,23 +601,8 @@ func cupboard_and_tv() -> bool:
 		if !require(!hit.is_empty() and "HallCupboardReturn" in String(hit.collider.get_path()),
 				"cupboard side can be seen or walked through"):
 			return false
-	place_player(Vector3(.54,.02,-9.30))
-	await frames(3)
-	if !await use("hall_cupboard"):
-		return false
-	await frames(20)
-	for part in motion.parts.keys():
-		var door := part as MeshInstance3D
-		var bounds := door.get_aabb()
-		for point in 8:
-			var world := door.to_global(bounds.get_endpoint(point))
-			if !require(world.x > 1.75 and world.z > -9.65 and world.z < -8.99,
-					"open cupboard hinges cross surrounding trim"):
-				return false
-	tap(KEY_ESCAPE)
-	await frames(18)
 	var tv: AudioStreamPlayer3D = game.tv_audio
-	if !require(tv.stream is AudioStreamMP3 and tv.stream.loop and tv.stream.get_length() > 12.0
+	if !require(tv.stream is AudioStreamOggVorbis and tv.stream.loop and tv.stream.get_length() > 12.0
 			and tv.max_distance < 7.0 and tv.get_parent().name == "Television",
 			"TV is missing local looping static"):
 		return false
@@ -478,6 +612,30 @@ func cupboard_and_tv() -> bool:
 			"store door no longer reaches the lintel"):
 		return false
 	print("PASS recessed cupboard, open cabinet clearance, store door height and localized TV static resource")
+	return true
+
+
+func animate_hall_cupboard() -> bool:
+	var motion: Node = game.moving_containers["hall_cupboard"]
+	place_player(Vector3(.54,.02,-9.30))
+	await frames(3)
+	if !await use("hall_cupboard"):
+		return false
+	await frames(20)
+	if !require(!game.inspection.visible and game.open_slots.has("hall_cupboard"),"cupboard opened a text panel"):
+		return false
+	for part in motion.parts.keys():
+		var door := part as MeshInstance3D
+		var bounds := door.get_aabb()
+		for point in 8:
+			var world := door.to_global(bounds.get_endpoint(point))
+			if !require(world.x > 1.75 and world.z > -9.65 and world.z < -8.99,
+					"open cupboard hinges cross surrounding trim"):
+				return false
+	game._interact("hall_cupboard")
+	await frames(18)
+	if !require(!game.open_slots.has("hall_cupboard"),"cupboard could not close"):
+		return false
 	return true
 
 
@@ -508,27 +666,37 @@ func check_plans() -> bool:
 	var manager := Manager.new()
 	manager.slots = game.containers.slots.duplicate(true)
 	var observed := {}
+	var tv_cupboards := {}
 	var key_cupboards := {}
 	for trial in 256:
 		rng.seed = trial
 		manager.populate(rng,game._marked_loot(rng))
+		manager.place_tv_note(rng,game.moving_containers.keys().filter(game._has_container_door))
+		manager.roll_code(rng)
 		var counts := {}
 		for slot in manager.slots.values():
 			counts[slot.item] = counts.get(slot.item,0)+1
-		for item in ["mask","wine","painting","ticket","playbill","receipt","basement_key","fuse_a","fuse_b"]:
+		for key in manager.slots:
+			if manager.slots[key].item == "tv_note":
+				tv_cupboards[key] = true
+		for item in ["tv_note","mask","wine","painting","ticket","playbill","receipt","basement_key","fuse_a","fuse_b"]:
 			if !require(counts.get(item,0)==1,"invalid count for "+item):
+				return false
+		for choices in Manager.BATTERY_SLOTS:
+			if !require(choices.filter(func(key): return manager.slots[key].item == "battery").size() == 1,"expected one battery per floor"):
 				return false
 		var slots := manager.slots
 		for id in ["hall_cupboard","kitchen_cupboard","attic_cupboard"]:
 			if slots[id].item == "basement_key":
 				key_cupboards[id] = true
 		observed[slots.observatory_trunk.item == "wine"] = true
-		if !require(slots.artifact_cellar.item == "mask" and slots.playbill_desk.item == "playbill"
-				and slots.battery_attic.item == "battery" and slots.battery_cellar.item == "battery"
-				and slots.artifact_attic.item == "painting" and slots.painting_clue.item == "painting_note"
+		var playbill_location := slots.keys().filter(func(key): return slots[key].item == "playbill")
+		if !require(slots.artifact_cellar.item == "mask" and playbill_location.size() == 1
+				and slots[playbill_location[0]].room == Manager.Room.DUSTY_STORAGE
+				and slots.artifact_case.item == "painting" and slots.painting_clue.item == "painting_note"
 				and counts.get("battery",0)==3,"marked item displaced in seed %d" % trial):
 			return false
-	if !require(observed.has_all([true,false]) and key_cupboards.size() == 3,"marked loot did not vary across valid placements"):
+	if !require(observed.has_all([true,false]) and key_cupboards.size() == 3 and tv_cupboards.size() >= 3,"marked loot did not vary across valid placements"):
 		return false
 	print("PASS attic windows and guards, same-floor navigation links, and 256 marked loot rolls")
 	return true
@@ -545,8 +713,8 @@ func run() -> void:
 		return
 	place_player(game.floor_roots.Ground.get_node("PlayerStart").position)
 	await frames(3)
-	if !await opening_route() or !await door_and_cellar() or !check_plans() or !await circulation() or !await check_loot_access():
+	if !await opening_route() or !await door_and_cellar() or !await open_ground_room_doors() or !check_plans() or !await circulation() or !await check_loot_access() or !await animate_hall_cupboard():
 		return
-	if !await test_pursuit() or !await attic_interactions() or !await documents_and_escape() or !await verify_capture():
+	if !await test_pursuit() or !await painting_and_attic_supplies() or !await documents_and_escape() or !await verify_capture():
 		return
 	quit()

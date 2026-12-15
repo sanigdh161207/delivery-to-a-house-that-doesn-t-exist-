@@ -2,9 +2,9 @@ extends SceneTree
 
 const HOUSE := preload("res://layout/BlueprintHouse.tscn")
 const FURNITURE := [
-	"Living/WestArmchair", "Living/EastArmchair", "Living/SideSofa", "Foyer/Chair",
+	"Living/WestArmchair", "Living/EastArmchair", "Living/SideSofa", "Foyer/HallwayCouch", "Foyer/PizzaTable", "Porch/NoteTable",
 	"Kitchen/DiningTable", "Living/CoffeeTable", "Hall/LinenShelf", "Store/Shelves",
-	"Store/Boxes", "Bedroom/Wardrobe",
+	"Store/Boxes", "Bedroom/Wardrobe", "Hall/TorchTable",
 ]
 
 var failures: Array[String] = []
